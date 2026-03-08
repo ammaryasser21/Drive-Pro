@@ -1,0 +1,120 @@
+/* ═══════════════════════════════════════════════
+   DRIVE PRO — Footer Component
+   ═══════════════════════════════════════════════ */
+
+.footer {
+  background: var(--y-color-text);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 4rem 0 var(--y-space-xl);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 2.5rem;
+  margin-bottom: var(--y-space-xxl);
+}
+
+/* ── Footer Logo ─────────────────────── */
+.footer-logo-link {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: var(--y-space-m);
+}
+.footer-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+/* Fallback text logo */
+.footer-brand .footer-logo-text {
+  display: flex;
+  align-items: center;
+  gap: var(--y-space-s);
+  font-size: var(--y-font-xl);
+  font-weight: var(--y-weight-bold);
+  color: #fff;
+  margin-bottom: var(--y-space-m);
+}
+.footer-logo-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--y-color-primary);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-brand p {
+  font-size: var(--y-font-s);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0;
+}
+
+/* ── Footer Columns ──────────────────── */
+.footer-col h4 {
+  color: #fff;
+  font-weight: var(--y-weight-semibold);
+  font-size: var(--y-font-m);
+  margin-bottom: var(--y-space-m);
+}
+.footer-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.footer-col a {
+  font-size: var(--y-font-s);
+  color: rgba(255, 255, 255, 0.7);
+  transition: color var(--y-transition-fast);
+}
+.footer-col a:hover { color: #fff; }
+
+.footer-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--y-font-s);
+  color: rgba(255, 255, 255, 0.7);
+}
+.footer-contact-item svg { color: var(--y-color-secondary); flex-shrink: 0; }
+
+/* ── Footer Bottom ───────────────────── */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: var(--y-space-l);
+  text-align: center;
+  font-size: var(--y-font-s);
+  color: rgba(255, 255, 255, 0.4);
+}
+.footer-bottom p { color: rgba(255, 255, 255, 0.4); margin-bottom: 0; }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE STYLES
+   ═══════════════════════════════════════ */
+
+/* ── Large Desktop (lg) ─────────────── */
+@media (max-width: 1200px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--y-space-xl); }
+}
+
+/* ── Tablet (md) ────────────────────── */
+@media (max-width: 992px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--y-space-l); }
+  .footer { padding: var(--y-space-xxl) 0 var(--y-space-l); }
+}
+
+/* ── Mobile Landscape / Large Phone (sm) */
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr; gap: var(--y-space-l); }
+  .footer { padding: var(--y-space-xl) 0 var(--y-space-m); }
+}
+
+/* ── Small Phone (xs) ───────────────── */
+@media (max-width: 480px) {
+  .footer-grid { gap: var(--y-space-m); }
+  .footer-logo { height: 36px; }
+}

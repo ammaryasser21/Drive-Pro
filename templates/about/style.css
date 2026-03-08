@@ -1,0 +1,146 @@
+/* ═══════════════════════════════════════════════
+   DRIVE PRO — About Page Styles
+   ═══════════════════════════════════════════════ */
+
+/* ── Hero ────────────────────────────── */
+.about-hero {
+  background: linear-gradient(135deg, var(--y-color-primary-subtle), var(--y-color-bg));
+  padding: 4rem 0;
+}
+
+/* ── Story Section ───────────────────── */
+.about-story {
+  padding: 5rem 0;
+  background: var(--y-color-bg-subtle);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-image-wrap { position: relative; }
+.about-image-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--y-color-primary-subtle), var(--y-color-secondary-subtle));
+  border-radius: 24px;
+  transform: rotate(-3deg);
+}
+.about-image {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: var(--y-shadow-xl);
+}
+
+.about-stat-card {
+  position: absolute;
+  background: var(--y-color-bg-subtle);
+  border-radius: var(--y-radius-l);
+  box-shadow: var(--y-shadow-l);
+  padding: 1.25rem var(--y-space-l);
+  text-align: center;
+  border: 1px solid var(--y-color-border);
+}
+.about-stat-card.bottom-right { bottom: -1.5rem; inset-inline-end: -1.5rem; }
+.about-stat-card.top-left     { top: -1.5rem; inset-inline-start: -1.5rem; background: var(--y-color-primary); color: #fff; }
+.about-stat-num   { font-size: 1.75rem; font-weight: 800; }
+.about-stat-num.primary { color: var(--y-color-primary); }
+.about-stat-label { font-size: 0.82rem; color: var(--y-color-text-muted); margin-top: 0.25rem; }
+.about-stat-card.top-left .about-stat-label { color: rgba(255, 255, 255, 0.8); }
+
+.about-content { display: flex; flex-direction: column; gap: var(--y-space-l); }
+
+.about-features-mini {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--y-space-m);
+}
+.about-feat-item { display: flex; align-items: center; gap: 0.875rem; }
+.about-feat-icon {
+  width: 48px; height: 48px;
+  background: var(--y-color-primary-subtle);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--y-color-primary);
+  flex-shrink: 0;
+}
+.about-feat-name { font-weight: var(--y-weight-semibold); font-size: var(--y-font-m); color: var(--y-color-text); }
+.about-feat-sub  { font-size: var(--y-font-xs); color: var(--y-color-text-muted); }
+
+/* ── Values Section ──────────────────── */
+.values-section { padding: 5rem 0; background: var(--y-color-bg); }
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--y-space-l);
+  margin-top: var(--y-space-xl);
+}
+
+.value-card {
+  padding: 1.75rem;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.value-card:hover { transform: translateY(-4px); box-shadow: var(--y-shadow-l); }
+
+.value-icon {
+  width: 56px; height: 56px;
+  background: var(--y-color-primary-subtle);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  margin-inline: auto;
+  margin-bottom: var(--y-space-m);
+  color: var(--y-color-primary);
+}
+.value-title { font-weight: var(--y-weight-bold); font-size: var(--y-font-m); margin-bottom: var(--y-space-xs); color: var(--y-color-text); }
+.value-desc  { font-size: 0.88rem; color: var(--y-color-text-muted); line-height: 1.7; margin-bottom: 0; }
+
+/* ── Stats Section ───────────────────── */
+.stats-section {
+  padding: 4rem 0;
+  background: var(--y-color-primary);
+  color: #fff;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE STYLES
+   ═══════════════════════════════════════ */
+
+/* ── Large Desktop (lg) ─────────────── */
+@media (max-width: 1200px) {
+  .values-grid { grid-template-columns: repeat(3, 1fr); }
+  .about-story { padding: 4rem 0; }
+}
+
+/* ── Tablet (md) ────────────────────── */
+@media (max-width: 992px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-image-wrap { display: none; }
+  .values-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-features-mini { grid-template-columns: 1fr; }
+  .about-story { padding: 3rem 0; }
+  .values-section { padding: 3rem 0; }
+}
+
+/* ── Mobile Landscape / Large Phone (sm) */
+@media (max-width: 768px) {
+  .values-grid { grid-template-columns: 1fr; }
+  .about-hero { padding: 3rem 0; }
+  .about-story { padding: 2.5rem 0; }
+  .values-section { padding: 2.5rem 0; }
+  .stats-section { padding: 2.5rem 0; }
+}
+
+/* ── Small Phone (xs) ───────────────── */
+@media (max-width: 480px) {
+  .about-hero { padding: 2rem 0; }
+  .value-card { padding: var(--y-space-m); }
+  .values-grid { gap: var(--y-space-m); }
+}

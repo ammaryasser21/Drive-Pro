@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>حجز السيارة — درايف برو | تأجير سيارات فاخرة</title>
+  <meta name="description" content="أكمل بيانات حجزك في درايف برو واستمتع برحلة فاخرة مع سائق محترف في المملكة العربية السعودية.">
+  <meta name="keywords" content="حجز سيارة, تأجير مع سائق, حجز رحلة فاخرة, درايف برو">
+  <meta name="author" content="DRIVE PRO">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://drivepro.sa/templates/booking/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="درايف برو">
+  <meta property="og:title" content="حجز السيارة — درايف برو">
+  <meta property="og:description" content="أكمل بيانات حجزك واستمتع برحلة فاخرة مع سائق محترف">
+  <meta property="og:url" content="https://drivepro.sa/templates/booking/">
+  <meta property="og:image" content="/assets/imgs/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="درايف برو - حجز السيارة">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="حجز السيارة — درايف برو">
+  <meta name="twitter:description" content="أكمل بيانات حجزك واستمتع برحلة فاخرة">
+  <meta name="twitter:image" content="/assets/imgs/og-image.png">
+  <meta name="twitter:image:alt" content="درايف برو - حجز السيارة">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/imgs/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/imgs/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/assets/imgs/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/imgs/favicon.ico">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="/base/reset.css">
+  <link rel="stylesheet" href="/base/tokens.css">
+  <link rel="stylesheet" href="/base/typography.css">
+  <link rel="stylesheet" href="/base/utilities.css">
+  <link rel="stylesheet" href="/components/headers.css">
+  <link rel="stylesheet" href="/components/footer.css">
+  <link rel="stylesheet" href="/components/buttons.css">
+  <link rel="stylesheet" href="/components/inputs.css">
+  <link rel="stylesheet" href="/components/breadcrumbs.css">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "درايف برو",
+    "url": "https://drivepro.sa",
+    "inLanguage": "ar"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://drivepro.sa/templates/home/" },
+      { "@type": "ListItem", "position": 2, "name": "السيارات", "item": "https://drivepro.sa/templates/cars/" },
+      { "@type": "ListItem", "position": 3, "name": "حجز السيارة", "item": "https://drivepro.sa/templates/booking/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <div id="site-header" role="banner"></div>
+
+  <!-- ════════════ BOOKING PAGE ════════════ -->
+  <main class="detail-page" role="main">
+    <div class="container">
+
+      <!-- Breadcrumb -->
+      <nav class="y-breadcrumb" aria-label="مسار التنقل">
+        <div class="y-breadcrumb-item"><a href="/templates/home/index.html">الرئيسية</a></div>
+        <div class="y-breadcrumb-item"><a href="/templates/cars/index.html">السيارات</a></div>
+        <div class="y-breadcrumb-item"><span id="carBreadcrumbName">حجز السيارة</span></div>
+      </nav>
+
+      <div class="detail-grid">
+
+        <!-- Car Details (sticky sidebar) -->
+        <div>
+          <div style="position:sticky;top:90px">
+            <img
+              id="carDetailImg"
+              src="https://images.unsplash.com/photo-1706977384830-df8b515e6b70?w=800&q=80"
+              alt="صورة السيارة المحجوزة"
+              class="detail-image"
+              loading="eager"
+              width="800"
+              height="360"
+            >
+
+            <div class="card card-p" style="margin-top:var(--y-space-l)">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem">
+                <h2 id="carDetailName2" class="detail-name" style="font-size:1.4rem">مرسيدس إس كلاس 2024</h2>
+                <span id="carDetailType" style="background:var(--y-color-primary-subtle);color:var(--y-color-primary);padding:.3rem .875rem;border-radius:var(--y-radius-full);font-size:var(--y-font-xs);font-weight:600">فاخرة</span>
+              </div>
+              <div id="carDetailPrice" class="detail-price">800 ريال/يوم</div>
+              <div id="carDetailFeatures" class="detail-features">
+                <div class="detail-feature">مقاعد جلدية فاخرة</div>
+                <div class="detail-feature">نظام ملاحة متطور</div>
+                <div class="detail-feature">تكييف أوتوماتيكي</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--y-color-text-muted);margin-top:.5rem">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span id="carDetailCap">4 ركاب</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Booking Form — validation ALIVE, cost calc ALIVE -->
+        <div>
+          <div class="card card-p">
+            <h1 style="font-size:1.4rem;font-weight:700;margin-bottom:var(--y-space-l)" id="carDetailName">حجز مرسيدس إس كلاس 2024</h1>
+
+            <form id="bookingPageForm" novalidate>
+
+              <!-- Location -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="bPickup">موقع الانطلاق *</label>
+                  <div class="input-wrap">
+                    <span class="input-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </span>
+                    <input type="text" id="bPickup" class="form-input has-icon" placeholder="الرياض - فندق الريتز كارلتون" required>
+                  </div>
+                  <div id="bPickupErr" class="form-error" style="display:none" role="alert">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span></span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="bDestination">الوجهة</label>
+                  <div class="input-wrap">
+                    <span class="input-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </span>
+                    <input type="text" id="bDestination" class="form-input has-icon" placeholder="جدة">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dates -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="bStartDate">تاريخ البداية *</label>
+                  <input type="date" id="bStartDate" class="form-input" required aria-describedby="bStartDateErr">
+                  <div id="bStartDateErr" class="form-error" style="display:none" role="alert">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span></span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="bStartTime">وقت البداية *</label>
+                  <input type="time" id="bStartTime" class="form-input" required aria-describedby="bStartTimeErr">
+                  <div id="bStartTimeErr" class="form-error" style="display:none" role="alert">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span></span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="bEndDate">تاريخ النهاية *</label>
+                  <input type="date" id="bEndDate" class="form-input" required aria-describedby="bEndDateErr">
+                  <div id="bEndDateErr" class="form-error" style="display:none" role="alert">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span></span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="bEndTime">وقت النهاية *</label>
+                  <input type="time" id="bEndTime" class="form-input" required aria-describedby="bEndTimeErr">
+                  <div id="bEndTimeErr" class="form-error" style="display:none" role="alert">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cost Summary — ALIVE calculation -->
+              <div class="card" style="margin-bottom:var(--y-space-l);background:var(--y-color-bg)">
+                <div class="card-p" style="padding:1.25rem">
+                  <div style="font-weight:700;margin-bottom:.875rem;color:var(--y-color-text)">ملخص التكلفة</div>
+                  <div class="booking-cost-row"><span class="cost-label">المدة</span><span id="sumDuration">--</span></div>
+                  <div class="booking-cost-row"><span class="cost-label">المبلغ الأساسي</span><span id="sumSubtotal">-- ريال</span></div>
+                  <div class="booking-cost-row"><span class="cost-label">ضريبة القيمة المضافة (15%)</span><span id="sumTax">-- ريال</span></div>
+                  <div class="booking-cost-row"><span class="cost-label">مبلغ الضمان</span><span id="sumDeposit">500 ريال</span></div>
+                  <div class="booking-cost-row total"><span>الإجمالي</span><span class="cost-val" id="sumTotal">-- ريال</span></div>
+                  <div class="deposit-box">
+                    <strong>⚠ ملاحظة:</strong> مبلغ الضمان 500 ريال سيُعاد بعد إتمام الرحلة بسلام
+                  </div>
+                </div>
+              </div>
+
+              <!-- Customer Info -->
+              <div style="font-weight:700;font-size:var(--y-font-m);margin-bottom:var(--y-space-m);padding-top:var(--y-space-xs);border-top:1px solid var(--y-color-border)">
+                بيانات العميل
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="bFullName">الاسم الكامل *</label>
+                <input type="text" id="bFullName" class="form-input" placeholder="محمد أحمد العمري" required autocomplete="name">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="bPhone">رقم الجوال *</label>
+                  <input type="tel" id="bPhone" class="form-input" placeholder="+966 5X XXX XXXX" dir="ltr" required autocomplete="tel">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="bEmail">البريد الإلكتروني</label>
+                  <input type="email" id="bEmail" class="form-input" placeholder="example@email.com" dir="ltr" autocomplete="email">
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:var(--y-space-xs)">
+                متابعة للدفع
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+
+              <p style="font-size:.82rem;color:var(--y-color-text-muted);text-align:center;margin-top:.875rem">
+                بالمتابعة توافق على <a href="/templates/terms/index.html" style="color:var(--y-color-primary);font-weight:600">الشروط والأحكام</a>
+              </p>
+
+            </form>
+          </div>
+        </div><!-- /booking form col -->
+      </div><!-- /detail-grid -->
+    </div><!-- /container -->
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/utils.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/header.js" defer></script>
+  <script src="/js/pages/booking.js" defer></script>
+
+</body>
+</html>

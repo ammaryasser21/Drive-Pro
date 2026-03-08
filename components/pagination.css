@@ -1,0 +1,104 @@
+/* ═══════════════════════════════════════════════
+   DRIVE PRO — Pagination Component
+   ═══════════════════════════════════════════════ */
+
+.y-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--y-space-xs);
+  flex-wrap: wrap;
+  margin: var(--y-space-xxl) 0 var(--y-space-m);
+}
+
+.y-page-item {
+  display: flex;
+}
+
+.y-page-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--y-radius-m);
+  font-size: var(--y-font-m);
+  font-weight: var(--y-weight-medium);
+  color: var(--y-color-text);
+  border: 1px solid var(--y-color-border);
+  background: var(--y-color-bg-subtle);
+  transition: all var(--y-transition-fast);
+  cursor: pointer;
+  text-decoration: none;
+  min-width: 44px;
+}
+.y-page-link:hover {
+  background: var(--y-color-primary-subtle);
+  color: var(--y-color-primary);
+  border-color: var(--y-color-primary);
+}
+
+/* ── Active State ────────────────────── */
+.y-page-item.active .y-page-link {
+  background: var(--y-color-primary);
+  color: #fff;
+  border-color: var(--y-color-primary);
+  box-shadow: var(--y-shadow-m);
+  cursor: default;
+}
+
+/* ── Disabled State ──────────────────── */
+.y-page-item.disabled .y-page-link {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Previous / Next Controls ────────── */
+.y-page-prev,
+.y-page-next {
+  padding: 0 var(--y-space-m);
+  width: auto;
+  gap: var(--y-space-xs);
+  font-size: var(--y-font-s);
+}
+
+/* ── Ellipsis ────────────────────────── */
+.y-page-ellipsis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--y-color-text-muted);
+  font-size: var(--y-font-m);
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE STYLES
+   ═══════════════════════════════════════ */
+
+/* ── Large Desktop (lg) ─────────────── */
+@media (max-width: 1200px) {
+  .y-pagination { gap: 0.25rem; }
+}
+
+/* ── Tablet (md) ────────────────────── */
+@media (max-width: 992px) {
+  .y-page-link { width: 40px; height: 40px; }
+}
+
+/* ── Mobile Landscape / Large Phone (sm) */
+@media (max-width: 768px) {
+  .y-pagination { gap: 0.2rem; }
+  .y-page-link { width: 40px; height: 40px; font-size: var(--y-font-s); }
+  .y-page-prev span,
+  .y-page-next span { display: none; }
+}
+
+/* ── Small Phone (xs) ───────────────── */
+@media (max-width: 480px) {
+  .y-pagination { gap: 0.15rem; }
+  .y-page-link { width: 36px; height: 36px; min-width: 36px; }
+  .y-page-ellipsis { width: 28px; }
+}

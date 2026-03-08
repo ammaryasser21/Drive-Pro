@@ -1,0 +1,142 @@
+/* ═══════════════════════════════════════════════
+   DRIVE PRO — Reset
+   Browser normalization. Applied universally.
+   ═══════════════════════════════════════════════ */
+
+/* Universal box-sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Remove default margin and padding */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* Remove default list styles where lists are used as UI */
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+}
+
+/* Smooth scrolling unless user prefers reduced motion */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Body baseline — RTL direction */
+body {
+  min-height: 100vh;
+  direction: rtl;
+  text-align: right;
+  font-family: 'Cairo', sans-serif;
+  background: var(--y-color-bg);
+  color: var(--y-color-text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  padding-top: 72px; /* fixed header height */
+}
+
+/* Media defaults */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Form element font inheritance */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* Remove number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Remove default button styles */
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* Remove default anchor decoration */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Remove default fieldset styles */
+fieldset {
+  border: none;
+  padding: 0;
+}
+
+/* Remove default list styles */
+ul, ol { list-style: none; }
+
+/* Custom scrollbar — match brand colors */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--y-color-bg-subtle);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--y-color-primary);
+  border-radius: var(--y-radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #245060;
+}
+
+/* Screen reader utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE STYLES
+   ═══════════════════════════════════════ */
+
+/* ── Large Desktop (lg) ─────────────── */
+@media (max-width: 1200px) {
+  html { font-size: 15px; }
+}
+
+/* ── Tablet (md) ────────────────────── */
+@media (max-width: 992px) {
+  html { font-size: 15px; }
+}
+
+/* ── Mobile Landscape / Large Phone (sm) */
+@media (max-width: 768px) {
+  html { font-size: 15px; }
+  body { padding-top: 64px; }
+}
+
+/* ── Small Phone (xs) ───────────────── */
+@media (max-width: 480px) {
+  html { font-size: 14px; }
+  body { padding-top: 60px; }
+}

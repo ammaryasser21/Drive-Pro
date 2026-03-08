@@ -1,0 +1,107 @@
+/* ═══════════════════════════════════════════════
+   DRIVE PRO — Design Tokens
+   Single source of truth. Contains ONLY :root {}
+   ═══════════════════════════════════════════════ */
+
+:root {
+  /* ── COLORS ─────────────────────────────────── */
+  --y-color-primary:          #2C5F6F;
+  --y-color-primary-subtle:   rgba(44, 95, 111, 0.10);
+  --y-color-secondary:        #D4AF37;
+  --y-color-secondary-subtle: rgba(212, 175, 55, 0.15);
+  --y-color-border:           #E5E7EB;
+  --y-color-shadow:           rgba(0, 0, 0, 0.08);
+  --y-color-bg:               #FAFAFA;
+  --y-color-bg-subtle:        #FFFFFF;
+  --y-color-text:             #1A1A1A;
+  --y-color-text-muted:       #6B7280;
+  --y-color-success:          #16A34A;
+  --y-color-success-subtle:   rgba(22, 163, 74, 0.10);
+  --y-color-warning:          #D4AF37;
+  --y-color-warning-subtle:   rgba(212, 175, 55, 0.15);
+  --y-color-danger:           #EF4444;
+  --y-color-danger-subtle:    rgba(239, 68, 68, 0.10);
+
+  /* ── FONT SIZES ──────────────────────────────── */
+  --y-font-xs:   0.78rem;
+  --y-font-s:    0.85rem;
+  --y-font-m:    0.95rem;
+  --y-font-l:    1.05rem;
+  --y-font-xl:   1.2rem;
+  --y-font-xxl:  2rem;
+  --y-font-xxxl: 2.8rem;
+
+  /* ── FONT WEIGHTS ────────────────────────────── */
+  --y-weight-regular:  400;
+  --y-weight-medium:   500;
+  --y-weight-semibold: 600;
+  --y-weight-bold:     700;
+
+  /* ── SPACING ─────────────────────────────────── */
+  --y-space-xs:  0.5rem;
+  --y-space-s:   0.75rem;
+  --y-space-m:   1rem;
+  --y-space-l:   1.5rem;
+  --y-space-xl:  2rem;
+  --y-space-xxl: 3rem;
+
+  /* ── BORDER RADIUS ───────────────────────────── */
+  --y-radius-s:    8px;
+  --y-radius-m:    12px;
+  --y-radius-l:    16px;
+  --y-radius-xl:   20px;
+  --y-radius-full: 9999px;
+
+  /* ── SHADOWS ─────────────────────────────────── */
+  --y-shadow-s: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --y-shadow-m: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --y-shadow-l: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --y-shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.15);
+
+  /* ── TRANSITIONS ─────────────────────────────── */
+  --y-transition-fast:   0.15s ease;
+  --y-transition-normal: 0.25s ease;
+  --y-transition-slow:   0.4s ease;
+
+  /* ── Z-INDEX ─────────────────────────────────── */
+  --y-z-dropdown: 100;
+  --y-z-sticky:   200;
+  --y-z-overlay:  300;
+  --y-z-modal:    400;
+  --y-z-toast:    500;
+
+  /* ── LEGACY ALIASES (backward compatibility) ─── */
+  --primary:            var(--y-color-primary);
+  --primary-light:      var(--y-color-primary-subtle);
+  --primary-mid:        rgba(44, 95, 111, 0.20);
+  --primary-hover:      #245060;
+  --accent:             var(--y-color-secondary);
+  --accent-light:       var(--y-color-secondary-subtle);
+  --bg:                 var(--y-color-bg);
+  --surface:            var(--y-color-bg-subtle);
+  --foreground:         var(--y-color-text);
+  --muted:              var(--y-color-text-muted);
+  --border:             var(--y-color-border);
+  --secondary:          #F5F5F5;
+  --destructive:        var(--y-color-danger);
+  --destructive-light:  var(--y-color-danger-subtle);
+  --green:              var(--y-color-success);
+  --green-light:        var(--y-color-success-subtle);
+  --radius:             var(--y-radius-m);
+  --radius-lg:          var(--y-radius-l);
+  --radius-xl:          var(--y-radius-xl);
+  --shadow-sm:          var(--y-shadow-s);
+  --shadow:             var(--y-shadow-m);
+  --shadow-lg:          var(--y-shadow-l);
+  --shadow-xl:          var(--y-shadow-xl);
+  --transition:         all var(--y-transition-normal);
+
+  /*
+    Breakpoints reference (use in media queries):
+    xs  — max-width: 480px   → small phones (portrait)
+    sm  — max-width: 768px   → phones landscape & large phones
+    md  — max-width: 992px   → tablets
+    lg  — max-width: 1200px  → small desktops
+    xl  — min-width: 1201px  → large desktops (default — no query)
+  */
+}

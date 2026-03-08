@@ -1,0 +1,147 @@
+/* ═══════════════════════════════════════════════
+   DRIVE PRO — Typography
+   All type-related global styles.
+   ═══════════════════════════════════════════════ */
+
+/* Font import — Arabic: Cairo */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+
+/* Body base font settings */
+body {
+  font-family: 'Cairo', sans-serif;
+  font-size: var(--y-font-m);
+  font-weight: var(--y-weight-regular);
+  color: var(--y-color-text);
+  line-height: 1.7;
+}
+
+/* ── Headings ──────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cairo', sans-serif;
+  font-weight: var(--y-weight-bold);
+  color: var(--y-color-text);
+  line-height: 1.3;
+  margin-bottom: var(--y-space-s);
+}
+
+h1 { font-size: var(--y-font-xxxl); font-weight: 800; }
+h2 { font-size: var(--y-font-xxl);  font-weight: var(--y-weight-bold); }
+h3 { font-size: var(--y-font-xl);   font-weight: var(--y-weight-semibold); }
+h4 { font-size: var(--y-font-l);    font-weight: var(--y-weight-semibold); }
+h5 { font-size: var(--y-font-m);    font-weight: var(--y-weight-medium); }
+h6 { font-size: var(--y-font-s);    font-weight: var(--y-weight-medium); }
+
+/* ── Paragraph ─────────────────────────────── */
+p {
+  font-size: var(--y-font-m);
+  color: var(--y-color-text-muted);
+  line-height: 1.8;
+  margin-bottom: var(--y-space-m);
+}
+p:last-child { margin-bottom: 0; }
+
+/* ── Links ─────────────────────────────────── */
+a {
+  color: var(--y-color-primary);
+  text-decoration: none;
+  transition: color var(--y-transition-fast), opacity var(--y-transition-fast);
+}
+a:hover { opacity: 0.8; }
+
+/* ── Inline elements ───────────────────────── */
+strong, b { font-weight: var(--y-weight-bold); color: var(--y-color-text); }
+em, i     { font-style: italic; }
+small     { font-size: var(--y-font-xs); }
+mark      { background: var(--y-color-secondary-subtle); padding: 0.1em 0.3em; border-radius: 3px; }
+
+code {
+  font-family: 'Courier New', monospace;
+  font-size: var(--y-font-xs);
+  background: var(--y-color-primary-subtle);
+  color: var(--y-color-primary);
+  padding: 0.15em 0.4em;
+  border-radius: var(--y-radius-s);
+}
+
+pre {
+  background: var(--y-color-text);
+  color: #f0f0f0;
+  padding: var(--y-space-m);
+  border-radius: var(--y-radius-m);
+  overflow-x: auto;
+  font-size: var(--y-font-s);
+  line-height: 1.5;
+}
+
+/* ── Selection ──────────────────────────────── */
+::selection {
+  background: var(--y-color-primary-subtle);
+  color: var(--y-color-primary);
+}
+
+/* ── Container ─────────────────────────────── */
+.container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--y-space-l);
+}
+
+/* ── Animations ─────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes checkBounce {
+  0%   { transform: scale(0) rotate(-10deg); }
+  60%  { transform: scale(1.2) rotate(5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.animate-fade-up   { animation: fadeUp 0.6s ease forwards; }
+.animate-fade-in   { animation: fadeIn 0.4s ease forwards; }
+.animate-scale-in  { animation: scaleIn 0.5s ease forwards; }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE STYLES
+   ═══════════════════════════════════════ */
+
+/* ── Large Desktop (lg) ─────────────── */
+@media (max-width: 1200px) {
+  h1 { font-size: 2.4rem; }
+  h2 { font-size: 1.8rem; }
+}
+
+/* ── Tablet (md) ────────────────────── */
+@media (max-width: 992px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.6rem; }
+  h3 { font-size: 1.1rem; }
+}
+
+/* ── Mobile Landscape / Large Phone (sm) */
+@media (max-width: 768px) {
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.45rem; }
+  h3 { font-size: 1.05rem; }
+  body { font-size: var(--y-font-m); line-height: 1.75; }
+  .container { padding-inline: var(--y-space-m); }
+}
+
+/* ── Small Phone (xs) ───────────────── */
+@media (max-width: 480px) {
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.3rem; }
+  h3 { font-size: 1rem; }
+  body { font-size: 0.9rem; }
+}

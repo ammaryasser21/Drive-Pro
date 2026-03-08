@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>تسجيل الدخول — درايف برو | الوصول إلى حسابك</title>
+  <meta name="description" content="سجّل الدخول إلى حسابك في درايف برو للوصول إلى حجوزاتك وإدارة رحلاتك.">
+  <meta name="keywords" content="تسجيل الدخول, حساب درايف برو, تأجير سيارات, دخول المستخدم">
+  <meta name="author" content="DRIVE PRO">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://drivepro.sa/templates/login/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="درايف برو">
+  <meta property="og:title" content="تسجيل الدخول — درايف برو">
+  <meta property="og:description" content="سجّل الدخول إلى حسابك في درايف برو">
+  <meta property="og:url" content="https://drivepro.sa/templates/login/">
+  <meta property="og:image" content="/assets/imgs/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="درايف برو - تسجيل الدخول">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="تسجيل الدخول — درايف برو">
+  <meta name="twitter:description" content="سجّل الدخول إلى حسابك في درايف برو">
+  <meta name="twitter:image" content="/assets/imgs/og-image.png">
+  <meta name="twitter:image:alt" content="درايف برو - تسجيل الدخول">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/imgs/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/imgs/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/assets/imgs/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/imgs/favicon.ico">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="/base/reset.css">
+  <link rel="stylesheet" href="/base/tokens.css">
+  <link rel="stylesheet" href="/base/typography.css">
+  <link rel="stylesheet" href="/base/utilities.css">
+  <link rel="stylesheet" href="/components/headers.css">
+  <link rel="stylesheet" href="/components/footer.css">
+  <link rel="stylesheet" href="/components/buttons.css">
+  <link rel="stylesheet" href="/components/inputs.css">
+  <link rel="stylesheet" href="/components/breadcrumbs.css">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "درايف برو",
+    "url": "https://drivepro.sa",
+    "inLanguage": "ar"
+  }
+  </script>
+</head>
+<body>
+
+  <div id="site-header" role="banner"></div>
+
+  <!-- ════════════ LOGIN PAGE ════════════ -->
+  <main class="auth-page" role="main">
+    <div class="auth-box animate-fade-up">
+
+      <!-- Logo & Header -->
+      <div class="auth-logo-wrap">
+        <a href="/templates/home/index.html" class="auth-logo" aria-label="العودة إلى الصفحة الرئيسية">
+          <div class="auth-logo-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+          </div>
+          DRIVE PRO
+        </a>
+        <h1 class="auth-heading">مرحباً بعودتك</h1>
+        <p class="auth-subheading">سجل الدخول للوصول إلى حسابك</p>
+      </div>
+
+      <!-- Form Card -->
+      <div class="card auth-card">
+
+        <!-- General Error -->
+        <div id="loginGenError" class="alert alert-error" style="display:none;margin-bottom:1.25rem" role="alert" aria-live="assertive">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>فشل تسجيل الدخول. تحقق من البيانات وحاول مرة أخرى.</span>
+        </div>
+
+        <form id="loginForm" novalidate>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              البريد الإلكتروني
+            </label>
+            <input
+              type="email"
+              id="loginEmail"
+              name="email"
+              class="form-input"
+              placeholder="example@email.com"
+              dir="ltr"
+              autocomplete="email"
+              required
+              aria-required="true"
+              aria-describedby="loginEmailError"
+            >
+            <div id="loginEmailError" class="form-error" style="display:none" role="alert">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span></span>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              كلمة المرور
+            </label>
+            <div class="input-wrap">
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                class="form-input has-icon-left"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                required
+                aria-required="true"
+                aria-describedby="loginPasswordError"
+              >
+              <!-- Password toggle — ALIVE -->
+              <button type="button" class="password-toggle" id="togglePassword" aria-label="إظهار كلمة المرور">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div id="loginPasswordError" class="form-error" style="display:none" role="alert">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span></span>
+            </div>
+          </div>
+
+          <!-- Remember & Forgot — ALIVE toggles -->
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem">
+            <label class="checkbox-wrap">
+              <input type="checkbox" id="rememberMe" name="rememberMe">
+              <label for="rememberMe">تذكرني</label>
+            </label>
+            <a href="#" class="forgot-link">نسيت كلمة المرور؟</a>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" id="loginSubmit" class="btn btn-primary btn-full btn-lg">
+            <div id="loginSpinner" class="spinner" style="display:none" aria-hidden="true"></div>
+            <svg id="loginIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            <span id="loginBtnText">تسجيل الدخول</span>
+          </button>
+
+        </form>
+
+        <!-- Divider -->
+        <div class="auth-divider" role="separator"><span>أو</span></div>
+
+        <!-- Sign up link -->
+        <p class="auth-footer-link">
+          ليس لديك حساب؟ <a href="/templates/signup/index.html">إنشاء حساب جديد</a>
+        </p>
+
+      </div><!-- /auth-card -->
+
+      <a href="/templates/home/index.html" class="auth-back">← العودة إلى الصفحة الرئيسية</a>
+
+    </div><!-- /auth-box -->
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/utils.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/header.js" defer></script>
+  <script src="/js/pages/login.js" defer></script>
+
+</body>
+</html>

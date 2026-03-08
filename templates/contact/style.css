@@ -1,0 +1,66 @@
+/* ═══════════════════════════════════════════════
+   DRIVE PRO — Contact Page Styles
+   ═══════════════════════════════════════════════ */
+
+.contact-page { padding: 4rem 0 5rem; }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: var(--y-space-xxl);
+  align-items: start;
+}
+
+/* ── Contact Info Items ──────────────── */
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--y-space-m);
+  margin-bottom: 1.75rem;
+}
+.contact-info-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--y-color-primary-subtle);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--y-color-primary);
+  flex-shrink: 0;
+}
+.contact-info-label { font-size: 0.82rem; color: var(--y-color-text-muted); margin-bottom: 0.25rem; }
+.contact-info-val   { font-weight: var(--y-weight-semibold); color: var(--y-color-text); }
+
+a.contact-info-val {
+  color: var(--y-color-primary);
+  transition: opacity var(--y-transition-fast);
+}
+a.contact-info-val:hover { opacity: 0.75; }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE STYLES
+   ═══════════════════════════════════════ */
+
+/* ── Large Desktop (lg) ─────────────── */
+@media (max-width: 1200px) {
+  .contact-grid { gap: var(--y-space-xl); }
+}
+
+/* ── Tablet (md) ────────────────────── */
+@media (max-width: 992px) {
+  .contact-grid { grid-template-columns: 1fr; gap: var(--y-space-l); }
+  .contact-page { padding: var(--y-space-xxl) 0; }
+}
+
+/* ── Mobile Landscape / Large Phone (sm) */
+@media (max-width: 768px) {
+  .contact-page { padding: var(--y-space-xl) 0; }
+  .contact-info-icon { width: 42px; height: 42px; }
+}
+
+/* ── Small Phone (xs) ───────────────── */
+@media (max-width: 480px) {
+  .contact-page { padding: var(--y-space-l) 0; }
+  .contact-info-item { gap: var(--y-space-s); }
+}

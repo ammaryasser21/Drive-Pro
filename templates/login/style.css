@@ -1,0 +1,133 @@
+/* ═══════════════════════════════════════════════
+   DRIVE PRO — Login / Auth Page Styles
+   ═══════════════════════════════════════════════ */
+
+.auth-page {
+  min-height: calc(100vh - 72px);
+  background: linear-gradient(135deg, var(--y-color-primary-subtle) 0%, var(--y-color-bg) 50%, var(--y-color-secondary-subtle) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--y-space-xxl) var(--y-space-l);
+}
+
+.auth-box {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* ── Logo & Heading ──────────────────── */
+.auth-logo-wrap {
+  text-align: center;
+  margin-bottom: var(--y-space-xl);
+}
+
+.auth-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--y-space-s);
+  font-size: 1.3rem;
+  font-weight: var(--y-weight-bold);
+  color: var(--y-color-text);
+  margin-bottom: var(--y-space-l);
+  text-decoration: none;
+}
+
+.auth-logo-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--y-color-primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.auth-logo-icon svg { color: #fff; }
+
+.auth-heading    { font-size: 1.75rem; font-weight: var(--y-weight-bold); margin-bottom: 0.4rem; color: var(--y-color-text); }
+.auth-subheading { color: var(--y-color-text-muted); font-size: var(--y-font-m); }
+
+/* ── Auth Card ───────────────────────── */
+.auth-card {
+  padding: 2.25rem;
+  margin-bottom: var(--y-space-m);
+  border-radius: var(--y-radius-xl);
+}
+
+/* ── Divider ─────────────────────────── */
+.auth-divider {
+  position: relative;
+  margin: 1.25rem 0;
+  text-align: center;
+}
+.auth-divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  height: 1px;
+  background: var(--y-color-border);
+}
+.auth-divider span {
+  position: relative;
+  background: var(--y-color-bg-subtle);
+  padding: 0 var(--y-space-m);
+  color: var(--y-color-text-muted);
+  font-size: 0.88rem;
+}
+
+/* ── Footer Link ─────────────────────── */
+.auth-footer-link {
+  text-align: center;
+  color: var(--y-color-text-muted);
+  font-size: var(--y-font-s);
+}
+.auth-footer-link a {
+  color: var(--y-color-primary);
+  font-weight: var(--y-weight-semibold);
+}
+.auth-footer-link a:hover { text-decoration: underline; }
+
+/* ── Back Link ───────────────────────── */
+.auth-back {
+  display: block;
+  text-align: center;
+  margin-top: 1.25rem;
+  color: var(--y-color-text-muted);
+  font-size: 0.88rem;
+  transition: color var(--y-transition-fast);
+  text-decoration: none;
+}
+.auth-back:hover { color: var(--y-color-text); }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE STYLES
+   ═══════════════════════════════════════ */
+
+/* ── Large Desktop (lg) ─────────────── */
+@media (max-width: 1200px) {
+  .auth-page { padding: var(--y-space-xl) var(--y-space-l); }
+}
+
+/* ── Tablet (md) ────────────────────── */
+@media (max-width: 992px) {
+  .auth-box { max-width: 400px; }
+}
+
+/* ── Mobile Landscape / Large Phone (sm) */
+@media (max-width: 768px) {
+  .auth-page { padding: var(--y-space-xl) var(--y-space-m); align-items: flex-start; padding-top: var(--y-space-xl); }
+  .auth-box { max-width: 100%; }
+  .auth-card { padding: var(--y-space-l); }
+  .auth-heading { font-size: 1.5rem; }
+}
+
+/* ── Small Phone (xs) ───────────────── */
+@media (max-width: 480px) {
+  .auth-page { padding: var(--y-space-l) var(--y-space-m); }
+  .auth-card { padding: var(--y-space-m); }
+  .auth-heading { font-size: 1.35rem; }
+  .auth-logo { font-size: 1.1rem; }
+}

@@ -1,0 +1,10 @@
+{
+  "page": "booking",
+  "title": "حجز السيارة — درايف برو",
+  "description": "أكمل بيانات حجزك في درايف برو واستمتع برحلة فاخرة مع سائق محترف في المملكة العربية السعودية.",
+  "keywords": ["حجز سيارة", "تأجير مع سائق", "درايف برو"],
+  "lang": "ar",
+  "dir": "rtl",
+  "canonical": "https://drivepro.sa/templates/booking/",
+  "og_image": "/assets/imgs/og-image.png"
+}

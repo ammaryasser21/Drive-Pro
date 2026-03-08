@@ -1,0 +1,115 @@
+/* ═══════════════════════════════════════════════
+   DRIVE PRO — Badges Component
+   ═══════════════════════════════════════════════ */
+
+/* ── Base Badge ──────────────────────── */
+.y-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--y-radius-full);
+  font-size: var(--y-font-xs);
+  font-weight: var(--y-weight-semibold);
+  line-height: 1;
+}
+
+/* ── Color Variants ──────────────────── */
+.y-badge-primary {
+  background: var(--y-color-primary-subtle);
+  color: var(--y-color-primary);
+}
+.y-badge-secondary {
+  background: var(--y-color-secondary-subtle);
+  color: #7a5c00;
+}
+.y-badge-success {
+  background: var(--y-color-success-subtle);
+  color: var(--y-color-success);
+}
+.y-badge-warning {
+  background: var(--y-color-warning-subtle);
+  color: #7a5c00;
+}
+.y-badge-danger {
+  background: var(--y-color-danger-subtle);
+  color: var(--y-color-danger);
+}
+.y-badge-neutral {
+  background: #F5F5F5;
+  color: var(--y-color-text-muted);
+}
+
+/* ── Car Badges ──────────────────────── */
+.car-badge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--y-radius-full);
+  font-size: var(--y-font-xs);
+  font-weight: var(--y-weight-semibold);
+}
+.car-badge-type {
+  top: 0.75rem;
+  inset-inline-start: 0.75rem;
+  background: rgba(44, 95, 111, 0.95);
+  color: #fff;
+}
+.car-badge-price {
+  top: 0.75rem;
+  inset-inline-end: 0.75rem;
+  background: var(--y-color-primary);
+  color: #fff;
+}
+
+/* ── Capacity Badge ──────────────────── */
+.car-capacity-badge {
+  position: absolute;
+  bottom: 0.75rem;
+  inset-inline-end: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--y-radius-full);
+  font-size: 0.82rem;
+  font-weight: var(--y-weight-semibold);
+}
+.car-capacity-badge svg { color: var(--y-color-primary); }
+
+/* ── Dot Badge (notification indicator) ─ */
+.y-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--y-color-danger);
+  display: inline-block;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE STYLES
+   ═══════════════════════════════════════ */
+
+/* ── Large Desktop (lg) ─────────────── */
+@media (max-width: 1200px) {
+  .car-badge { font-size: 0.74rem; }
+}
+
+/* ── Tablet (md) ────────────────────── */
+@media (max-width: 992px) {
+  .car-badge { padding: 0.25rem 0.6rem; }
+}
+
+/* ── Mobile Landscape / Large Phone (sm) */
+@media (max-width: 768px) {
+  .car-badge-type { inset-inline-start: 0.5rem; top: 0.5rem; }
+  .car-badge-price { inset-inline-end: 0.5rem; top: 0.5rem; }
+}
+
+/* ── Small Phone (xs) ───────────────── */
+@media (max-width: 480px) {
+  .y-badge { font-size: 0.7rem; padding: 0.25rem 0.6rem; }
+}

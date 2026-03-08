@@ -1,0 +1,217 @@
+/* ═══════════════════════════════════════════════
+   DRIVE PRO — Buttons Component
+   All button variants and states.
+   ═══════════════════════════════════════════════ */
+
+/* ── Base Button ─────────────────────── */
+.y-btn,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--y-space-xs);
+  padding: var(--y-space-s) 1.75rem;
+  border-radius: var(--y-radius-m);
+  font-weight: var(--y-weight-semibold);
+  font-size: var(--y-font-m);
+  font-family: inherit;
+  transition: all var(--y-transition-normal);
+  cursor: pointer;
+  border: none;
+  line-height: 1;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+/* ── Primary ─────────────────────────── */
+.y-btn-main,
+.btn-primary {
+  background: var(--y-color-primary);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(44, 95, 111, 0.3);
+}
+.y-btn-main:hover,
+.btn-primary:hover {
+  background: #245060;
+  box-shadow: 0 6px 20px rgba(44, 95, 111, 0.4);
+  transform: translateY(-1px);
+  color: #fff;
+}
+.y-btn-main:active,
+.btn-primary:active {
+  transform: translateY(0);
+}
+.y-btn-main:disabled,
+.btn-primary:disabled {
+  background: #9CA3AF;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+.y-btn-main:focus-visible,
+.btn-primary:focus-visible {
+  outline: 2px solid var(--y-color-primary);
+  outline-offset: 3px;
+}
+
+/* ── Success ─────────────────────────── */
+.y-btn-suc {
+  background: var(--y-color-success);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
+}
+.y-btn-suc:hover {
+  background: #15803D;
+  box-shadow: 0 6px 20px rgba(22, 163, 74, 0.4);
+  transform: translateY(-1px);
+}
+
+/* ── Danger ──────────────────────────── */
+.y-btn-danger {
+  background: var(--y-color-danger);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+}
+.y-btn-danger:hover {
+  background: #DC2626;
+  transform: translateY(-1px);
+}
+
+/* ── Outline ─────────────────────────── */
+.y-btn-outline,
+.btn-outline {
+  background: transparent;
+  color: var(--y-color-primary);
+  border: 2px solid var(--y-color-primary);
+}
+.y-btn-outline:hover,
+.btn-outline:hover {
+  background: var(--y-color-primary-subtle);
+}
+
+/* ── Ghost ───────────────────────────── */
+.y-btn-ghost {
+  background: transparent;
+  color: var(--y-color-text);
+  border: 1px solid transparent;
+}
+.y-btn-ghost:hover {
+  background: #F5F5F5;
+  border-color: var(--y-color-border);
+}
+
+/* ── Secondary ───────────────────────── */
+.btn-secondary {
+  background: #F5F5F5;
+  color: var(--y-color-text);
+  border: 1px solid var(--y-color-border);
+}
+.btn-secondary:hover { background: #ebebeb; }
+
+/* ── Link ────────────────────────────── */
+.y-btn-link {
+  background: transparent;
+  color: var(--y-color-primary);
+  padding: 0;
+  height: auto;
+  min-height: unset;
+  font-weight: var(--y-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.y-btn-link:hover { opacity: 0.75; }
+
+/* ── Size Variants ───────────────────── */
+.y-btn-sm,
+.btn-sm {
+  padding: 0.45rem var(--y-space-m);
+  font-size: var(--y-font-s);
+  min-height: 36px;
+}
+
+.y-btn-lg,
+.btn-lg {
+  padding: var(--y-space-m) var(--y-space-xl);
+  font-size: var(--y-font-l);
+  min-height: 52px;
+}
+
+/* ── Full Width ──────────────────────── */
+.y-btn-full,
+.btn-full {
+  width: 100%;
+}
+
+/* ── Icon Button ─────────────────────── */
+.y-btn-icon {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--y-radius-m);
+  background: var(--y-color-primary-subtle);
+  color: var(--y-color-primary);
+}
+.y-btn-icon:hover { background: var(--y-color-primary); color: #fff; }
+
+/* ── CTA Variants (for dark background) ─ */
+.btn-cta-white {
+  background: #fff;
+  color: var(--y-color-primary);
+  font-weight: 700;
+  padding: 0.875rem var(--y-space-xl);
+  border-radius: var(--y-radius-m);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--y-space-xs);
+  transition: all var(--y-transition-normal);
+  min-height: 44px;
+}
+.btn-cta-white:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
+  color: var(--y-color-primary);
+}
+
+.btn-cta-outline {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  font-weight: var(--y-weight-semibold);
+  padding: 0.875rem var(--y-space-xl);
+  border-radius: var(--y-radius-m);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--y-space-xs);
+  transition: all var(--y-transition-normal);
+  min-height: 44px;
+}
+.btn-cta-outline:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE STYLES
+   ═══════════════════════════════════════ */
+
+/* ── Large Desktop (lg) ─────────────── */
+@media (max-width: 1200px) {
+  .y-btn-lg, .btn-lg { font-size: var(--y-font-m); }
+}
+
+/* ── Tablet (md) ────────────────────── */
+@media (max-width: 992px) {
+  .y-btn, .btn { padding: var(--y-space-s) var(--y-space-l); }
+}
+
+/* ── Mobile Landscape / Large Phone (sm) */
+@media (max-width: 768px) {
+  .y-btn-lg, .btn-lg { padding: var(--y-space-s) var(--y-space-l); }
+}
+
+/* ── Small Phone (xs) ───────────────── */
+@media (max-width: 480px) {
+  .y-btn-full-xs { width: 100%; }
+  .btn-cta-white,
+  .btn-cta-outline { width: 100%; justify-content: center; }
+}

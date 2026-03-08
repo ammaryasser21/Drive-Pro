@@ -1,0 +1,91 @@
+/* ═══════════════════════════════════════════════
+   DRIVE PRO — Utilities
+   Single-purpose reusable utility classes.
+   All classes use the y-u- prefix.
+   ═══════════════════════════════════════════════ */
+
+/* ── DISPLAY ──────────────────────────── */
+.y-u-flex        { display: flex; }
+.y-u-flex-col    { display: flex; flex-direction: column; }
+.y-u-grid        { display: grid; }
+.y-u-block       { display: block; }
+.y-u-inline      { display: inline; }
+.y-u-inline-flex { display: inline-flex; }
+.y-u-hidden      { display: none; }
+
+/* ── ALIGNMENT ────────────────────────── */
+.y-u-center       { display: flex; align-items: center; justify-content: center; }
+.y-u-between      { justify-content: space-between; }
+.y-u-align-center { align-items: center; }
+.y-u-text-center  { text-align: center; }
+.y-u-text-right   { text-align: right; }
+.y-u-text-left    { text-align: left; }
+
+/* ── SIZING ───────────────────────────── */
+.y-u-w-full      { width: 100%; }
+.y-u-h-full      { height: 100%; }
+.y-u-w-screen    { width: 100vw; }
+.y-u-h-screen    { height: 100vh; }
+
+/* ── SPACING ──────────────────────────── */
+.y-u-m-0  { margin: 0; }
+.y-u-p-0  { padding: 0; }
+.y-u-mt-s { margin-top: var(--y-space-s); }
+.y-u-mt-m { margin-top: var(--y-space-m); }
+.y-u-mt-l { margin-top: var(--y-space-l); }
+.y-u-mb-s { margin-bottom: var(--y-space-s); }
+.y-u-mb-m { margin-bottom: var(--y-space-m); }
+.y-u-mb-l { margin-bottom: var(--y-space-l); }
+
+/* ── OVERFLOW ─────────────────────────── */
+.y-u-overflow-hidden { overflow: hidden; }
+.y-u-overflow-auto   { overflow: auto; }
+.y-u-overflow-scroll { overflow: scroll; }
+
+/* ── POSITION ─────────────────────────── */
+.y-u-relative { position: relative; }
+.y-u-absolute { position: absolute; }
+.y-u-fixed    { position: fixed; }
+.y-u-sticky   { position: sticky; }
+
+/* ── CURSOR ───────────────────────────── */
+.y-u-pointer { cursor: pointer; }
+
+/* ── VISUAL ───────────────────────────── */
+.y-u-rounded  { border-radius: var(--y-radius-m); }
+.y-u-shadow   { box-shadow: var(--y-shadow-m); }
+.y-u-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── GAP ──────────────────────────────── */
+.y-u-gap-xs { gap: var(--y-space-xs); }
+.y-u-gap-s  { gap: var(--y-space-s); }
+.y-u-gap-m  { gap: var(--y-space-m); }
+.y-u-gap-l  { gap: var(--y-space-l); }
+
+/* ── WRAP ─────────────────────────────── */
+.y-u-wrap     { flex-wrap: wrap; }
+.y-u-no-wrap  { flex-wrap: nowrap; }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE STYLES
+   ═══════════════════════════════════════ */
+
+/* ── Tablet (md) ────────────────────── */
+@media (max-width: 992px) {
+  .y-u-grid-md-1  { grid-template-columns: 1fr; }
+}
+
+/* ── Mobile Landscape / Large Phone (sm) */
+@media (max-width: 768px) {
+  .y-u-grid        { grid-template-columns: 1fr; }
+  .y-u-flex-col-sm { flex-direction: column; }
+  .y-u-hidden-sm   { display: none; }
+  .y-u-block-sm    { display: block; }
+}
+
+/* ── Small Phone (xs) ───────────────── */
+@media (max-width: 480px) {
+  .y-u-hidden-xs  { display: none; }
+  .y-u-w-full-xs  { width: 100%; }
+  .y-u-text-center-xs { text-align: center; }
+}

@@ -1,0 +1,10 @@
+{
+  "page": "login",
+  "title": "تسجيل الدخول — درايف برو",
+  "description": "سجّل الدخول إلى حسابك في درايف برو للوصول إلى حجوزاتك وإدارة رحلاتك الفاخرة.",
+  "keywords": ["تسجيل الدخول", "حساب درايف برو", "دخول المستخدم"],
+  "lang": "ar",
+  "dir": "rtl",
+  "canonical": "https://drivepro.sa/templates/login/",
+  "og_image": "/assets/imgs/og-image.png"
+}

@@ -1,0 +1,254 @@
+/* ═══════════════════════════════════════════════
+   DRIVE PRO — Inputs Component
+   Forms, inputs, selects, alerts, spinner.
+   ═══════════════════════════════════════════════ */
+
+/* ════════════ CARDS ════════════ */
+.card {
+  background: var(--y-color-bg-subtle);
+  border: 1px solid var(--y-color-border);
+  border-radius: var(--y-radius-xl);
+  box-shadow: var(--y-shadow-s);
+  overflow: hidden;
+}
+.card-p { padding: 1.75rem; }
+
+/* ════════════ FORM ELEMENTS ════════════ */
+.form-group { margin-bottom: 1.25rem; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--y-space-m);
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--y-font-s);
+  font-weight: var(--y-weight-medium);
+  color: var(--y-color-text);
+  margin-bottom: var(--y-space-xs);
+}
+.form-label svg {
+  color: var(--y-color-primary);
+  flex-shrink: 0;
+}
+
+/* ── Input Wrapper ───────────────────── */
+.input-wrap { position: relative; }
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 0.875rem;
+  transform: translateY(-50%);
+  color: var(--y-color-text-muted);
+  pointer-events: none;
+}
+.input-icon-left {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 0.875rem;
+  transform: translateY(-50%);
+  color: var(--y-color-text-muted);
+  pointer-events: none;
+}
+
+/* ── Input & Select Base ─────────────── */
+.form-input,
+.form-select {
+  width: 100%;
+  padding: var(--y-space-s) var(--y-space-m);
+  background: var(--y-color-bg-subtle);
+  border: 1.5px solid var(--y-color-border);
+  border-radius: var(--y-radius-m);
+  font-size: var(--y-font-m);
+  color: var(--y-color-text);
+  font-family: inherit;
+  transition: border-color var(--y-transition-fast), box-shadow var(--y-transition-fast);
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 44px;
+}
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--y-color-primary);
+  box-shadow: 0 0 0 3px rgba(44, 95, 111, 0.12);
+}
+.form-input.has-icon {
+  padding-inline-end: 2.75rem;
+}
+.form-input.has-icon-left {
+  padding-inline-start: 2.75rem;
+}
+.form-input.error {
+  border-color: var(--y-color-danger);
+}
+.form-input.error:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+.form-input:disabled,
+.form-input:read-only {
+  background: #F5F5F5;
+  cursor: not-allowed;
+  color: var(--y-color-text-muted);
+}
+.form-input::placeholder { color: #B0B7C3; }
+
+/* ── Textarea ────────────────────────── */
+textarea.form-input {
+  resize: vertical;
+  min-height: 120px;
+  padding-top: var(--y-space-s);
+}
+
+/* ── Form Error ──────────────────────── */
+.form-error {
+  font-size: var(--y-font-xs);
+  color: var(--y-color-danger);
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* ── Form Success ────────────────────── */
+.form-success {
+  font-size: var(--y-font-xs);
+  color: var(--y-color-success);
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* ── Password Toggle ─────────────────── */
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 0.875rem;
+  transform: translateY(-50%);
+  color: var(--y-color-text-muted);
+  transition: color var(--y-transition-fast);
+  padding: 0.25rem;
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.password-toggle:hover { color: var(--y-color-text); }
+
+/* ── Select Wrapper ──────────────────── */
+.select-wrap { position: relative; }
+.select-wrap .select-arrow {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 0.875rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--y-color-text-muted);
+}
+
+/* ── Checkbox ────────────────────────── */
+.checkbox-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--y-space-xs);
+}
+.checkbox-wrap input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  accent-color: var(--y-color-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.checkbox-wrap label {
+  font-size: var(--y-font-s);
+  color: var(--y-color-text-muted);
+  cursor: pointer;
+  font-weight: var(--y-weight-regular);
+}
+
+/* ── Forgot Link ─────────────────────── */
+.forgot-link {
+  font-size: var(--y-font-s);
+  color: var(--y-color-primary);
+  font-weight: var(--y-weight-semibold);
+  transition: opacity var(--y-transition-fast);
+}
+.forgot-link:hover { opacity: 0.75; }
+
+/* ── Spinner ─────────────────────────── */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ════════════ ALERTS ════════════ */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--y-space-s);
+  padding: var(--y-space-m) 1.25rem;
+  border-radius: var(--y-radius-m);
+  font-size: var(--y-font-s);
+}
+.alert svg { flex-shrink: 0; margin-top: 2px; }
+
+.alert-error {
+  background: var(--y-color-danger-subtle);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: var(--y-color-danger);
+}
+.alert-success {
+  background: var(--y-color-success-subtle);
+  border: 1px solid rgba(22, 163, 74, 0.25);
+  color: var(--y-color-success);
+}
+.alert-info {
+  background: var(--y-color-primary-subtle);
+  border: 1px solid rgba(44, 95, 111, 0.25);
+  color: var(--y-color-primary);
+}
+.alert-warning {
+  background: var(--y-color-warning-subtle);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #7a5c00;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE STYLES
+   ═══════════════════════════════════════ */
+
+/* ── Large Desktop (lg) ─────────────── */
+@media (max-width: 1200px) {
+  .form-row { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── Tablet (md) ────────────────────── */
+@media (max-width: 992px) {
+  .card-p { padding: var(--y-space-l); }
+}
+
+/* ── Mobile Landscape / Large Phone (sm) */
+@media (max-width: 768px) {
+  .form-row { grid-template-columns: 1fr; }
+  .card-p { padding: var(--y-space-m); }
+}
+
+/* ── Small Phone (xs) ───────────────── */
+@media (max-width: 480px) {
+  .form-input,
+  .form-select { font-size: 16px; } /* prevents iOS zoom */
+  .card-p { padding: var(--y-space-m); }
+}

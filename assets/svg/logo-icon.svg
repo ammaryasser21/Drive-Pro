@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60">
+  <rect width="200" height="60" rx="8" fill="#2C5F6F"/>
+  <path d="M19 27h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 20.6 16 20 16 20s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 22v4c0 .6.4 1 1 1h2" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(10,10)"/>
+  <circle cx="17" cy="37" r="2" fill="none" stroke="white" stroke-width="2"/>
+  <path d="M19 37h6" fill="none" stroke="white" stroke-width="2"/>
+  <circle cx="27" cy="37" r="2" fill="none" stroke="white" stroke-width="2"/>
+  <text x="50" y="38" font-family="Cairo, Arial, sans-serif" font-size="22" font-weight="700" fill="white" letter-spacing="1">DRIVE PRO</text>
+</svg>

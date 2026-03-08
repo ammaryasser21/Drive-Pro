@@ -1,0 +1,235 @@
+.confirmation-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.success-icon {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 2rem;
+    background: linear-gradient(135deg, var(--primary), #1a4554);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.confirmation-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--foreground);
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.6s ease-out 0.2s both;
+}
+
+.confirmation-subtitle {
+    font-size: 1.25rem;
+    color: var(--muted-foreground);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease-out 0.3s both;
+}
+
+.confirmation-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    background: rgba(44, 95, 111, 0.1);
+    border: 2px solid var(--primary);
+    border-radius: var(--radius);
+    margin-bottom: 3rem;
+    animation: fadeUp 0.6s ease-out 0.4s both;
+}
+
+.confirmation-number .label {
+    font-weight: 600;
+    color: var(--muted-foreground);
+}
+
+.confirmation-number .number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    font-family: 'Courier New', monospace;
+}
+
+.details-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 0.5rem);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    text-align: right;
+    animation: fadeUp 0.6s ease-out 0.5s both;
+}
+
+.details-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--foreground);
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    color: var(--muted-foreground);
+    font-weight: 500;
+}
+
+.detail-value {
+    color: var(--foreground);
+    font-weight: 600;
+}
+
+.next-steps {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 0.5rem);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease-out 0.6s both;
+}
+
+.next-steps h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    color: var(--foreground);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.step {
+    text-align: center;
+}
+
+.step-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1rem;
+    background: linear-gradient(135deg, var(--primary), #1a4554);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.step p {
+    color: var(--muted-foreground);
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+.confirmation-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease-out 0.7s both;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.contact-info {
+    padding: 2rem;
+    background: rgba(44, 95, 111, 0.05);
+    border-radius: var(--radius);
+    animation: fadeUp 0.6s ease-out 0.8s both;
+}
+
+.contact-info p {
+    color: var(--muted-foreground);
+    margin-bottom: 1rem;
+}
+
+.contact-methods {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.contact-method {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--primary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.contact-method:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .confirmation-title {
+        font-size: 1.75rem;
+    }
+
+    .confirmation-subtitle {
+        font-size: 1rem;
+    }
+
+    .confirmation-number {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .confirmation-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

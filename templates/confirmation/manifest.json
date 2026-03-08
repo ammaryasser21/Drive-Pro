@@ -1,0 +1,10 @@
+{
+  "page": "confirmation",
+  "title": "تأكيد الحجز — درايف برو | تم تأكيد حجزك بنجاح",
+  "description": "تهانينا! تم تأكيد حجزك في درايف برو بنجاح. ستجد تفاصيل حجزك ومعلومات السائق في هذه الصفحة.",
+  "keywords": ["تأكيد الحجز", "رقم الحجز", "درايف برو"],
+  "lang": "ar",
+  "dir": "rtl",
+  "canonical": "https://drivepro.sa/templates/confirmation/",
+  "og_image": "/assets/imgs/og-image.png"
+}

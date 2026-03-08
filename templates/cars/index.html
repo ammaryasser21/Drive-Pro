@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>السيارات المتاحة — درايف برو | تأجير سيارات فاخرة في السعودية</title>
+  <meta name="description" content="تصفح مجموعة درايف برو من أفخم السيارات الفاخرة المتاحة للتأجير مع سائقين محترفين في المملكة. مرسيدس، بي إم دبليو، لكزس، رنج روفر وأكثر.">
+  <meta name="keywords" content="تأجير سيارات فاخرة, مرسيدس للتأجير, لكزس للتأجير, رنج روفر للتأجير, سيارة مع سائق, الرياض, السعودية">
+  <meta name="author" content="DRIVE PRO">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://drivepro.sa/templates/cars/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="درايف برو">
+  <meta property="og:title" content="السيارات المتاحة — درايف برو">
+  <meta property="og:description" content="تصفح أفخم السيارات المتاحة للتأجير مع سائقين محترفين في المملكة العربية السعودية">
+  <meta property="og:url" content="https://drivepro.sa/templates/cars/">
+  <meta property="og:image" content="/assets/imgs/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="أسطول سيارات درايف برو الفاخرة">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="السيارات المتاحة — درايف برو">
+  <meta name="twitter:description" content="تصفح أفخم السيارات المتاحة للتأجير مع سائقين محترفين">
+  <meta name="twitter:image" content="/assets/imgs/og-image.png">
+  <meta name="twitter:image:alt" content="أسطول سيارات درايف برو الفاخرة">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/imgs/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/imgs/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/assets/imgs/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/imgs/favicon.ico">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="/base/reset.css">
+  <link rel="stylesheet" href="/base/tokens.css">
+  <link rel="stylesheet" href="/base/typography.css">
+  <link rel="stylesheet" href="/base/utilities.css">
+  <link rel="stylesheet" href="/components/headers.css">
+  <link rel="stylesheet" href="/components/footer.css">
+  <link rel="stylesheet" href="/components/buttons.css">
+  <link rel="stylesheet" href="/components/inputs.css">
+  <link rel="stylesheet" href="/components/badges.css">
+  <link rel="stylesheet" href="/components/breadcrumbs.css">
+  <link rel="stylesheet" href="/components/pagination.css">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "درايف برو",
+    "url": "https://drivepro.sa",
+    "inLanguage": "ar"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://drivepro.sa/templates/home/" },
+      { "@type": "ListItem", "position": 2, "name": "السيارات", "item": "https://drivepro.sa/templates/cars/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <div id="site-header" role="banner"></div>
+
+  <!-- ════════ PAGE HEADER ════════ -->
+  <div class="page-header">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="y-breadcrumb" aria-label="مسار التنقل">
+        <div class="y-breadcrumb-item"><a href="/templates/home/index.html">الرئيسية</a></div>
+        <div class="y-breadcrumb-item"><span>السيارات المتاحة</span></div>
+      </nav>
+      <h1 class="page-title animate-fade-up">السيارات المتاحة</h1>
+      <p class="page-subtitle animate-fade-up">اختر من بين مجموعة واسعة من السيارات الفاخرة مع سائقين محترفين</p>
+    </div>
+  </div>
+
+  <!-- ════════ FILTERS & RESULTS ════════ -->
+  <div class="container" style="padding-bottom:4rem">
+
+    <!-- Filter Card -->
+    <div class="card filter-card">
+      <div class="card-p">
+        <!-- Search -->
+        <div class="filter-search-wrap input-wrap">
+          <span class="input-icon search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input type="text" id="carSearch" class="form-input has-icon" placeholder="ابحث عن السيارة المناسبة..." aria-label="بحث عن سيارة">
+        </div>
+
+        <!-- Filter toggle (mobile) — ALIVE -->
+        <button class="filter-toggle-btn" id="filterToggle" aria-expanded="false" aria-controls="filterGridEl">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          إظهار الفلاتر
+        </button>
+
+        <!-- Filters grid — visual toggles ALIVE, cards stay frozen -->
+        <div class="filter-grid" id="filterGridEl">
+          <div>
+            <label class="form-label" for="filterType">نوع السيارة</label>
+            <select id="filterType" class="form-select" aria-label="فلتر نوع السيارة">
+              <option value="all">جميع الأنواع</option>
+              <option value="sedan">سيدان</option>
+              <option value="suv">دفع رباعي</option>
+              <option value="luxury">فاخرة</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="filterPrice">نطاق السعر</label>
+            <select id="filterPrice" class="form-select" aria-label="فلتر السعر">
+              <option value="all">جميع الأسعار</option>
+              <option value="budget">حتى 500 ريال</option>
+              <option value="mid">500 – 700 ريال</option>
+              <option value="premium">أكثر من 700 ريال</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="filterCap">عدد الركاب</label>
+            <select id="filterCap" class="form-select" aria-label="فلتر عدد الركاب">
+              <option value="all">جميع السعات</option>
+              <option value="4">4 ركاب</option>
+              <option value="5">5 ركاب</option>
+              <option value="7">7 ركاب</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Bar -->
+    <div class="results-bar">
+      <p class="results-count" id="resultsCount" aria-live="polite">تم العثور على <strong>12</strong> سيارة</p>
+      <div class="sort-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="21" y1="10" x2="7" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="7" y2="18"/></svg>
+        <label class="sr-only" for="filterSort">ترتيب النتائج</label>
+        <select id="filterSort" class="form-select" style="width:auto;padding:.6rem 1rem;font-size:.9rem">
+          <option value="default">الترتيب الافتراضي</option>
+          <option value="price-asc">السعر: من الأقل للأعلى</option>
+          <option value="price-desc">السعر: من الأعلى للأقل</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Cars Grid — 12 HARDCODED car cards (Rule 3) -->
+    <div class="cars-grid" id="carsGrid" role="list" aria-label="قائمة السيارات المتاحة">
+
+      <!-- Car 1: Mercedes S-Class -->
+      <article class="car-card" role="listitem">
+        <div class="car-img-wrap">
+          <img src="https://images.unsplash.com/photo-1706977384830-df8b515e6b70?w=800&q=80" alt="مرسيدس إس كلاس 2024 - سيارة فاخرة للتأجير مع سائق" loading="lazy" width="800" height="220">
+          <span class="car-badge car-badge-type">فاخرة</span>
+          <span class="car-badge car-badge-price">800 ريال/يوم</span>
+          <div class="car-capacity-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>4 ركاب</span>
+          </div>
+        </div>
+        <div class="car-body">
+          <h2 class="car-name">مرسيدس إس كلاس 2024</h2>
+          <p class="car-desc">سيارة فاخرة بمواصفات عالمية تجمع بين الأناقة والراحة القصوى</p>
+          <div class="car-features">
+            <div class="car-feature">مقاعد جلدية فاخرة</div>
+            <div class="car-feature">نظام ملاحة متطور</div>
+            <div class="car-feature">تكييف أوتوماتيكي</div>
+          </div>
+          <a href="/templates/booking/index.html?car=mercedes-s-class" class="btn-car-detail">عرض التفاصيل والحجز</a>
+        </div>
+      </article>
+
+      <!-- Car 2: BMW 7 Series -->
+      <article class="car-card" role="listitem">
+        <div class="car-img-wrap">
+          <img src="https://images.unsplash.com/photo-1734299388217-2ebc605ef43f?w=800&q=80" alt="بي إم دبليو الفئة السابعة 2024 - سيارة فاخرة ألمانية للتأجير" loading="lazy" width="800" height="220">
+          <span class="car-badge car-badge-type">فاخرة</span>
+          <span class="car-badge car-badge-price">750 ريال/يوم</span>
+          <div class="car-capacity-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>4 ركاب</span>
+          </div>
+        </div>
+        <div class="car-body">
+          <h2 class="car-name">بي إم دبليو الفئة السابعة 2024</h2>
+          <p class="car-desc">تقنية ألمانية متقدمة مع أداء استثنائي وراحة لا مثيل لها</p>
+          <div class="car-features">
+            <div class="car-feature">شاشة ترفيهية خلفية كبيرة</div>
+            <div class="car-feature">مقاعد مدفأة ومبردة</div>
+            <div class="car-feature">صوت Bowers & Wilkins</div>
+          </div>
+          <a href="/templates/booking/index.html?car=bmw-7-series" class="btn-car-detail">عرض التفاصيل والحجز</a>
+        </div>
+      </article>
+
+      <!-- Car 3: Lexus LS -->
+      <article class="car-card" role="listitem">
+        <div class="car-img-wrap">
+          <img src="https://images.unsplash.com/photo-1657715978164-8a586531686e?w=800&q=80" alt="لكزس إل إس 500 2024 - سيارة يابانية فاخرة للتأجير" loading="lazy" width="800" height="220">
+          <span class="car-badge car-badge-type">فاخرة</span>
+          <span class="car-badge car-badge-price">700 ريال/يوم</span>
+          <div class="car-capacity-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>4 ركاب</span>
+          </div>
+        </div>
+        <div class="car-body">
+          <h2 class="car-name">لكزس إل إس 500 2024</h2>
+          <p class="car-desc">راحة يابانية فائقة مع تصميم عصري أنيق وأداء هجين موثوق</p>
+          <div class="car-features">
+            <div class="car-feature">مقاعد مساج متطورة</div>
+            <div class="car-feature">إضاءة محيطية 64 لوناً</div>
+            <div class="car-feature">تحكم صوتي ذكي</div>
+          </div>
+          <a href="/templates/booking/index.html?car=lexus-ls-500" class="btn-car-detail">عرض التفاصيل والحجز</a>
+        </div>
+      </article>
+
+      <!-- Car 4: Audi A8 -->
+      <article class="car-card" role="listitem">
+        <div class="car-img-wrap">
+          <img src="https://images.unsplash.com/photo-1764605206511-7a649d9df63b?w=800&q=80" alt="أودي A8 L 2024 - سيدان فاخرة ألمانية للتأجير مع سائق" loading="lazy" width="800" height="220">
+          <span class="car-badge car-badge-type">فاخرة</span>
+          <span class="car-badge car-badge-price">780 ريال/يوم</span>
+          <div class="car-capacity-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>4 ركاب</span>
+          </div>
+        </div>
+        <div class="car-body">
+          <h2 class="car-name">أودي A8 L 2024</h2>
+          <p class="car-desc">سيارة ألمانية أنيقة بتصميم هندسي متطور وأداء قوي يناسب رجال الأعمال</p>
+          <div class="car-features">
+            <div class="car-feature">دفع رباعي Quattro</div>
+            <div class="car-feature">تصميم هندسي عصري</div>
+            <div class="car-feature">قيادة شبه ذاتية</div>
+          </div>
+          <a href="/templates/booking/index.html?car=audi-a8" class="btn-car-detail">عرض التفاصيل والحجز</a>
+        </div>
+      </article>
+
+      <!-- Car 5: Range Rover Vogue -->
+      <article class="car-card" role="listitem">
+        <div class="car-img-wrap">
+          <img src="https://images.unsplash.com/photo-1625231337975-a6b35e1e852f?w=800&q=80" alt="رنج روفر فوج 2024 - دفع رباعي بريطاني فاخر للتأجير" loading="lazy" width="800" height="220">
+          <span class="car-badge car-badge-type">دفع رباعي</span>
+          <span class="car-badge car-badge-price">900 ريال/يوم</span>
+          <div class="car-capacity-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>5 ركاب</span>
+          </div>
+        </div>
+        <div class="car-body">
+          <h2 class="car-name">رنج روفر فوج 2024</h2>
+          <p class="car-desc">الفخامة البريطانية بأبهى صورها — دفع رباعي فارهة للمناسبات الراقية</p>
+          <div class="car-features">
+            <div class="car-feature">تعليق هوائي متطور</div>
+            <div class="car-feature">فتحة سقف بانورامية</div>
+            <div class="car-feature">نظام صوت Meridian</div>
+          </div>
+          <a href="/templates/booking/index.html?car=range-rover-vogue" class="btn-car-detail">عرض التفاصيل والحجز</a>
+        </div>
+      </article>
+
+      <!-- Car 6: Mercedes GLS -->
+      <article class="car-card" role="listitem">
+        <div class="car-img-wrap">
+          <img src="https://images.unsplash.com/photo-1671993289543-8b3d2a77024a?w=800&q=80" alt="مرسيدس GLS 600 2024 - دفع رباعي فاخر لسبعة ركاب للتأجير" loading="lazy" width="800" height="220">
+          <span class="car-badge car-badge-type">دفع رباعي</span>
+          <span class="car-badge car-badge-price">950 ريال/يوم</span>
+          <div class="car-capacity-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>7 ركاب</span>
+          </div>
+        </div>
+        <div class="car-body">
+          <h2 class="car-name">مرسيدس GLS 600 2024</h2>
+          <p class="car-desc">كبرى سيارات الدفع الرباعي الفاخرة — مساحة ملكية وراحة استثنائية</p>
+          <div class="car-features">
+            <div class="car-feature">7 مقاعد جلدية فاخرة</div>
+            <div class="car-feature">تقنية MBUX المتطورة</div>
+            <div class="car-feature">أعلى تقنيات المرسيدس</div>
+          </div>
+          <a href="/templates/booking/index.html?car=mercedes-gls" class="btn-car-detail">عرض التفاصيل والحجز</a>
+        </div>
+      </article>
+
+      <!-- Car 7: Cadillac Escalade -->
+      <article class="car-card" role="listitem">
+        <div class="car-img-wrap">
+          <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?w=800&q=80" alt="كاديلاك إسكاليد 2024 - دفع رباعي أمريكي فاخر للتأجير" loading="lazy" width="800" height="220">
+          <span class="car-badge car-badge-type">دفع رباعي</span>
+          <span class="car-badge car-badge-price">780 ريال/يوم</span>
+          <div class="car-capacity-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>7 ركاب</span>
+          </div>
+        </div>
+        <div class="car-body">
+          <h2 class="car-name">كاديلاك إسكاليد 2024</h2>
+          <p class="car-desc">قمة الفخامة الأمريكية — حضور طاغٍ وداخلية فاخرة بمساحات واسعة</p>
+          <div class="car-features">
+            <div class="car-feature">شاشة منحنية 38 بوصة</div>
+            <div class="car-feature">صوت AKG الاحترافي</div>
+            <div class="car-feature">مساحة أمتعة ضخمة</div>
+          </div>
+          <a href="/templates/booking/index.html?car=cadillac-escalade" class="btn-car-detail">عرض التفاصيل والحجز</a>
+        </div>
+      </article>
+
+      <!-- Car 8: Land Cruiser -->
+      <article class="car-card" role="listitem">
+        <div class="car-img-wrap">
+          <img src="https://images.unsplash.com/photo-1735620731955-b047a7122892?w=800&q=80" alt="تويوتا لاند كروزر 2024 - دفع رباعي عائلي للتأجير" loading="lazy" width="800" height="220">
+          <span class="car-badge car-badge-type">دفع رباعي</span>
+          <span class="car-badge car-badge-price">650 ريال/يوم</span>
+          <div class="car-capacity-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>7 ركاب</span>
+          </div>
+        </div>
+        <div class="car-body">
+          <h2 class="car-name">تويوتا لاند كروزر 2024</h2>
+          <p class="car-desc">دفع رباعي أسطوري للعائلات والرحلات الطويلة مع قدرات طرق وعرة</p>
+          <div class="car-features">
+            <div class="car-feature">7 مقاعد مريحة</div>
+            <div class="car-feature">قدرات طرق وعرة</div>
+            <div class="car-feature">نظام ترفيه خلفي</div>
+          </div>
+          <a href="/templates/booking/index.html?car=land-cruiser-2024" class="btn-car-detail">عرض التفاصيل والحجز</a>
+        </div>
+      </article>
+
+      <!-- Car 9: Chevrolet Tahoe -->
+      <article class="car-card" role="listitem">
+        <div class="car-img-wrap">
+          <img src="https://images.unsplash.com/photo-1551830820-330a71b99659?w=800&q=80" alt="شيفروليه تاهو 2024 - دفع رباعي أمريكي للتأجير" loading="lazy" width="800" height="220">
+          <span class="car-badge car-badge-type">دفع رباعي</span>
+          <span class="car-badge car-badge-price">620 ريال/يوم</span>
+          <div class="car-capacity-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>7 ركاب</span>
+          </div>
+        </div>
+        <div class="car-body">
+          <h2 class="car-name">شيفروليه تاهو 2024</h2>
+          <p class="car-desc">الدفع الرباعي الأمريكية الكلاسيكية — مريحة وواسعة للعائلات الكبيرة</p>
+          <div class="car-features">
+            <div class="car-feature">7 مقاعد واسعة</div>
+            <div class="car-feature">نظام ترفيه متطور</div>
+            <div class="car-feature">أداء قوي وموثوق</div>
+          </div>
+          <a href="/templates/booking/index.html?car=chevrolet-tahoe" class="btn-car-detail">عرض التفاصيل والحجز</a>
+        </div>
+      </article>
+
+      <!-- Car 10: Toyota Camry -->
+      <article class="car-card" role="listitem">
+        <div class="car-img-wrap">
+          <img src="https://images.unsplash.com/photo-1663530079695-f7bea03451bd?w=800&q=80" alt="تويوتا كامري 2024 - سيدان موثوقة للتأجير بسعر مناسب" loading="lazy" width="800" height="220">
+          <span class="car-badge car-badge-type">سيدان</span>
+          <span class="car-badge car-badge-price">500 ريال/يوم</span>
+          <div class="car-capacity-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>4 ركاب</span>
+          </div>
+        </div>
+        <div class="car-body">
+          <h2 class="car-name">تويوتا كامري 2024</h2>
+          <p class="car-desc">سيارة عملية وموثوقة بسعر مناسب ومواصفات ممتازة للتنقل اليومي</p>
+          <div class="car-features">
+            <div class="car-feature">نظام أمان متقدم</div>
+            <div class="car-feature">استهلاك وقود اقتصادي</div>
+            <div class="car-feature">مساحة داخلية واسعة</div>
+          </div>
+          <a href="/templates/booking/index.html?car=toyota-camry" class="btn-car-detail">عرض التفاصيل والحجز</a>
+        </div>
+      </article>
+
+      <!-- Car 11: Audi A6 -->
+      <article class="car-card" role="listitem">
+        <div class="car-img-wrap">
+          <img src="https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800&q=80" alt="أودي A6 2024 - سيدان ألمانية فاخرة للتأجير" loading="lazy" width="800" height="220">
+          <span class="car-badge car-badge-type">سيدان</span>
+          <span class="car-badge car-badge-price">550 ريال/يوم</span>
+          <div class="car-capacity-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>4 ركاب</span>
+          </div>
+        </div>
+        <div class="car-body">
+          <h2 class="car-name">أودي A6 2024</h2>
+          <p class="car-desc">سيدان ألمانية فاخرة تجمع بين الرياضية والأناقة في تصميم عصري</p>
+          <div class="car-features">
+            <div class="car-feature">تصميم رياضي أنيق</div>
+            <div class="car-feature">إضاءة matrix LED</div>
+            <div class="car-feature">مقاعد أمامية مدفأة</div>
+          </div>
+          <a href="/templates/booking/index.html?car=audi-a6" class="btn-car-detail">عرض التفاصيل والحجز</a>
+        </div>
+      </article>
+
+      <!-- Car 12: Hyundai Sonata -->
+      <article class="car-card" role="listitem">
+        <div class="car-img-wrap">
+          <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800&q=80" alt="هيونداي سوناتا 2024 - سيدان اقتصادية أنيقة للتأجير" loading="lazy" width="800" height="220">
+          <span class="car-badge car-badge-type">سيدان</span>
+          <span class="car-badge car-badge-price">420 ريال/يوم</span>
+          <div class="car-capacity-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>4 ركاب</span>
+          </div>
+        </div>
+        <div class="car-body">
+          <h2 class="car-name">هيونداي سوناتا 2024</h2>
+          <p class="car-desc">سيدان اقتصادية أنيقة بمواصفات ممتازة وسعر مناسب للتنقلات اليومية</p>
+          <div class="car-features">
+            <div class="car-feature">اقتصاد عالي في الوقود</div>
+            <div class="car-feature">ضمان شامل 5 سنوات</div>
+            <div class="car-feature">مساحة داخلية مريحة</div>
+          </div>
+          <a href="/templates/booking/index.html?car=hyundai-sonata" class="btn-car-detail">عرض التفاصيل والحجز</a>
+        </div>
+      </article>
+
+    </div><!-- /cars-grid -->
+
+    <!-- Pagination — visual only, cards are frozen -->
+    <nav class="y-pagination" aria-label="صفحات النتائج">
+      <div class="y-page-item active"><a class="y-page-link" href="#" aria-label="الصفحة 1" aria-current="page">1</a></div>
+      <div class="y-page-item"><a class="y-page-link" href="#" aria-label="الصفحة 2">2</a></div>
+      <div class="y-page-item"><a class="y-page-link" href="#" aria-label="الصفحة 3">3</a></div>
+    </nav>
+
+  </div><!-- /container -->
+
+  <div id="site-footer"></div>
+
+  <script src="/js/utils.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/header.js" defer></script>
+  <script src="/js/pages/cars.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+/* ═══════════════════════════════════════════════
+   DRIVE PRO — Booking / Car Detail Page Styles
+   ═══════════════════════════════════════════════ */
+
+.detail-page { padding: var(--y-space-xxl) 0; }
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--y-space-xxl);
+  align-items: start;
+}
+
+.detail-image {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: var(--y-radius-xl);
+  box-shadow: var(--y-shadow-l);
+}
+
+.detail-name    { font-size: 1.75rem; font-weight: 800; margin-bottom: var(--y-space-xs); color: var(--y-color-text); }
+.detail-price   { font-size: 1.5rem; font-weight: var(--y-weight-bold); color: var(--y-color-primary); margin-bottom: var(--y-space-m); }
+.detail-features { display: flex; flex-direction: column; gap: var(--y-space-xs); margin-bottom: var(--y-space-l); }
+.detail-feature {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--y-font-s);
+  color: var(--y-color-text-muted);
+}
+.detail-feature::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: var(--y-color-primary);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Cost Summary ────────────────────── */
+.booking-cost-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--y-space-xs) 0;
+  font-size: var(--y-font-s);
+}
+.booking-cost-row.total {
+  font-size: var(--y-font-l);
+  font-weight: var(--y-weight-bold);
+  border-top: 2px solid var(--y-color-border);
+  padding-top: 0.875rem;
+  margin-top: var(--y-space-xs);
+}
+.booking-cost-row.total .cost-val { color: var(--y-color-primary); font-size: 1.4rem; }
+.cost-label { color: var(--y-color-text-muted); }
+
+.deposit-box {
+  background: var(--y-color-secondary-subtle);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: var(--y-radius-m);
+  padding: 0.875rem var(--y-space-m);
+  font-size: 0.88rem;
+  margin-top: var(--y-space-s);
+}
+.deposit-box strong { color: var(--y-color-secondary); }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE STYLES
+   ═══════════════════════════════════════ */
+
+/* ── Large Desktop (lg) ─────────────── */
+@media (max-width: 1200px) {
+  .detail-grid { gap: var(--y-space-xl); }
+  .detail-image { height: 300px; }
+}
+
+/* ── Tablet (md) ────────────────────── */
+@media (max-width: 992px) {
+  .detail-grid { grid-template-columns: 1fr; }
+  .detail-image { height: 280px; }
+  .detail-page { padding: var(--y-space-xl) 0; }
+}
+
+/* ── Mobile Landscape / Large Phone (sm) */
+@media (max-width: 768px) {
+  .detail-image { height: 240px; }
+  .detail-name { font-size: 1.4rem; }
+  .detail-price { font-size: 1.25rem; }
+  .detail-page { padding: var(--y-space-l) 0; }
+}
+
+/* ── Small Phone (xs) ───────────────── */
+@media (max-width: 480px) {
+  .detail-image { height: 200px; }
+  .detail-name { font-size: 1.25rem; }
+  .detail-page { padding: var(--y-space-m) 0; }
+}
