@@ -1,6 +1,7 @@
 /* ═══════════════════════════════════════════════
    DRIVE PRO — Home Page
-   Booking form duration calc + featured cars render.
+   Booking form: date validation + duration calc.
+   Featured cars are FROZEN in HTML (no JS render).
    ═══════════════════════════════════════════════ */
 
 'use strict';
@@ -23,6 +24,7 @@
   if (fields.startDate) fields.startDate.min = today;
   if (fields.endDate)   fields.endDate.min   = today;
 
+  /* ── Duration display — ALIVE ──────── */
   function updateDuration() {
     const { startDate, startTime, endDate, endTime } = fields;
     const sd = startDate?.value, st = startTime?.value;
@@ -65,7 +67,7 @@
   }
 
   function validateForm() {
-    const valid    = isFormValid();
+    const valid     = isFormValid();
     const anyFilled = Object.values(fields).some(f => f?.value);
 
     if (errorMsg) {
@@ -73,19 +75,19 @@
         const { startDate, startTime, endDate, endTime } = fields;
         const sd = startDate?.value, st = startTime?.value;
         const ed = endDate?.value,   et = endTime?.value;
-        let msg = (!sd || !st || !ed || !et)
+        const msg = (!sd || !st || !ed || !et)
           ? 'يرجى تعبئة جميع حقول التاريخ والوقت'
           : 'وقت النهاية يجب أن يكون بعد وقت البداية';
         errorMsg.style.display = 'flex';
-        const spanEl = errorMsg.querySelector('span');
-        if (spanEl) spanEl.textContent = msg;
+        const span = errorMsg.querySelector('span');
+        if (span) span.textContent = msg;
       } else {
         errorMsg.style.display = 'none';
       }
     }
   }
 
-  // Attach change listeners
+  // Attach change listeners to all date/time fields
   Object.values(fields).forEach(f => {
     if (!f) return;
     f.addEventListener('change', updateDuration);
@@ -98,47 +100,20 @@
     });
   }
 
-  // Save search data on button click
+  // Save search to session on button click
   if (searchBtn) {
     searchBtn.addEventListener('click', e => {
       if (!isFormValid()) { e.preventDefault(); return; }
       sessionStorage.setItem('homeSearch', JSON.stringify({
-        pickup:      document.getElementById('pickup')?.value || '',
+        pickup:      document.getElementById('pickup')?.value      || '',
         destination: document.getElementById('destination')?.value || '',
         startDate:   fields.startDate?.value || '',
         startTime:   fields.startTime?.value || '',
-        endDate:     fields.endDate?.value || '',
-        endTime:     fields.endTime?.value || '',
-        carType:     document.getElementById('carType')?.value || ''
+        endDate:     fields.endDate?.value   || '',
+        endTime:     fields.endTime?.value   || '',
+        carType:     document.getElementById('carType')?.value     || ''
       }));
     });
   }
 
-  // Render featured cars (first 4)
-  renderFeaturedCars();
 })();
-
-/**
- * Renders the first 4 cars from carsData into the featured cars grid.
- */
-function renderFeaturedCars() {
-  const wrap = document.getElementById('featuredCarsGrid');
-  if (!wrap) return;
-
-  const featured = carsData.slice(0, 4);
-  wrap.innerHTML = featured.map(car => `
-    <div class="car-card-home">
-      <div class="car-card-img">
-        <img src="${car.image}" alt="${car.name} - سيارة للتأجير" loading="lazy" width="400" height="180">
-        <span class="car-badge car-badge-type">${svgTag(12)} ${getCarTypeLabel(car.type)}</span>
-        <span class="car-badge car-badge-price">${car.price} ر.س/يوم</span>
-      </div>
-      <div class="car-card-body">
-        <h3 class="car-card-name">${car.name}</h3>
-        <p class="car-card-desc">${car.description}</p>
-        <div class="car-card-meta">${svgCar(14)} <span>${car.capacity} ركاب</span></div>
-        <a href="/templates/booking/index.html?car=${car.id}" class="btn-book-home">احجز الآن</a>
-      </div>
-    </div>
-  `).join('');
-}

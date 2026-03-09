@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>الدفع الآمن — درايف برو | إتمام حجز السيارة</title>
+  <meta name="description" content="أتمم عملية الدفع الآمن في درايف برو لإتمام حجز سيارتك الفاخرة. ندعم الدفع بالبطاقة والتحويل البنكي والنقد.">
+  <meta name="keywords" content="دفع آمن, إتمام الحجز, بطاقة ائتمانية, درايف برو, تأجير سيارات">
+  <meta name="author" content="DRIVE PRO">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://drivepro.sa/templates/payment/">
+
+  <meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="درايف برو">
+  <meta property="og:title" content="الدفع الآمن — درايف برو"><meta property="og:description" content="أتمم عملية الدفع الآمن لإتمام حجز سيارتك الفاخرة">
+  <meta property="og:url" content="https://drivepro.sa/templates/payment/"><meta property="og:image" content="/assets/imgs/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="درايف برو - الدفع الآمن">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="الدفع الآمن — درايف برو"><meta name="twitter:description" content="أتمم عملية الدفع الآمن لإتمام حجزك"><meta name="twitter:image" content="/assets/imgs/og-image.png"><meta name="twitter:image:alt" content="درايف برو - الدفع الآمن">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/imgs/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/imgs/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/assets/imgs/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/imgs/favicon.ico">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="/base/reset.css">
+  <link rel="stylesheet" href="/base/tokens.css">
+  <link rel="stylesheet" href="/base/typography.css">
+  <link rel="stylesheet" href="/base/utilities.css">
+  <link rel="stylesheet" href="/components/headers.css">
+  <link rel="stylesheet" href="/components/footer.css">
+  <link rel="stylesheet" href="/components/buttons.css">
+  <link rel="stylesheet" href="/components/inputs.css">
+  <link rel="stylesheet" href="/components/breadcrumbs.css">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"درايف برو","url":"https://drivepro.sa","inLanguage":"ar"}</script>
+</head>
+<body>
+
+  <div id="site-header" role="banner"></div>
+
+  <main class="payment-page" role="main">
+    <div class="container">
+
+      <!-- Progress Steps -->
+      <div class="booking-steps" role="list" aria-label="خطوات الحجز" style="margin-bottom:2.5rem">
+        <div class="booking-step completed" role="listitem"><div class="step-num" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><span class="step-label">السيارة</span></div>
+        <div class="step-connector" aria-hidden="true"></div>
+        <div class="booking-step completed" role="listitem"><div class="step-num" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><span class="step-label">الحجز</span></div>
+        <div class="step-connector" aria-hidden="true"></div>
+        <div class="booking-step completed" role="listitem"><div class="step-num" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><span class="step-label">المراجعة</span></div>
+        <div class="step-connector" aria-hidden="true"></div>
+        <div class="booking-step active" role="listitem" aria-current="step"><div class="step-num" aria-hidden="true">4</div><span class="step-label">الدفع</span></div>
+        <div class="step-connector" aria-hidden="true"></div>
+        <div class="booking-step" role="listitem"><div class="step-num" aria-hidden="true">5</div><span class="step-label">التأكيد</span></div>
+      </div>
+
+      <!-- Header -->
+      <div class="payment-header animate-fade-up">
+        <h1>الدفع الآمن</h1>
+        <p>اختر طريقة الدفع وأدخل بياناتك لإتمام الحجز</p>
+        <div class="payment-secure">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>جميع المعاملات مشفرة وآمنة بتقنية SSL 256-bit</span>
+        </div>
+      </div>
+
+      <div class="payment-grid">
+
+        <!-- Payment Form -->
+        <div class="card card-p animate-fade-up">
+          <form id="paymentForm" novalidate>
+
+            <!-- Payment Method Selection — ALIVE -->
+            <div style="margin-bottom:2rem">
+              <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:var(--y-space-m)">طريقة الدفع</h2>
+              <div class="payment-methods" role="group" aria-label="اختر طريقة الدفع">
+
+                <button type="button" class="pay-method-btn active" data-method="credit" aria-pressed="true">
+                  <div class="pay-method-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+                  <span class="pay-method-label"><span dir="ltr">Visa / MasterCard</span></span>
+                  <svg class="pay-method-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </button>
+
+                <button type="button" class="pay-method-btn" data-method="bank" aria-pressed="false">
+                  <div class="pay-method-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+                  <span class="pay-method-label">تحويل بنكي</span>
+                  <svg class="pay-method-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </button>
+
+                <button type="button" class="pay-method-btn" data-method="cash" aria-pressed="false">
+                  <div class="pay-method-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                  <span class="pay-method-label">نقداً عند الاستلام</span>
+                  <svg class="pay-method-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </button>
+
+              </div>
+            </div>
+
+            <!-- Credit Card Panel — ALIVE -->
+            <div id="panel-credit" class="pay-panel active" aria-label="بيانات البطاقة الائتمانية">
+              <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:1.25rem">بيانات البطاقة</h3>
+              <div class="form-group">
+                <label class="form-label" for="cardNumber">رقم البطاقة *</label>
+                <div class="input-wrap">
+                  <span class="input-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
+                  <input type="text" id="cardNumber" class="form-input has-icon" placeholder="1234 5678 9012 3456" maxlength="19" dir="ltr" inputmode="numeric" autocomplete="cc-number">
+                </div>
+                <div id="cardNumberErr" class="form-error" style="display:none" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span></span></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cardName">اسم حامل البطاقة * <span style="font-size:.78rem;color:var(--y-color-text-muted);font-weight:400">(حروف إنجليزية فقط)</span></label>
+                <input type="text" id="cardName" class="form-input" placeholder="MOHAMMED AL-AMRI" dir="ltr" style="text-transform:uppercase" autocomplete="cc-name">
+                <div id="cardNameErr" class="form-error" style="display:none" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span></span></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--y-space-m)">
+                <div class="form-group">
+                  <label class="form-label" for="expiryDate">تاريخ الانتهاء * <span style="font-size:.75rem;color:var(--y-color-text-muted);font-weight:400">MM/YY</span></label>
+                  <input type="text" id="expiryDate" class="form-input" placeholder="12/27" maxlength="5" dir="ltr" inputmode="numeric" autocomplete="cc-exp">
+                  <div id="expiryDateErr" class="form-error" style="display:none" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span></span></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cvv">CVV *</label>
+                  <div class="input-wrap">
+                    <span class="input-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                    <input type="text" id="cvv" class="form-input has-icon" placeholder="123" maxlength="3" dir="ltr" inputmode="numeric" autocomplete="cc-csc">
+                  </div>
+                  <div id="cvvErr" class="form-error" style="display:none" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span></span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bank Transfer Panel -->
+            <div id="panel-bank" class="pay-panel" style="display:none" aria-label="تعليمات التحويل البنكي">
+              <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:1.25rem">تعليمات التحويل البنكي</h3>
+              <div class="alert alert-info" style="margin-bottom:var(--y-space-m)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span>يرجى تحويل المبلغ إلى الحساب البنكي التالي</span>
+              </div>
+              <div class="bank-details">
+                <div class="bank-row"><span class="bank-label">اسم البنك</span><span class="bank-val">البنك الأهلي السعودي</span></div>
+                <div class="bank-row"><span class="bank-label">اسم الحساب</span><span class="bank-val">DRIVE PRO</span></div>
+                <div class="bank-row"><span class="bank-label">رقم الحساب (IBAN)</span><span class="bank-val" dir="ltr" style="font-size:.85rem">SA1234567890123456789012</span></div>
+                <div class="bank-row"><span class="bank-label">المبلغ المطلوب</span><span class="bank-total">3,260.00 ريال</span></div>
+              </div>
+              <div class="alert alert-warning" style="margin-top:var(--y-space-m)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div><strong>مهم:</strong> أرسل إيصال التحويل عبر الواتساب على <span dir="ltr">+966 50 123 4567</span></div>
+              </div>
+            </div>
+
+            <!-- Cash Panel -->
+            <div id="panel-cash" class="pay-panel" style="display:none" aria-label="الدفع نقداً">
+              <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:1.25rem">الدفع نقداً عند الاستلام</h3>
+              <div class="card" style="background:var(--y-color-primary-subtle);border-color:rgba(44,95,111,.2)">
+                <div class="card-p">
+                  <div class="cash-check-item">
+                    <svg class="cash-check-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <div><div class="cash-check-label">دفع آمن ومريح</div><div class="cash-check-desc">يمكنك الدفع نقداً عند استلام السيارة. تأكد من إحضار المبلغ الكامل.</div></div>
+                  </div>
+                  <div class="cash-check-item">
+                    <svg class="cash-check-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <div><div class="cash-check-label">المبلغ المطلوب</div><div class="cash-check-val">3,260.00 ريال</div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="alert alert-warning" style="margin-top:var(--y-space-m)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div><strong>تنبيه:</strong> يرجى التواصل معنا قبل 24 ساعة على <span dir="ltr">+966 50 123 4567</span></div>
+              </div>
+            </div>
+
+            <button type="submit" id="paySubmitBtn" class="btn btn-primary btn-full btn-lg" style="margin-top:1.75rem">
+              تأكيد الدفع وإتمام الحجز
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <p class="terms-note" style="margin-top:var(--y-space-m)">
+              بالضغط على "تأكيد الدفع"، أنت توافق على <a href="/templates/terms/index.html">الشروط والأحكام</a>
+            </p>
+          </form>
+        </div>
+
+        <!-- Order Summary — HARDCODED (Rule 3) -->
+        <div class="order-summary animate-fade-up">
+          <div class="card card-p">
+            <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:1.25rem">ملخص الطلب</h2>
+            <div class="summary-car-mini">
+              <img src="https://images.unsplash.com/photo-1706977384830-df8b515e6b70?w=200&q=80" alt="مرسيدس إس كلاس 2024" loading="lazy" width="80" height="50">
+              <div>
+                <div style="font-weight:700;font-size:var(--y-font-s);color:var(--y-color-text)">مرسيدس إس كلاس 2024</div>
+                <div style="font-size:var(--y-font-xs);color:var(--y-color-text-muted)">3 أيام — الرياض ← جدة</div>
+              </div>
+            </div>
+            <div style="padding-bottom:var(--y-space-m);border-bottom:1px solid var(--y-color-border);margin-bottom:var(--y-space-m)">
+              <p style="font-size:.82rem;color:var(--y-color-text-muted);margin-bottom:.35rem">مدة الحجز</p>
+              <p style="font-weight:600;color:var(--y-color-text);font-size:var(--y-font-s)">الإثنين 15 – الخميس 18 أبريل 2026</p>
+            </div>
+            <div style="margin-bottom:var(--y-space-m)">
+              <div class="summary-row"><span class="s-label">المبلغ الأساسي</span><span>2,400.00 ريال</span></div>
+              <div class="summary-row"><span class="s-label">ضريبة القيمة المضافة (15%)</span><span>360.00 ريال</span></div>
+              <div class="summary-row"><span class="s-label">مبلغ الضمان</span><span>500.00 ريال</span></div>
+            </div>
+            <div class="summary-total-row" style="margin-bottom:1.25rem">
+              <span class="summary-total-label">الإجمالي</span>
+              <span class="summary-total-val">3,260.00 ريال</span>
+            </div>
+            <div class="summary-features">
+              <div class="summary-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg><span>دفع آمن مشفر 256-bit</span></div>
+              <div class="summary-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>تأكيد فوري عبر الواتساب</span></div>
+              <div class="summary-feature"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>إلغاء مجاني حتى 48 ساعة</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/utils.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/header.js" defer></script>
+  <script src="/js/pages/payment.js" defer></script>
+  <link rel="stylesheet" href="/templates/booking-summary/style.css">
+
+</body>
+</html>

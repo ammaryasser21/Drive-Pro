@@ -1,0 +1,366 @@
+/* ═══════════════════════════════════════════════
+   DRIVE PRO — Car Details Page Styles
+   ═══════════════════════════════════════════════ */
+
+.car-details-page { padding: 2rem 0 5rem; }
+
+/* ════════════ LAYOUT ════════════ */
+.cd-layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: var(--y-space-xxl);
+  align-items: start;
+  margin-bottom: 4rem;
+}
+
+/* ════════════ GALLERY ════════════ */
+.cd-gallery-col { display: flex; flex-direction: column; gap: var(--y-space-l); }
+
+.cd-main-img-wrap {
+  position: relative;
+  border-radius: var(--y-radius-xl);
+  overflow: hidden;
+  background: var(--y-color-bg);
+  aspect-ratio: 16 / 10;
+}
+
+.cd-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.2s ease;
+  display: block;
+}
+
+.cd-type-badge {
+  position: absolute;
+  top: var(--y-space-m);
+  inset-inline-end: var(--y-space-m);
+  background: rgba(44, 95, 111, 0.92);
+  color: #fff;
+  padding: 0.4rem var(--y-space-m);
+  border-radius: var(--y-radius-full);
+  font-size: var(--y-font-s);
+  font-weight: var(--y-weight-semibold);
+  backdrop-filter: blur(4px);
+}
+
+/* ── Thumbnails ──────────────────── */
+.cd-thumbs {
+  display: flex;
+  gap: var(--y-space-s);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 4px;
+}
+
+.cd-thumb {
+  flex-shrink: 0;
+  width: 90px;
+  height: 60px;
+  border-radius: var(--y-radius-s);
+  overflow: hidden;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: border-color var(--y-transition-fast), opacity var(--y-transition-fast);
+  background: none;
+  padding: 0;
+}
+.cd-thumb:hover { opacity: 0.85; border-color: var(--y-color-primary); }
+.cd-thumb.active { border-color: var(--y-color-primary); }
+.cd-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ── Services Card ───────────────── */
+.cd-services-card { border-radius: var(--y-radius-xl); }
+.cd-services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--y-space-s) var(--y-space-m);
+  margin-top: var(--y-space-m);
+}
+.cd-service-item {
+  display: flex;
+  align-items: center;
+  gap: var(--y-space-xs);
+  font-size: var(--y-font-s);
+  color: var(--y-color-text-muted);
+}
+.cd-service-item svg { color: var(--y-color-success); flex-shrink: 0; }
+
+/* ════════════ INFO COLUMN ════════════ */
+.cd-info-col { display: flex; flex-direction: column; gap: var(--y-space-l); }
+
+/* ── Car Header ──────────────────── */
+.cd-car-header {
+  background: var(--y-color-bg-subtle);
+  border: 1px solid var(--y-color-border);
+  border-radius: var(--y-radius-xl);
+  padding: var(--y-space-l);
+}
+
+.cd-car-title-row { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: var(--y-space-s); }
+.cd-car-name { font-size: 1.6rem; font-weight: 800; color: var(--y-color-text); margin-bottom: 0; }
+
+.cd-car-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--y-space-l);
+  margin-bottom: var(--y-space-m);
+  flex-wrap: wrap;
+}
+
+.cd-rating { display: flex; align-items: center; gap: var(--y-space-xs); }
+.cd-stars   { color: var(--y-color-secondary); font-size: 1rem; }
+.cd-rating-num { font-weight: var(--y-weight-bold); font-size: var(--y-font-m); color: var(--y-color-text); }
+.cd-rating-count { font-size: var(--y-font-s); color: var(--y-color-text-muted); }
+
+.cd-capacity-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--y-space-xs);
+  font-size: var(--y-font-s);
+  color: var(--y-color-text-muted);
+  background: var(--y-color-primary-subtle);
+  padding: 0.3rem var(--y-space-s);
+  border-radius: var(--y-radius-full);
+}
+.cd-capacity-badge svg { color: var(--y-color-primary); }
+
+.cd-price-display { display: flex; align-items: baseline; gap: var(--y-space-xs); }
+.cd-price-main { font-size: 2rem; font-weight: 800; color: var(--y-color-primary); }
+.cd-price-unit { font-size: var(--y-font-m); color: var(--y-color-text-muted); }
+
+/* ── Section title shared ────────── */
+.cd-section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--y-space-s);
+  font-size: var(--y-font-l);
+  font-weight: var(--y-weight-bold);
+  color: var(--y-color-text);
+  margin-bottom: var(--y-space-m);
+}
+.cd-section-title svg { color: var(--y-color-primary); flex-shrink: 0; }
+
+/* ── Specs Grid ──────────────────── */
+.cd-specs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--y-space-m);
+}
+
+.cd-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: var(--y-space-m);
+  background: var(--y-color-bg);
+  border-radius: var(--y-radius-m);
+  border: 1px solid var(--y-color-border);
+  transition: border-color var(--y-transition-fast);
+}
+.cd-spec-item:hover { border-color: var(--y-color-primary); }
+
+.cd-spec-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--y-color-primary-subtle);
+  border-radius: var(--y-radius-s);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--y-color-primary);
+  margin-bottom: 0.25rem;
+}
+.cd-spec-label { font-size: var(--y-font-xs); color: var(--y-color-text-muted); }
+.cd-spec-val   { font-size: var(--y-font-s); font-weight: var(--y-weight-semibold); color: var(--y-color-text); }
+
+/* ── Features Tags ───────────────── */
+.cd-features-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--y-space-s);
+  margin-top: var(--y-space-s);
+}
+.cd-feature-tag {
+  padding: 0.35rem var(--y-space-m);
+  background: var(--y-color-primary-subtle);
+  color: var(--y-color-primary);
+  border-radius: var(--y-radius-full);
+  font-size: var(--y-font-s);
+  font-weight: var(--y-weight-medium);
+  border: 1px solid rgba(44, 95, 111, 0.15);
+}
+
+/* ── Booking Sidebar ─────────────── */
+.cd-booking-sidebar { position: sticky; top: 90px; }
+
+.cd-price-preview-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: var(--y-space-xs);
+  margin-bottom: var(--y-space-l);
+  padding-bottom: var(--y-space-m);
+  border-bottom: 1px solid var(--y-color-border);
+}
+.cd-sidebar-price-label { font-size: var(--y-font-s); color: var(--y-color-text-muted); }
+.cd-sidebar-price-main { font-size: 1.5rem; font-weight: 800; color: var(--y-color-primary); }
+
+.cd-price-preview {
+  background: var(--y-color-bg);
+  border-radius: var(--y-radius-m);
+  padding: var(--y-space-m);
+  margin-top: var(--y-space-s);
+  font-size: var(--y-font-s);
+  border: 1px solid var(--y-color-border);
+  min-height: 0;
+}
+.cd-price-preview:empty { display: none; }
+
+.sidebar-price-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3rem 0;
+  color: var(--y-color-text-muted);
+}
+.sidebar-price-total {
+  display: flex;
+  justify-content: space-between;
+  padding-top: var(--y-space-s);
+  margin-top: var(--y-space-xs);
+  border-top: 2px solid var(--y-color-border);
+  font-weight: var(--y-weight-bold);
+  color: var(--y-color-text);
+  font-size: var(--y-font-m);
+}
+.sidebar-price-total span:last-child { color: var(--y-color-primary); }
+
+.cd-sidebar-note {
+  display: flex;
+  align-items: center;
+  gap: var(--y-space-xs);
+  font-size: var(--y-font-xs);
+  color: var(--y-color-text-muted);
+  margin-top: var(--y-space-s);
+  text-align: center;
+  justify-content: center;
+}
+.cd-sidebar-note svg { color: var(--y-color-success); flex-shrink: 0; }
+
+/* ════════════ REVIEWS SECTION ════════════ */
+.cd-reviews-section { margin-bottom: 4rem; }
+
+.cd-reviews-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--y-space-xl);
+  flex-wrap: wrap;
+  gap: var(--y-space-m);
+}
+.cd-reviews-header h2 { font-size: 1.5rem; font-weight: var(--y-weight-bold); color: var(--y-color-text); margin-bottom: 0; }
+
+.cd-overall-rating { display: flex; align-items: center; gap: var(--y-space-m); }
+.cd-overall-num { font-size: 3rem; font-weight: 800; color: var(--y-color-primary); line-height: 1; }
+.cd-overall-stars { color: var(--y-color-secondary); font-size: 1.2rem; }
+.cd-overall-count { font-size: var(--y-font-s); color: var(--y-color-text-muted); }
+
+.cd-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--y-space-xl);
+}
+
+.cd-review-card {
+  background: var(--y-color-bg-subtle);
+  border: 1px solid var(--y-color-border);
+  border-radius: var(--y-radius-xl);
+  padding: var(--y-space-xl);
+  transition: box-shadow 0.3s;
+}
+.cd-review-card:hover { box-shadow: var(--y-shadow-m); }
+
+.cd-review-header {
+  display: flex;
+  align-items: center;
+  gap: var(--y-space-m);
+  margin-bottom: var(--y-space-m);
+}
+.cd-review-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.cd-reviewer-name { font-weight: var(--y-weight-bold); font-size: var(--y-font-m); color: var(--y-color-text); }
+.cd-review-date   { font-size: var(--y-font-xs); color: var(--y-color-text-muted); }
+.cd-review-stars  { margin-inline-start: auto; color: var(--y-color-secondary); font-size: var(--y-font-s); }
+
+.cd-review-text {
+  font-size: var(--y-font-s);
+  color: var(--y-color-text-muted);
+  line-height: 1.75;
+  margin-bottom: var(--y-space-m);
+}
+
+.cd-review-trip {
+  font-size: var(--y-font-xs);
+  color: var(--y-color-primary);
+  background: var(--y-color-primary-subtle);
+  padding: 0.25rem var(--y-space-s);
+  border-radius: var(--y-radius-full);
+  display: inline-block;
+}
+
+/* ════════════ SIMILAR CARS ════════════ */
+.cd-similar-section { margin-bottom: 4rem; }
+.cd-similar-section .section-title { margin-bottom: var(--y-space-xl); }
+
+.cd-similar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--y-space-xl);
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE STYLES
+   ═══════════════════════════════════════ */
+
+/* ── Large Desktop (lg) ─────────────── */
+@media (max-width: 1200px) {
+  .cd-layout { grid-template-columns: 1fr 360px; gap: var(--y-space-xl); }
+  .cd-reviews-grid { grid-template-columns: 1fr 1fr; }
+  .cd-similar-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── Tablet (md) ────────────────────── */
+@media (max-width: 992px) {
+  .cd-layout { grid-template-columns: 1fr; }
+  .cd-booking-sidebar { position: static; }
+  .cd-specs-grid { grid-template-columns: repeat(3, 1fr); }
+  .cd-reviews-grid { grid-template-columns: 1fr; }
+  .cd-similar-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── Mobile Landscape / Large Phone (sm) */
+@media (max-width: 768px) {
+  .car-details-page { padding: var(--y-space-m) 0 var(--y-space-xxl); }
+  .cd-specs-grid { grid-template-columns: 1fr 1fr; }
+  .cd-services-grid { grid-template-columns: 1fr; }
+  .cd-car-name { font-size: 1.35rem; }
+  .cd-price-main { font-size: 1.5rem; }
+  .cd-similar-grid { grid-template-columns: 1fr; }
+  .cd-reviews-header { flex-direction: column; align-items: flex-start; }
+}
+
+/* ── Small Phone (xs) ───────────────── */
+@media (max-width: 480px) {
+  .cd-specs-grid { grid-template-columns: 1fr 1fr; gap: var(--y-space-s); }
+  .cd-spec-item { padding: var(--y-space-s); }
+  .cd-car-name { font-size: 1.2rem; }
+  .cd-price-main { font-size: 1.3rem; }
+  .cd-thumbs { gap: var(--y-space-xs); }
+  .cd-thumb { width: 72px; height: 48px; }
+}

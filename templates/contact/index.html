@@ -163,24 +163,36 @@
           <form id="contactForm" novalidate>
             <div class="form-row">
               <div class="form-group">
-                <label class="form-label" for="contactName">الاسم الكامل</label>
-                <input type="text" id="contactName" class="form-input" placeholder="محمد أحمد العمري" autocomplete="name">
+                <label class="form-label" for="contactName">الاسم الكامل *</label>
+                <input type="text" id="contactName" class="form-input" placeholder="محمد أحمد العمري" required aria-required="true" aria-describedby="contactNameError" autocomplete="name">
+                <div id="contactNameError" class="form-error" style="display:none" role="alert">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <span></span>
+                </div>
               </div>
               <div class="form-group">
-                <label class="form-label" for="contactPhone">رقم الجوال</label>
-                <input type="tel" id="contactPhone" class="form-input" placeholder="+966 5X XXX XXXX" dir="ltr" autocomplete="tel">
+                <label class="form-label" for="contactPhone">رقم الجوال *</label>
+                <input type="tel" id="contactPhone" class="form-input" placeholder="+966 5X XXX XXXX" dir="ltr" required aria-required="true" aria-describedby="contactPhoneError" autocomplete="tel">
+                <div id="contactPhoneError" class="form-error" style="display:none" role="alert">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <span></span>
+                </div>
               </div>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="contactEmail">البريد الإلكتروني</label>
-              <input type="email" id="contactEmail" class="form-input" placeholder="example@email.com" dir="ltr" autocomplete="email">
+              <label class="form-label" for="contactEmail">البريد الإلكتروني *</label>
+              <input type="email" id="contactEmail" class="form-input" placeholder="example@email.com" dir="ltr" required aria-required="true" aria-describedby="contactEmailError" autocomplete="email">
+              <div id="contactEmailError" class="form-error" style="display:none" role="alert">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span></span>
+              </div>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="contactSubject">الموضوع</label>
+              <label class="form-label" for="contactSubject">الموضوع *</label>
               <div class="select-wrap">
-                <select id="contactSubject" class="form-select">
+                <select id="contactSubject" class="form-select" required aria-required="true" aria-describedby="contactSubjectError">
                   <option value="">اختر الموضوع</option>
                   <option value="booking">استفسار عن الحجز</option>
                   <option value="price">استفسار عن الأسعار</option>
@@ -192,11 +204,19 @@
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </div>
+              <div id="contactSubjectError" class="form-error" style="display:none" role="alert">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span></span>
+              </div>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="contactMessage">الرسالة</label>
-              <textarea id="contactMessage" class="form-input" rows="5" placeholder="اكتب رسالتك هنا..."></textarea>
+              <label class="form-label" for="contactMessage">الرسالة *</label>
+              <textarea id="contactMessage" class="form-input" rows="5" placeholder="اكتب رسالتك هنا..." required aria-required="true" aria-describedby="contactMessageError"></textarea>
+              <div id="contactMessageError" class="form-error" style="display:none" role="alert">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span></span>
+              </div>
             </div>
 
             <button type="submit" class="btn btn-primary btn-full btn-lg">

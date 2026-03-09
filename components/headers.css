@@ -38,6 +38,12 @@
   width: auto;
   display: block;
 }
+.navbar-logo-name {
+  font-size: var(--y-font-xl);
+  font-weight: var(--y-weight-bold);
+  color: var(--y-color-text);
+  letter-spacing: 0.04em;
+}
 
 /* Fallback text logo (if image fails) */
 .nav-logo {

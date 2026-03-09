@@ -19,12 +19,20 @@
 .footer-logo-link {
   display: inline-flex;
   align-items: center;
+  gap: var(--y-space-s);
   margin-bottom: var(--y-space-m);
 }
 .footer-logo {
   height: 44px;
   width: auto;
   display: block;
+  filter: invert(1) brightness(2);
+}
+.footer-logo-name {
+  font-size: var(--y-font-xl);
+  font-weight: var(--y-weight-bold);
+  color: #fff;
+  letter-spacing: 0.04em;
 }
 
 /* Fallback text logo */

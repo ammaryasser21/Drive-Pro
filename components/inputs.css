@@ -84,10 +84,12 @@
 .form-input.has-icon-left {
   padding-inline-start: 2.75rem;
 }
-.form-input.error {
+.form-input.error,
+.form-select.error {
   border-color: var(--y-color-danger);
 }
-.form-input.error:focus {
+.form-input.error:focus,
+.form-select.error:focus {
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
 }
 .form-input:disabled,

@@ -1,6 +1,7 @@
 /* ═══════════════════════════════════════════════
    DRIVE PRO — Booking Page
-   Fills car details & computes live cost summary.
+   ALIVE: form validation + live cost calculation.
+   Car data is FROZEN in HTML (Rule 3).
    ═══════════════════════════════════════════════ */
 
 'use strict';
@@ -9,42 +10,9 @@
   const form = document.getElementById('bookingPageForm');
   if (!form) return;
 
-  const params = new URLSearchParams(window.location.search);
-  const carId  = params.get('car') || 'mercedes-s-class';
-  const car    = getCarById(carId);
-
-  if (!car) {
-    window.location.href = '/templates/cars/index.html';
-    return;
-  }
-
-  // Fill car info into the page
-  setElText('carDetailName',  car.name);
-  setElText('carDetailName2', car.name);
-  setElText('carDetailType',  getCarTypeLabel(car.type));
-  setElText('carDetailPrice', `${car.price} ريال/يوم`);
-  setElText('carDetailCap',   `${car.capacity} ركاب`);
-
-  // Update page title with car name
-  document.title = `حجز ${car.name} — DRIVE PRO`;
-
-  // Breadcrumb dynamic name
-  setElText('carBreadcrumbName', car.name);
-
-  const imgEl = document.getElementById('carDetailImg');
-  if (imgEl) {
-    imgEl.src = car.image;
-    imgEl.alt = `${car.name} - للتأجير مع سائق`;
-  }
-
-  const featWrap = document.getElementById('carDetailFeatures');
-  if (featWrap) {
-    featWrap.innerHTML = car.features
-      .map(f => `<div class="detail-feature">${f}</div>`)
-      .join('');
-  }
-
-  setElText('sumCarName', car.name);
+  // Read frozen car price from HTML
+  const priceText   = document.getElementById('carDetailPrice')?.textContent || '800';
+  const pricePerDay = parseInt(priceText.replace(/\D/g, ''), 10) || 800;
 
   const today = new Date().toISOString().split('T')[0];
   const fields = {
@@ -59,7 +27,7 @@
   if (fields.startDate) fields.startDate.min = today;
   if (fields.endDate)   fields.endDate.min   = today;
 
-  // Pre-fill from home search
+  // Pre-fill from home search session if available
   try {
     const homeSearch = JSON.parse(sessionStorage.getItem('homeSearch') || '{}');
     if (homeSearch.pickup      && fields.pickup)      fields.pickup.value      = homeSearch.pickup;
@@ -70,7 +38,7 @@
     if (homeSearch.endTime     && fields.endTime)      fields.endTime.value     = homeSearch.endTime;
   } catch {}
 
-  /* ── Live cost computation — ALIVE ──── */
+  /* ── Live cost calculation — ALIVE ────── */
   function updateCost() {
     const sd = fields.startDate?.value, st = fields.startTime?.value;
     const ed = fields.endDate?.value,   et = fields.endTime?.value;
@@ -90,7 +58,7 @@
     }
 
     const days    = Math.max(1, Math.ceil(dur.totalHours / 24));
-    const sub     = days * car.price;
+    const sub     = days * pricePerDay;
     const tax     = sub * 0.15;
     const total   = sub + tax + 500;
 
@@ -115,7 +83,7 @@
   }
   updateCost();
 
-  /* ── Field validation helpers ────────── */
+  /* ── Field error helpers ────────────── */
   function showError(fieldId, msg) {
     const errEl = document.getElementById(fieldId + 'Err');
     const input = document.getElementById(fieldId);
@@ -126,7 +94,6 @@
     }
     if (input) input.classList.add('error');
   }
-
   function clearError(fieldId) {
     const errEl = document.getElementById(fieldId + 'Err');
     const input = document.getElementById(fieldId);
@@ -134,14 +101,12 @@
     if (input) input.classList.remove('error');
   }
 
-  /* ── Form submit — ALIVE (validation) ── */
+  /* ── Form submit — ALIVE validation ─── */
   form.addEventListener('submit', e => {
     e.preventDefault();
-
     ['bPickup', 'bStartDate', 'bStartTime', 'bEndDate', 'bEndTime'].forEach(clearError);
 
     let valid = true;
-
     if (!fields.pickup?.value.trim())  { showError('bPickup',    'موقع الانطلاق مطلوب');    valid = false; }
     if (!fields.startDate?.value)      { showError('bStartDate', 'تاريخ البداية مطلوب');    valid = false; }
     if (!fields.startTime?.value)      { showError('bStartTime', 'وقت البداية مطلوب');      valid = false; }
@@ -161,10 +126,13 @@
 
     const costInfo = updateCost();
 
-    // Save booking summary to session (will be read by payment page)
+    // Read frozen car name from page HTML
+    const carName = document.getElementById('carDetailName2')?.textContent || 'مرسيدس إس كلاس 2024';
+
+    // Save booking summary for next steps
     sessionStorage.setItem('bookingSummary', JSON.stringify({
-      carId:          car.id,
-      carName:        car.name,
+      carId:          'mercedes-s-class',
+      carName,
       pickupLocation: fields.pickup.value,
       destination:    fields.destination?.value || '',
       startDate:      fields.startDate.value,
@@ -182,6 +150,7 @@
       total:          costInfo?.total || 0,
     }));
 
-    window.location.href = '/templates/payment/index.html';
+    window.location.href = '/templates/booking-summary/index.html';
   });
+
 })();

@@ -1,10 +1,1 @@
-{
-  "page": "payment",
-  "title": "الدفع الآمن — درايف برو | إتمام حجز السيارة",
-  "description": "أتمم عملية الدفع الآمن في درايف برو لإتمام حجز سيارتك الفاخرة. ندعم الدفع بالبطاقة والتحويل والنقد.",
-  "keywords": ["دفع آمن", "إتمام الحجز", "بطاقة ائتمانية", "درايف برو"],
-  "lang": "ar",
-  "dir": "rtl",
-  "canonical": "https://drivepro.sa/templates/payment/",
-  "og_image": "/assets/imgs/og-image.png"
-}
+{"page":"payment","title":"الدفع الآمن — درايف برو | إتمام حجز السيارة","description":"أتمم عملية الدفع الآمن في درايف برو لإتمام حجز سيارتك الفاخرة.","keywords":["دفع آمن","إتمام الحجز","بطاقة ائتمانية","درايف برو"],"lang":"ar","dir":"rtl","canonical":"https://drivepro.sa/templates/payment/","og_image":"/assets/imgs/og-image.png"}

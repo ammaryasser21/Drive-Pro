@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>نسيت كلمة المرور — درايف برو | استعادة الحساب</title>
+  <meta name="description" content="استعد وصولك إلى حسابك في درايف برو بإدخال بريدك الإلكتروني وسنرسل لك رابط إعادة التعيين.">
+  <meta name="keywords" content="نسيت كلمة المرور, استعادة حساب, إعادة تعيين, درايف برو">
+  <meta name="author" content="DRIVE PRO">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://drivepro.sa/templates/forgot-password/">
+
+  <meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="درايف برو">
+  <meta property="og:title" content="نسيت كلمة المرور — درايف برو"><meta property="og:description" content="استعد وصولك إلى حسابك في درايف برو">
+  <meta property="og:url" content="https://drivepro.sa/templates/forgot-password/"><meta property="og:image" content="/assets/imgs/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="درايف برو - نسيت كلمة المرور">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="نسيت كلمة المرور — درايف برو"><meta name="twitter:description" content="استعد وصولك إلى حسابك في درايف برو"><meta name="twitter:image" content="/assets/imgs/og-image.png"><meta name="twitter:image:alt" content="درايف برو - نسيت كلمة المرور">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/imgs/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/imgs/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/assets/imgs/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/imgs/favicon.ico">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="/base/reset.css">
+  <link rel="stylesheet" href="/base/tokens.css">
+  <link rel="stylesheet" href="/base/typography.css">
+  <link rel="stylesheet" href="/base/utilities.css">
+  <link rel="stylesheet" href="/components/headers.css">
+  <link rel="stylesheet" href="/components/footer.css">
+  <link rel="stylesheet" href="/components/buttons.css">
+  <link rel="stylesheet" href="/components/inputs.css">
+  <link rel="stylesheet" href="/templates/login/style.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"درايف برو","url":"https://drivepro.sa","inLanguage":"ar"}</script>
+</head>
+<body>
+
+  <div id="site-header" role="banner"></div>
+
+  <main class="auth-page" role="main">
+    <div class="auth-box animate-fade-up">
+
+      <!-- Logo -->
+      <div class="auth-logo-wrap">
+        <a href="/templates/home/index.html" class="auth-logo" aria-label="العودة للرئيسية">
+          <div class="auth-logo-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+          </div>
+          DRIVE PRO
+        </a>
+        <h1 class="auth-heading">نسيت كلمة المرور؟</h1>
+        <p class="auth-subheading">لا تقلق، سنرسل لك رابط الاستعادة</p>
+      </div>
+
+      <!-- Form Card -->
+      <div class="card auth-card" id="forgotFormCard">
+        <form id="forgotForm" novalidate>
+
+          <div class="form-group">
+            <label class="form-label" for="forgotEmail">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              البريد الإلكتروني المسجل
+            </label>
+            <input
+              type="email"
+              id="forgotEmail"
+              class="form-input"
+              placeholder="example@email.com"
+              dir="ltr"
+              autocomplete="email"
+              required
+              aria-required="true"
+              aria-describedby="forgotEmailError"
+            >
+            <div id="forgotEmailError" class="form-error" style="display:none" role="alert"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            إرسال رابط الاستعادة
+          </button>
+
+        </form>
+
+        <div class="auth-divider" role="separator"><span>أو</span></div>
+
+        <a href="/templates/login/index.html" class="btn btn-secondary btn-full" style="justify-content:center">
+          العودة لتسجيل الدخول
+        </a>
+
+      </div>
+
+      <!-- Success Card — shown after submit (ALIVE) -->
+      <div class="card auth-card" id="forgotSuccessCard" style="display:none" aria-live="polite">
+        <div class="forgot-success-content">
+          <div class="forgot-success-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+          <h2>تم إرسال الرابط!</h2>
+          <p>
+            أرسلنا رابط إعادة تعيين كلمة المرور إلى:
+            <strong id="sentEmailDisplay" dir="ltr" style="color:var(--y-color-primary)"></strong>
+          </p>
+          <p class="forgot-success-note">
+            يُرجى مراجعة بريدك الإلكتروني خلال 5 دقائق. إذا لم تجد الرسالة في البريد الوارد، راجع مجلد البريد غير المرغوب فيه.
+          </p>
+          <button id="resendBtn" class="btn btn-outline btn-full" type="button" style="margin-top:var(--y-space-m)">
+            إعادة إرسال الرابط
+          </button>
+        </div>
+      </div>
+
+      <a href="/templates/home/index.html" class="auth-back">← العودة إلى الصفحة الرئيسية</a>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/utils.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/header.js" defer></script>
+  <script src="/js/pages/forgot-password.js" defer></script>
+
+  <!-- Additional styles for success card -->
+  <style>
+    .forgot-success-content { text-align: center; }
+    .forgot-success-icon {
+      width: 72px; height: 72px;
+      background: var(--y-color-primary-subtle);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto var(--y-space-l);
+      color: var(--y-color-primary);
+    }
+    .forgot-success-content h2 { font-size: 1.4rem; font-weight: 800; color: var(--y-color-text); margin-bottom: var(--y-space-s); }
+    .forgot-success-content p  { color: var(--y-color-text-muted); line-height: 1.7; margin-bottom: var(--y-space-s); }
+    .forgot-success-note { font-size: var(--y-font-xs); background: var(--y-color-bg); padding: var(--y-space-m); border-radius: var(--y-radius-m); border: 1px solid var(--y-color-border); }
+
+    @media (max-width: 480px) {
+      .forgot-success-icon { width: 56px; height: 56px; }
+      .forgot-success-content h2 { font-size: 1.2rem; }
+    }
+  </style>
+
+</body>
+</html>

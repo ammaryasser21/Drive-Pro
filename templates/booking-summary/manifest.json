@@ -1,0 +1,10 @@
+{
+  "page": "booking-summary",
+  "title": "مراجعة الحجز — درايف برو | تأكيد تفاصيل رحلتك",
+  "description": "راجع كافة تفاصيل حجزك قبل الانتقال للدفع. تأكد من صحة السيارة والتواريخ والمواقع.",
+  "keywords": ["مراجعة الحجز", "ملخص الحجز", "تأكيد الرحلة", "درايف برو"],
+  "lang": "ar",
+  "dir": "rtl",
+  "canonical": "https://drivepro.sa/templates/booking-summary/",
+  "og_image": "/assets/imgs/og-image.png"
+}

@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════
    DRIVE PRO — Contact Page
-   Form submit animation (no real send).
+   Form validation + submit animation (no real send).
    ═══════════════════════════════════════════════ */
 
 'use strict';
@@ -9,9 +9,59 @@
   const form = document.getElementById('contactForm');
   if (!form) return;
 
+  const fieldIds = ['contactName', 'contactPhone', 'contactEmail', 'contactSubject', 'contactMessage'];
+
+  /* ── Field error helpers (same pattern as signup/login) ── */
+  function showErr(id, msg) {
+    const errEl = document.getElementById(id + 'Error');
+    const input = document.getElementById(id);
+    if (errEl) {
+      errEl.style.display = 'flex';
+      const span = errEl.querySelector('span');
+      if (span) span.textContent = msg;
+    }
+    if (input) input.classList.add('error');
+  }
+
+  function clrErr(id) {
+    const errEl = document.getElementById(id + 'Error');
+    const input = document.getElementById(id);
+    if (errEl) errEl.style.display = 'none';
+    if (input) input.classList.remove('error');
+  }
+
+  /* ── Clear errors on input — ALIVE ──── */
+  fieldIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input',  () => clrErr(id));
+      el.addEventListener('change', () => clrErr(id));
+    }
+  });
+
   /* ── Contact form submit — ALIVE ─────── */
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    fieldIds.forEach(clrErr);
+
+    const name    = document.getElementById('contactName')?.value.trim()    || '';
+    const phone   = document.getElementById('contactPhone')?.value.trim()   || '';
+    const email   = document.getElementById('contactEmail')?.value.trim()   || '';
+    const subject = document.getElementById('contactSubject')?.value        || '';
+    const message = document.getElementById('contactMessage')?.value.trim() || '';
+    let valid = true;
+
+    if (!name)    { showErr('contactName',    'الاسم الكامل مطلوب');          valid = false; }
+    if (!phone)   { showErr('contactPhone',   'رقم الجوال مطلوب');           valid = false; }
+    if (!email) {
+      showErr('contactEmail', 'البريد الإلكتروني مطلوب'); valid = false;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showErr('contactEmail', 'البريد الإلكتروني غير صحيح'); valid = false;
+    }
+    if (!subject) { showErr('contactSubject', 'يرجى اختيار الموضوع');        valid = false; }
+    if (!message) { showErr('contactMessage', 'الرسالة مطلوبة');             valid = false; }
+
+    if (!valid) return;
 
     const btn     = form.querySelector('button[type="submit"]');
     const success = document.getElementById('contactSuccess');
