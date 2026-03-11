@@ -99,7 +99,7 @@
       // Exit edit mode (data stays FROZEN)
       exitEditMode();
       saveBtn.disabled  = false;
-      saveBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> حفظ التغييرات`;
+      saveBtn.innerHTML = `<i class="fa-solid fa-floppy-disk" style="font-size: 16px;"></i> حفظ التغييرات`;
 
       // Show success
       if (saveSuccessEl) {
@@ -355,7 +355,7 @@ function initAddresses() {
       if (addForm) addForm.style.display = 'none';
       if (addBtn)  addBtn.style.display  = '';
       saveNewBtn.disabled    = false;
-      saveNewBtn.innerHTML   = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> إضافة العنوان`;
+      saveNewBtn.innerHTML   = `<i class="fa-solid fa-plus" style="font-size: 16px;"></i> إضافة العنوان`;
 
       // Show toast-style feedback
       showAddressFeedback();
@@ -381,7 +381,7 @@ function showAddressFeedback() {
   const toast = document.createElement('div');
   toast.className = 'address-toast-feedback';
   toast.innerHTML = `
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    <i class="fa-solid fa-circle-check" style="font-size: 16px;"></i>
     تم إضافة العنوان بنجاح
   `;
   document.body.appendChild(toast);

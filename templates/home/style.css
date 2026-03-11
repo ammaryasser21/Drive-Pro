@@ -162,7 +162,16 @@
   align-items: center;
   justify-content: center;
 }
-.btn-book-home:hover { background: var(--y-color-primary); color: #fff; }
+.btn-book-home:hover,
+.btn-book-home:active { background: var(--y-color-primary); color: #fff; }
+
+@media (max-width: 992px) {
+  .btn-book-home:hover,
+  .btn-book-home:active {
+    background: var(--y-color-primary);
+    color: #fff;
+  }
+}
 
 /* ════════════ ABOUT SECTION ════════════ */
 .about-section {
@@ -252,7 +261,8 @@
 }
 .testimonial-card:hover { box-shadow: var(--y-shadow-l); }
 
-.stars { display: flex; gap: 3px; margin-bottom: var(--y-space-m); color: var(--y-color-secondary); font-size: 1.1rem; }
+.stars { display: flex; gap: 3px; margin-bottom: var(--y-space-m); color: var(--y-color-secondary); font-size: 0.85rem; }
+.stars i { color: var(--y-color-secondary); }
 .testimonial-text { color: var(--y-color-text-muted); line-height: 1.75; margin-bottom: var(--y-space-l); font-size: var(--y-font-m); }
 .testimonial-author {
   display: flex;

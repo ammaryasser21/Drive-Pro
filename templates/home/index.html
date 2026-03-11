@@ -11,13 +11,13 @@
   <meta name="description" content="درايف برو منصة رائدة لتأجير السيارات الفاخرة مع سائقين محترفين في المملكة العربية السعودية. احجز مرسيدس وبي إم دبليو ورنج روفر بأسعار مناسبة.">
   <meta name="keywords" content="تأجير سيارات, سيارات فاخرة, سائق خاص, تأجير سيارة مع سائق, السعودية, الرياض, تأجير مرسيدس">
   <meta name="author" content="DRIVE PRO">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://drivepro.sa/templates/home/">
+  <!-- <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://drivepro.sa/templates/home/"> -->
 
   <!-- ═══════════════════════════════════════
        OPEN GRAPH
        ═══════════════════════════════════════ -->
-  <meta property="og:type" content="website">
+  <!-- <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_AR">
   <meta property="og:site_name" content="درايف برو">
   <meta property="og:title" content="درايف برو — تأجير سيارات فاخرة مع سائقين محترفين">
@@ -26,22 +26,22 @@
   <meta property="og:image" content="/assets/imgs/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="درايف برو - تأجير سيارات فاخرة">
+  <meta property="og:image:alt" content="درايف برو - تأجير سيارات فاخرة"> -->
 
   <!-- ═══════════════════════════════════════
        TWITTER CARD
        ═══════════════════════════════════════ -->
-  <meta name="twitter:card" content="summary_large_image">
+  <!-- <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="درايف برو — تأجير سيارات فاخرة">
   <meta name="twitter:description" content="تأجير سيارات فاخرة مع سائقين محترفين في المملكة العربية السعودية">
   <meta name="twitter:image" content="/assets/imgs/og-image.png">
-  <meta name="twitter:image:alt" content="درايف برو - تأجير سيارات فاخرة">
+  <meta name="twitter:image:alt" content="درايف برو - تأجير سيارات فاخرة"> -->
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/imgs/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/imgs/favicon-16x16.png">
+  <!-- <link rel="icon" type="image/png" sizes="16x16" href="/assets/imgs/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/assets/imgs/apple-touch-icon.png">
-  <link rel="shortcut icon" href="/assets/imgs/favicon.ico">
+  <link rel="shortcut icon" href="/assets/imgs/favicon.ico"> -->
 
   <!-- Manifest -->
   <link rel="manifest" href="manifest.json">
@@ -52,6 +52,9 @@
 
   <!-- Preload hero image -->
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1764605206511-7a649d9df63b?w=900&q=85">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Base layer -->
   <link rel="stylesheet" href="/base/reset.css">
@@ -72,7 +75,7 @@
   <link rel="stylesheet" href="style.css">
 
   <!-- JSON-LD Structured Data -->
-  <script type="application/ld+json">
+  <!-- <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -96,7 +99,7 @@
       "availableLanguage": "Arabic"
     }
   }
-  </script>
+  </script> -->
 </head>
 <body>
 
@@ -129,8 +132,8 @@
                 <div class="form-group">
                   <label class="form-label" for="pickup">موقع الانطلاق</label>
                   <div class="input-wrap">
-                    <span class="input-icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span class="input-icon-left" aria-hidden="true">
+                      <i class="fa-solid fa-location-dot" style="font-size: 18px;"></i>
                     </span>
                     <input type="text" id="pickup" class="form-input has-icon" placeholder="الرياض" autocomplete="off">
                   </div>
@@ -140,8 +143,8 @@
                 <div class="form-group">
                   <label class="form-label" for="destination">الوجهة</label>
                   <div class="input-wrap">
-                    <span class="input-icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span class="input-icon-left" aria-hidden="true">
+                      <i class="fa-solid fa-location-dot" style="font-size: 18px;"></i>
                     </span>
                     <input type="text" id="destination" class="form-input has-icon" placeholder="جدة" autocomplete="off">
                   </div>
@@ -151,8 +154,8 @@
                 <div class="form-group">
                   <label class="form-label" for="startDate">تاريخ البداية</label>
                   <div class="input-wrap">
-                    <span class="input-icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span class="input-icon-left" aria-hidden="true">
+                      <i class="fa-solid fa-calendar-days" style="font-size: 18px;"></i>
                     </span>
                     <input type="date" id="startDate" class="form-input has-icon">
                   </div>
@@ -161,15 +164,20 @@
                 <!-- Start Time -->
                 <div class="form-group">
                   <label class="form-label" for="startTime">وقت البداية</label>
-                  <input type="time" id="startTime" class="form-input">
+                  <div class="input-wrap">
+                    <span class="input-icon-left" aria-hidden="true">
+                      <i class="fa-solid fa-clock" style="font-size: 18px;"></i>
+                    </span>
+                    <input type="time" id="startTime" class="form-input has-icon">
+                  </div>
                 </div>
 
                 <!-- End Date -->
                 <div class="form-group">
                   <label class="form-label" for="endDate">تاريخ النهاية</label>
                   <div class="input-wrap">
-                    <span class="input-icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span class="input-icon-left" aria-hidden="true">
+                      <i class="fa-solid fa-calendar-days" style="font-size: 18px;"></i>
                     </span>
                     <input type="date" id="endDate" class="form-input has-icon">
                   </div>
@@ -178,15 +186,20 @@
                 <!-- End Time -->
                 <div class="form-group">
                   <label class="form-label" for="endTime">وقت النهاية</label>
-                  <input type="time" id="endTime" class="form-input">
+                  <div class="input-wrap">
+                    <span class="input-icon-left" aria-hidden="true">
+                      <i class="fa-solid fa-clock" style="font-size: 18px;"></i>
+                    </span>
+                    <input type="time" id="endTime" class="form-input has-icon">
+                  </div>
                 </div>
 
                 <!-- Car Type -->
                 <div class="form-group full">
                   <label class="form-label" for="carType">نوع السيارة</label>
                   <div class="select-wrap">
-                    <span class="input-icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                    <span class="input-icon-left" aria-hidden="true">
+                      <i class="fa-solid fa-car" style="font-size: 18px;"></i>
                     </span>
                     <select id="carType" class="form-select has-icon">
                       <option value="">اختر نوع السيارة</option>
@@ -195,7 +208,7 @@
                       <option value="luxury">فاخرة</option>
                     </select>
                     <span class="select-arrow" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                      <i class="fa-solid fa-chevron-down" style="font-size: 16px;"></i>
                     </span>
                   </div>
                 </div>
@@ -204,7 +217,7 @@
                 <div id="durationBox" class="duration-box valid full" style="display:none" aria-live="polite">
                   <div style="display:flex;align-items:center;gap:.875rem">
                     <div class="duration-icon valid">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      <i class="fa-solid fa-clock" style="font-size: 18px;"></i>
                     </div>
                     <div>
                       <div class="duration-label">مدة الحجز</div>
@@ -216,14 +229,14 @@
 
                 <!-- Error Box — ALIVE -->
                 <div id="formError" class="alert alert-error full" style="display:none" role="alert" aria-live="assertive">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <i class="fa-solid fa-triangle-exclamation" style="font-size: 18px;"></i>
                   <div><p style="font-weight:600;margin-bottom:.2rem">يرجى التحقق من البيانات</p><span></span></div>
                 </div>
               </div>
 
               <a id="searchBtn" href="/templates/cars/index.html" class="btn btn-primary btn-full btn-lg" style="margin-top:1.25rem;display:flex;justify-content:center;">
                 ابحث عن السيارة المناسبة
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <i class="fa-solid fa-arrow-left" style="font-size: 18px; margin-right: 8px;"></i>
               </a>
             </form>
           </div>
@@ -290,7 +303,7 @@
             <h3 class="car-card-name">مرسيدس إس كلاس 2024</h3>
             <p class="car-card-desc">سيارة فاخرة بمواصفات عالمية تجمع بين الأناقة والراحة القصوى</p>
             <div class="car-card-meta">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <i class="fa-solid fa-users" style="font-size: 14px;"></i>
               <span>4 ركاب</span>
             </div>
             <a href="/templates/booking/index.html?car=mercedes-s-class" class="btn-book-home">احجز الآن</a>
@@ -300,7 +313,7 @@
         <!-- Car 2 -->
         <article class="car-card-home" role="listitem">
           <div class="car-card-img">
-            <img src="https://images.unsplash.com/photo-1625231337975-a6b35e1e852f?w=600&q=80" alt="رنج روفر فوج 2024 — دفع رباعي فاخر للتأجير مع سائق" loading="lazy" width="400" height="180">
+            <img src="https://images.unsplash.com/photo-1657715978164-8a586531686e?w=600&q=80" alt="رنج روفر فوج 2024 — دفع رباعي فاخر للتأجير مع سائق" loading="lazy" width="400" height="180">
             <span class="car-badge car-badge-type">دفع رباعي</span>
             <span class="car-badge car-badge-price">900 ر.س/يوم</span>
           </div>
@@ -308,13 +321,12 @@
             <h3 class="car-card-name">رنج روفر فوج 2024</h3>
             <p class="car-card-desc">الفخامة البريطانية بأبهى صورها — مناسبة للمناسبات الراقية</p>
             <div class="car-card-meta">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <i class="fa-solid fa-users" style="font-size: 14px;"></i>
               <span>5 ركاب</span>
             </div>
             <a href="/templates/booking/index.html?car=range-rover-vogue" class="btn-book-home">احجز الآن</a>
           </div>
         </article>
-
         <!-- Car 3 -->
         <article class="car-card-home" role="listitem">
           <div class="car-card-img">
@@ -326,7 +338,7 @@
             <h3 class="car-card-name">بي إم دبليو الفئة السابعة 2024</h3>
             <p class="car-card-desc">تقنية ألمانية متقدمة مع أداء استثنائي وراحة لا مثيل لها</p>
             <div class="car-card-meta">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <i class="fa-solid fa-users" style="font-size: 14px;"></i>
               <span>4 ركاب</span>
             </div>
             <a href="/templates/booking/index.html?car=bmw-7-series" class="btn-book-home">احجز الآن</a>
@@ -344,7 +356,7 @@
             <h3 class="car-card-name">لكزس إل إس 500 2024</h3>
             <p class="car-card-desc">راحة يابانية فائقة مع مقاعد مساج وإضاءة محيطية 64 لوناً</p>
             <div class="car-card-meta">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <i class="fa-solid fa-users" style="font-size: 14px;"></i>
               <span>4 ركاب</span>
             </div>
             <a href="/templates/booking/index.html?car=lexus-ls-500" class="btn-book-home">احجز الآن</a>
@@ -355,7 +367,7 @@
       <div style="text-align:center;margin-top:2.5rem">
         <a href="/templates/cars/index.html" class="btn btn-primary btn-lg">
           عرض جميع السيارات
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <i class="fa-solid fa-arrow-left" style="font-size: 18px; margin-right: 8px;"></i>
         </a>
       </div>
     </div>
@@ -366,7 +378,7 @@
     <div class="container">
       <div class="about-grid">
         <!-- Image -->
-        <div class="about-image-wrap" style="order:2" aria-hidden="true">
+        <div class="about-image-wrap" style="order:1" aria-hidden="true">
           <div class="about-image-bg"></div>
           <img
             src="https://images.unsplash.com/photo-1771979788180-e59b6b6f100c?w=800&q=80"
@@ -387,7 +399,7 @@
         </div>
 
         <!-- Content -->
-        <div class="about-content" style="order:1">
+        <div class="about-content" style="order:2">
           <div>
             <span class="section-badge">عن DRIVE PRO</span>
             <h2 id="aboutHeading" class="section-title" style="text-align:right;margin-top:.75rem">رحلتك الفاخرة تبدأ معنا</h2>
@@ -401,7 +413,7 @@
           <div class="about-features-mini">
             <div class="about-feat-item">
               <div class="about-feat-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                <i class="fa-solid fa-shield-halved" style="font-size: 22px;"></i>
               </div>
               <div>
                 <div class="about-feat-name">خدمة آمنة</div>
@@ -410,7 +422,7 @@
             </div>
             <div class="about-feat-item">
               <div class="about-feat-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                <i class="fa-solid fa-car" style="font-size: 22px;"></i>
               </div>
               <div>
                 <div class="about-feat-name">سيارات فاخرة</div>
@@ -420,9 +432,9 @@
           </div>
           <div>
             <a href="/templates/about/index.html" class="btn btn-primary btn-lg">
-              اكتشف المزيد عنا
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
+            اكتشف المزيد عنا
+            <i class="fa-solid fa-arrow-left" style="font-size: 18px; margin-right: 8px;"></i>
+          </a>
           </div>
         </div>
       </div>
@@ -439,7 +451,13 @@
       <div class="testimonials-grid">
 
         <article class="testimonial-card">
-          <div class="stars" aria-label="تقييم 5 نجوم">★★★★★</div>
+          <div class="stars" aria-label="تقييم 5 نجوم">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
           <p class="testimonial-text">"خدمة ممتازة وسائقين محترفين جداً. تجربة رائعة وسأكرر الحجز بالتأكيد."</p>
           <div class="testimonial-author">
             <img src="https://images.unsplash.com/photo-1765648684555-de2d0f6af467?w=200&q=80" alt="أحمد المالكي - عميل معتمد في درايف برو" class="testimonial-avatar" loading="lazy" width="52" height="52">
@@ -451,7 +469,13 @@
         </article>
 
         <article class="testimonial-card">
-          <div class="stars" aria-label="تقييم 5 نجوم">★★★★★</div>
+          <div class="stars" aria-label="تقييم 5 نجوم">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
           <p class="testimonial-text">"السيارة كانت نظيفة جداً والسائق في منتهى الأدب والاحترافية. شكراً لكم."</p>
           <div class="testimonial-author">
             <img src="https://images.unsplash.com/photo-1642337707259-0fdcc8fd06f9?w=200&q=80" alt="فاطمة السعيد - عميل معتمد في درايف برو" class="testimonial-avatar" loading="lazy" width="52" height="52">
@@ -463,7 +487,13 @@
         </article>
 
         <article class="testimonial-card">
-          <div class="stars" aria-label="تقييم 5 نجوم">★★★★★</div>
+          <div class="stars" aria-label="تقييم 5 نجوم">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
           <p class="testimonial-text">"أفضل خدمة تأجير سيارات جربتها. الحجز سهل والسعر مناسب والخدمة ممتازة."</p>
           <div class="testimonial-author">
             <img src="https://images.unsplash.com/photo-1735172149013-46fa702b853e?w=200&q=80" alt="محمد العتيبي - عميل معتمد في درايف برو" class="testimonial-avatar" loading="lazy" width="52" height="52">
@@ -487,7 +517,7 @@
         <div class="cta-buttons">
           <a href="/templates/cars/index.html" class="btn-cta-white">
             تصفح السيارات
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <i class="fa-solid fa-arrow-left" style="font-size: 18px; margin-right: 8px;"></i>
           </a>
           <a href="/templates/contact/index.html" class="btn-cta-outline">تواصل معنا</a>
         </div>

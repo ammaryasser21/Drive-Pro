@@ -36,6 +36,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <link rel="stylesheet" href="/base/reset.css">
   <link rel="stylesheet" href="/base/tokens.css">
@@ -111,7 +112,7 @@
                 <div class="detail-feature">تكييف أوتوماتيكي</div>
               </div>
               <div style="display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--y-color-text-muted);margin-top:.5rem">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <i class="fa-solid fa-users" style="font-size: 16px;"></i>
                 <span id="carDetailCap">4 ركاب</span>
               </div>
             </div>
@@ -131,12 +132,12 @@
                   <label class="form-label" for="bPickup">موقع الانطلاق *</label>
                   <div class="input-wrap">
                     <span class="input-icon" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                      <i class="fa-solid fa-location-dot" style="font-size: 16px;"></i>
                     </span>
                     <input type="text" id="bPickup" class="form-input has-icon" placeholder="الرياض - فندق الريتز كارلتون" required>
                   </div>
                   <div id="bPickupErr" class="form-error" style="display:none" role="alert">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
                     <span></span>
                   </div>
                 </div>
@@ -144,7 +145,7 @@
                   <label class="form-label" for="bDestination">الوجهة</label>
                   <div class="input-wrap">
                     <span class="input-icon" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                      <i class="fa-solid fa-location-dot" style="font-size: 16px;"></i>
                     </span>
                     <input type="text" id="bDestination" class="form-input has-icon" placeholder="جدة">
                   </div>
@@ -157,7 +158,7 @@
                   <label class="form-label" for="bStartDate">تاريخ البداية *</label>
                   <input type="date" id="bStartDate" class="form-input" required aria-describedby="bStartDateErr">
                   <div id="bStartDateErr" class="form-error" style="display:none" role="alert">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
                     <span></span>
                   </div>
                 </div>
@@ -165,7 +166,7 @@
                   <label class="form-label" for="bStartTime">وقت البداية *</label>
                   <input type="time" id="bStartTime" class="form-input" required aria-describedby="bStartTimeErr">
                   <div id="bStartTimeErr" class="form-error" style="display:none" role="alert">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
                     <span></span>
                   </div>
                 </div>
@@ -173,7 +174,7 @@
                   <label class="form-label" for="bEndDate">تاريخ النهاية *</label>
                   <input type="date" id="bEndDate" class="form-input" required aria-describedby="bEndDateErr">
                   <div id="bEndDateErr" class="form-error" style="display:none" role="alert">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
                     <span></span>
                   </div>
                 </div>
@@ -181,7 +182,7 @@
                   <label class="form-label" for="bEndTime">وقت النهاية *</label>
                   <input type="time" id="bEndTime" class="form-input" required aria-describedby="bEndTimeErr">
                   <div id="bEndTimeErr" class="form-error" style="display:none" role="alert">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
                     <span></span>
                   </div>
                 </div>
@@ -225,7 +226,7 @@
 
               <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:var(--y-space-xs)">
                 متابعة للدفع
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <i class="fa-solid fa-arrow-left" style="font-size: 18px; margin-right: 8px;"></i>
               </button>
 
               <p style="font-size:.82rem;color:var(--y-color-text-muted);text-align:center;margin-top:.875rem">

@@ -94,6 +94,46 @@
     f.addEventListener('input',  updateDuration);
   });
 
+  // Trigger date/time picker when clicking the icon
+  document.querySelectorAll('.input-wrap .input-icon').forEach(icon => {
+    icon.addEventListener('click', () => {
+      const input = icon.nextElementSibling;
+      if (input && (input.type === 'date' || input.type === 'time' || input.type === 'text')) {
+        try {
+          if (typeof input.showPicker === 'function') {
+            input.showPicker();
+          } else {
+            input.focus();
+            input.click();
+          }
+        } catch (e) {
+          input.focus();
+          input.click();
+        }
+      }
+    });
+  });
+
+  // Trigger select when clicking the icon or arrow
+  document.querySelectorAll('.select-wrap .input-icon, .select-wrap .select-arrow').forEach(el => {
+    el.addEventListener('click', () => {
+      const select = el.parentElement.querySelector('select');
+      if (select) {
+        try {
+          if (typeof select.showPicker === 'function') {
+            select.showPicker();
+          } else {
+            select.focus();
+            select.click();
+          }
+        } catch (e) {
+          select.focus();
+          select.click();
+        }
+      }
+    });
+  });
+
   if (fields.startDate) {
     fields.startDate.addEventListener('change', () => {
       if (fields.endDate) fields.endDate.min = fields.startDate.value || today;

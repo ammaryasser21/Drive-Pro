@@ -35,6 +35,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <link rel="stylesheet" href="/base/reset.css">
   <link rel="stylesheet" href="/base/tokens.css">
@@ -76,11 +77,6 @@
   <!-- ════════ PAGE HEADER ════════ -->
   <div class="page-header">
     <div class="container">
-      <!-- Breadcrumb -->
-      <nav class="y-breadcrumb" aria-label="مسار التنقل">
-        <div class="y-breadcrumb-item"><a href="/templates/home/index.html">الرئيسية</a></div>
-        <div class="y-breadcrumb-item"><span>السيارات المتاحة</span></div>
-      </nav>
       <h1 class="page-title animate-fade-up">السيارات المتاحة</h1>
       <p class="page-subtitle animate-fade-up">اختر من بين مجموعة واسعة من السيارات الفاخرة مع سائقين محترفين</p>
     </div>
@@ -94,15 +90,15 @@
       <div class="card-p">
         <!-- Search -->
         <div class="filter-search-wrap input-wrap">
-          <span class="input-icon search-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          </span>
+          <button type="button" id="searchBtn" class="input-icon search-icon" aria-label="بدء البحث">
+            <i class="fa-solid fa-magnifying-glass" style="font-size: 18px;"></i>
+          </button>
           <input type="text" id="carSearch" class="form-input has-icon" placeholder="ابحث عن السيارة المناسبة..." aria-label="بحث عن سيارة">
         </div>
 
         <!-- Filter toggle (mobile) — ALIVE -->
         <button class="filter-toggle-btn" id="filterToggle" aria-expanded="false" aria-controls="filterGridEl">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <i class="fa-solid fa-filter" style="font-size: 18px; margin-left: 8px;"></i>
           إظهار الفلاتر
         </button>
 
@@ -140,10 +136,8 @@
     </div>
 
     <!-- Results Bar -->
-    <div class="results-bar">
-      <p class="results-count" id="resultsCount" aria-live="polite">تم العثور على <strong>12</strong> سيارة</p>
       <div class="sort-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="21" y1="10" x2="7" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="7" y2="18"/></svg>
+        <i class="fa-solid fa-sort" style="font-size: 16px; margin-left: 8px;"></i>
         <label class="sr-only" for="filterSort">ترتيب النتائج</label>
         <select id="filterSort" class="form-select" style="width:auto;padding:.6rem 1rem;font-size:.9rem">
           <option value="default">الترتيب الافتراضي</option>
@@ -163,7 +157,7 @@
           <span class="car-badge car-badge-type">فاخرة</span>
           <span class="car-badge car-badge-price">800 ريال/يوم</span>
           <div class="car-capacity-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <i class="fa-solid fa-users" style="font-size: 14px;"></i>
             <span>4 ركاب</span>
           </div>
         </div>
@@ -186,7 +180,7 @@
           <span class="car-badge car-badge-type">فاخرة</span>
           <span class="car-badge car-badge-price">750 ريال/يوم</span>
           <div class="car-capacity-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <i class="fa-solid fa-users" style="font-size: 14px;"></i>
             <span>4 ركاب</span>
           </div>
         </div>
@@ -209,7 +203,7 @@
           <span class="car-badge car-badge-type">فاخرة</span>
           <span class="car-badge car-badge-price">700 ريال/يوم</span>
           <div class="car-capacity-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <i class="fa-solid fa-users" style="font-size: 14px;"></i>
             <span>4 ركاب</span>
           </div>
         </div>
@@ -225,74 +219,8 @@
         </div>
       </article>
 
-      <!-- Car 4: Audi A8 -->
-      <article class="car-card" role="listitem">
-        <div class="car-img-wrap">
-          <img src="https://images.unsplash.com/photo-1764605206511-7a649d9df63b?w=800&q=80" alt="أودي A8 L 2024 - سيدان فاخرة ألمانية للتأجير مع سائق" loading="lazy" width="800" height="220">
-          <span class="car-badge car-badge-type">فاخرة</span>
-          <span class="car-badge car-badge-price">780 ريال/يوم</span>
-          <div class="car-capacity-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <span>4 ركاب</span>
-          </div>
-        </div>
-        <div class="car-body">
-          <h2 class="car-name">أودي A8 L 2024</h2>
-          <p class="car-desc">سيارة ألمانية أنيقة بتصميم هندسي متطور وأداء قوي يناسب رجال الأعمال</p>
-          <div class="car-features">
-            <div class="car-feature">دفع رباعي Quattro</div>
-            <div class="car-feature">تصميم هندسي عصري</div>
-            <div class="car-feature">قيادة شبه ذاتية</div>
-          </div>
-          <a href="/templates/car-details/index.html?car=audi-a8" class="btn-car-detail">عرض التفاصيل والحجز</a>
-        </div>
-      </article>
 
-      <!-- Car 5: Range Rover Vogue -->
-      <article class="car-card" role="listitem">
-        <div class="car-img-wrap">
-          <img src="https://images.unsplash.com/photo-1625231337975-a6b35e1e852f?w=800&q=80" alt="رنج روفر فوج 2024 - دفع رباعي بريطاني فاخر للتأجير" loading="lazy" width="800" height="220">
-          <span class="car-badge car-badge-type">دفع رباعي</span>
-          <span class="car-badge car-badge-price">900 ريال/يوم</span>
-          <div class="car-capacity-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <span>5 ركاب</span>
-          </div>
-        </div>
-        <div class="car-body">
-          <h2 class="car-name">رنج روفر فوج 2024</h2>
-          <p class="car-desc">الفخامة البريطانية بأبهى صورها — دفع رباعي فارهة للمناسبات الراقية</p>
-          <div class="car-features">
-            <div class="car-feature">تعليق هوائي متطور</div>
-            <div class="car-feature">فتحة سقف بانورامية</div>
-            <div class="car-feature">نظام صوت Meridian</div>
-          </div>
-          <a href="/templates/car-details/index.html?car=range-rover-vogue" class="btn-car-detail">عرض التفاصيل والحجز</a>
-        </div>
-      </article>
 
-      <!-- Car 6: Mercedes GLS -->
-      <article class="car-card" role="listitem">
-        <div class="car-img-wrap">
-          <img src="https://images.unsplash.com/photo-1671993289543-8b3d2a77024a?w=800&q=80" alt="مرسيدس GLS 600 2024 - دفع رباعي فاخر لسبعة ركاب للتأجير" loading="lazy" width="800" height="220">
-          <span class="car-badge car-badge-type">دفع رباعي</span>
-          <span class="car-badge car-badge-price">950 ريال/يوم</span>
-          <div class="car-capacity-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <span>7 ركاب</span>
-          </div>
-        </div>
-        <div class="car-body">
-          <h2 class="car-name">مرسيدس GLS 600 2024</h2>
-          <p class="car-desc">كبرى سيارات الدفع الرباعي الفاخرة — مساحة ملكية وراحة استثنائية</p>
-          <div class="car-features">
-            <div class="car-feature">7 مقاعد جلدية فاخرة</div>
-            <div class="car-feature">تقنية MBUX المتطورة</div>
-            <div class="car-feature">أعلى تقنيات المرسيدس</div>
-          </div>
-          <a href="/templates/car-details/index.html?car=mercedes-gls" class="btn-car-detail">عرض التفاصيل والحجز</a>
-        </div>
-      </article>
 
       <!-- Car 7: Cadillac Escalade -->
       <article class="car-card" role="listitem">
@@ -301,7 +229,7 @@
           <span class="car-badge car-badge-type">دفع رباعي</span>
           <span class="car-badge car-badge-price">780 ريال/يوم</span>
           <div class="car-capacity-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <i class="fa-solid fa-users" style="font-size: 14px;"></i>
             <span>7 ركاب</span>
           </div>
         </div>
@@ -324,7 +252,7 @@
           <span class="car-badge car-badge-type">دفع رباعي</span>
           <span class="car-badge car-badge-price">650 ريال/يوم</span>
           <div class="car-capacity-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <i class="fa-solid fa-users" style="font-size: 14px;"></i>
             <span>7 ركاب</span>
           </div>
         </div>
@@ -347,7 +275,7 @@
           <span class="car-badge car-badge-type">دفع رباعي</span>
           <span class="car-badge car-badge-price">620 ريال/يوم</span>
           <div class="car-capacity-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <i class="fa-solid fa-users" style="font-size: 14px;"></i>
             <span>7 ركاب</span>
           </div>
         </div>
@@ -370,7 +298,7 @@
           <span class="car-badge car-badge-type">سيدان</span>
           <span class="car-badge car-badge-price">500 ريال/يوم</span>
           <div class="car-capacity-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <i class="fa-solid fa-users" style="font-size: 14px;"></i>
             <span>4 ركاب</span>
           </div>
         </div>
@@ -393,7 +321,7 @@
           <span class="car-badge car-badge-type">سيدان</span>
           <span class="car-badge car-badge-price">550 ريال/يوم</span>
           <div class="car-capacity-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <i class="fa-solid fa-users" style="font-size: 14px;"></i>
             <span>4 ركاب</span>
           </div>
         </div>
@@ -416,7 +344,7 @@
           <span class="car-badge car-badge-type">سيدان</span>
           <span class="car-badge car-badge-price">420 ريال/يوم</span>
           <div class="car-capacity-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <i class="fa-solid fa-users" style="font-size: 14px;"></i>
             <span>4 ركاب</span>
           </div>
         </div>

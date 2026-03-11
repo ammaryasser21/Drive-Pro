@@ -37,6 +37,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
   <link rel="stylesheet" href="/base/reset.css">
   <link rel="stylesheet" href="/base/tokens.css">
   <link rel="stylesheet" href="/base/typography.css">
@@ -96,7 +99,7 @@
 
           <div class="contact-info-item">
             <div class="contact-info-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <i class="fa-solid fa-phone" style="font-size: 22px;"></i>
             </div>
             <div>
               <div class="contact-info-label">الهاتف / واتساب</div>
@@ -106,7 +109,7 @@
 
           <div class="contact-info-item">
             <div class="contact-info-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <i class="fa-solid fa-envelope" style="font-size: 22px;"></i>
             </div>
             <div>
               <div class="contact-info-label">البريد الإلكتروني</div>
@@ -116,7 +119,7 @@
 
           <div class="contact-info-item">
             <div class="contact-info-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <i class="fa-solid fa-location-dot" style="font-size: 22px;"></i>
             </div>
             <div>
               <div class="contact-info-label">الموقع</div>
@@ -126,7 +129,7 @@
 
           <div class="contact-info-item">
             <div class="contact-info-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <i class="fa-solid fa-clock" style="font-size: 22px;"></i>
             </div>
             <div>
               <div class="contact-info-label">ساعات العمل</div>
@@ -139,11 +142,11 @@
             <h3 style="font-size:var(--y-font-m);font-weight:700;margin-bottom:var(--y-space-m);color:var(--y-color-text)">تواصل سريع</h3>
             <div style="display:flex;gap:.875rem;flex-wrap:wrap">
               <a href="tel:+966501234567" class="btn btn-primary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <i class="fa-solid fa-phone" style="font-size: 18px; margin-left: 8px;"></i>
                 اتصل الآن
               </a>
               <a href="https://wa.me/966501234567" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <i class="fa-brands fa-whatsapp" style="font-size: 18px; margin-left: 8px;"></i>
                 واتساب
               </a>
             </div>
@@ -156,7 +159,7 @@
 
           <!-- Success Message — ALIVE -->
           <div id="contactSuccess" class="alert alert-success" style="display:none;margin-bottom:var(--y-space-l)" role="alert" aria-live="assertive">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <i class="fa-solid fa-circle-check" style="font-size: 18px;"></i>
             <span>تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.</span>
           </div>
 
@@ -166,7 +169,7 @@
                 <label class="form-label" for="contactName">الاسم الكامل *</label>
                 <input type="text" id="contactName" class="form-input" placeholder="محمد أحمد العمري" required aria-required="true" aria-describedby="contactNameError" autocomplete="name">
                 <div id="contactNameError" class="form-error" style="display:none" role="alert">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
                   <span></span>
                 </div>
               </div>
@@ -174,7 +177,7 @@
                 <label class="form-label" for="contactPhone">رقم الجوال *</label>
                 <input type="tel" id="contactPhone" class="form-input" placeholder="+966 5X XXX XXXX" dir="ltr" required aria-required="true" aria-describedby="contactPhoneError" autocomplete="tel">
                 <div id="contactPhoneError" class="form-error" style="display:none" role="alert">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
                   <span></span>
                 </div>
               </div>
@@ -184,7 +187,7 @@
               <label class="form-label" for="contactEmail">البريد الإلكتروني *</label>
               <input type="email" id="contactEmail" class="form-input" placeholder="example@email.com" dir="ltr" required aria-required="true" aria-describedby="contactEmailError" autocomplete="email">
               <div id="contactEmailError" class="form-error" style="display:none" role="alert">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
                 <span></span>
               </div>
             </div>
@@ -201,11 +204,11 @@
                   <option value="other">أخرى</option>
                 </select>
                 <span class="select-arrow" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                  <i class="fa-solid fa-chevron-down" style="font-size: 16px;"></i>
                 </span>
               </div>
               <div id="contactSubjectError" class="form-error" style="display:none" role="alert">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
                 <span></span>
               </div>
             </div>
@@ -214,13 +217,13 @@
               <label class="form-label" for="contactMessage">الرسالة *</label>
               <textarea id="contactMessage" class="form-input" rows="5" placeholder="اكتب رسالتك هنا..." required aria-required="true" aria-describedby="contactMessageError"></textarea>
               <div id="contactMessageError" class="form-error" style="display:none" role="alert">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
                 <span></span>
               </div>
             </div>
 
             <button type="submit" class="btn btn-primary btn-full btn-lg">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <i class="fa-solid fa-paper-plane" style="font-size: 18px; margin-left: 8px;"></i>
               إرسال الرسالة
             </button>
           </form>

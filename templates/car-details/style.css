@@ -111,7 +111,8 @@
 }
 
 .cd-rating { display: flex; align-items: center; gap: var(--y-space-xs); }
-.cd-stars   { color: var(--y-color-secondary); font-size: 1rem; }
+.cd-stars   { color: var(--y-color-secondary); font-size: 0.85rem; display: flex; gap: 2px; }
+.cd-stars i { color: var(--y-color-secondary); }
 .cd-rating-num { font-weight: var(--y-weight-bold); font-size: var(--y-font-m); color: var(--y-color-text); }
 .cd-rating-count { font-size: var(--y-font-s); color: var(--y-color-text-muted); }
 
@@ -193,6 +194,27 @@
   border: 1px solid rgba(44, 95, 111, 0.15);
 }
 
+/* ── Pricing Card ────────────────── */
+.cd-pricing-card { position: sticky; top: 90px; }
+.cd-pricing-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--y-space-m);
+  margin-top: var(--y-space-m);
+  padding-bottom: var(--y-space-m);
+  border-bottom: 1px solid var(--y-color-border);
+}
+.cd-pricing-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--y-font-s);
+}
+.cd-pricing-label { color: var(--y-color-text-muted); }
+.cd-pricing-val { font-weight: var(--y-weight-semibold); color: var(--y-color-text); display: flex; align-items: center; gap: 6px; }
+.cd-pricing-val.text-success { color: var(--y-color-success); }
+.cd-pricing-val i { font-size: 14px; }
+
 /* ── Booking Sidebar ─────────────── */
 .cd-booking-sidebar { position: sticky; top: 90px; }
 
@@ -263,7 +285,8 @@
 
 .cd-overall-rating { display: flex; align-items: center; gap: var(--y-space-m); }
 .cd-overall-num { font-size: 3rem; font-weight: 800; color: var(--y-color-primary); line-height: 1; }
-.cd-overall-stars { color: var(--y-color-secondary); font-size: 1.2rem; }
+.cd-overall-stars { color: var(--y-color-secondary); font-size: 0.9rem; display: flex; gap: 3px; }
+.cd-overall-stars i { color: var(--y-color-secondary); }
 .cd-overall-count { font-size: var(--y-font-s); color: var(--y-color-text-muted); }
 
 .cd-reviews-grid {
@@ -296,7 +319,8 @@
 }
 .cd-reviewer-name { font-weight: var(--y-weight-bold); font-size: var(--y-font-m); color: var(--y-color-text); }
 .cd-review-date   { font-size: var(--y-font-xs); color: var(--y-color-text-muted); }
-.cd-review-stars  { margin-inline-start: auto; color: var(--y-color-secondary); font-size: var(--y-font-s); }
+.cd-review-stars  { margin-inline-start: auto; color: var(--y-color-secondary); font-size: 0.85rem; display: flex; gap: 2px; }
+.cd-review-stars i { color: var(--y-color-secondary); }
 
 .cd-review-text {
   font-size: var(--y-font-s);

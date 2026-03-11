@@ -38,6 +38,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1706977384830-df8b515e6b70?w=900&q=85">
 
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
   <link rel="stylesheet" href="/base/reset.css">
   <link rel="stylesheet" href="/base/tokens.css">
   <link rel="stylesheet" href="/base/typography.css">
@@ -135,40 +138,40 @@
           <!-- Included Services -->
           <div class="card card-p cd-services-card">
             <h3 class="cd-section-title">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+              <i class="fa-solid fa-shield-halved" style="font-size: 20px;"></i>
               الخدمات المتضمنة
             </h3>
             <div class="cd-services-grid">
               <div class="cd-service-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <i class="fa-solid fa-circle-check" style="font-size: 18px;"></i>
                 <span>سائق محترف مرخص</span>
               </div>
               <div class="cd-service-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <i class="fa-solid fa-circle-check" style="font-size: 18px;"></i>
                 <span>وقود مجاني طوال الرحلة</span>
               </div>
               <div class="cd-service-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <i class="fa-solid fa-circle-check" style="font-size: 18px;"></i>
                 <span>تأمين شامل</span>
               </div>
               <div class="cd-service-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <i class="fa-solid fa-circle-check" style="font-size: 18px;"></i>
                 <span>مياه وضيافة مجانية</span>
               </div>
               <div class="cd-service-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <i class="fa-solid fa-circle-check" style="font-size: 18px;"></i>
                 <span>خدمة دعم 24/7</span>
               </div>
               <div class="cd-service-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <i class="fa-solid fa-circle-check" style="font-size: 18px;"></i>
                 <span>استقبال في المطار</span>
               </div>
               <div class="cd-service-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <i class="fa-solid fa-circle-check" style="font-size: 18px;"></i>
                 <span>إلغاء مجاني 48 ساعة</span>
               </div>
               <div class="cd-service-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <i class="fa-solid fa-circle-check" style="font-size: 18px;"></i>
                 <span>تحديد الموقع GPS</span>
               </div>
             </div>
@@ -184,13 +187,19 @@
               <h1 class="cd-car-name" id="cdCarName">مرسيدس إس كلاس 2024</h1>
             </div>
             <div class="cd-car-meta">
-              <div class="cd-rating" aria-label="تقييم 4.9 من 5">
-                <span class="cd-stars">★★★★★</span>
-                <span class="cd-rating-num">4.9</span>
-                <span class="cd-rating-count">(127 تقييم)</span>
-              </div>
+            <div class="cd-rating" aria-label="تقييم 4.9 من 5">
+              <span class="cd-stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+              </span>
+              <span class="cd-rating-num">4.9</span>
+              <span class="cd-rating-count">(127 تقييم)</span>
+            </div>
               <div class="cd-capacity-badge">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <i class="fa-solid fa-users" style="font-size: 16px;"></i>
                 <span id="cdCarCapacity">4 ركاب</span>
               </div>
             </div>
@@ -204,48 +213,48 @@
           <!-- Specs Grid -->
           <div class="card card-p cd-specs-card">
             <h3 class="cd-section-title">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <i class="fa-solid fa-circle-info" style="font-size: 20px;"></i>
               المواصفات الفنية
             </h3>
             <div class="cd-specs-grid">
               <div class="cd-spec-item">
                 <div class="cd-spec-icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <i class="fa-solid fa-gears" style="font-size: 22px;"></i>
                 </div>
                 <div class="cd-spec-label">نوع المحرك</div>
                 <div class="cd-spec-val">V8 4.0L Biturbo</div>
               </div>
               <div class="cd-spec-item">
                 <div class="cd-spec-icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                  <i class="fa-solid fa-bolt" style="font-size: 22px;"></i>
                 </div>
                 <div class="cd-spec-label">قوة المحرك</div>
                 <div class="cd-spec-val">469 حصان</div>
               </div>
               <div class="cd-spec-item">
                 <div class="cd-spec-icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <i class="fa-solid fa-gauge-high" style="font-size: 22px;"></i>
                 </div>
                 <div class="cd-spec-label">التسارع 0-100</div>
                 <div class="cd-spec-val">4.4 ثانية</div>
               </div>
               <div class="cd-spec-item">
                 <div class="cd-spec-icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                  <i class="fa-solid fa-car" style="font-size: 22px;"></i>
                 </div>
                 <div class="cd-spec-label">ناقل الحركة</div>
                 <div class="cd-spec-val">أوتوماتيك 9 سرعات</div>
               </div>
               <div class="cd-spec-item">
                 <div class="cd-spec-icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg>
+                  <i class="fa-solid fa-wind" style="font-size: 22px;"></i>
                 </div>
                 <div class="cd-spec-label">تكييف هواء</div>
                 <div class="cd-spec-val">أوتوماتيك 4 مناطق</div>
               </div>
               <div class="cd-spec-item">
                 <div class="cd-spec-icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                  <i class="fa-solid fa-gauge" style="font-size: 22px;"></i>
                 </div>
                 <div class="cd-spec-label">السرعة القصوى</div>
                 <div class="cd-spec-val">250 كم/ساعة</div>
@@ -256,7 +265,7 @@
           <!-- Features -->
           <div class="card card-p cd-features-card">
             <h3 class="cd-section-title">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <i class="fa-solid fa-star" style="font-size: 20px;"></i>
               الميزات والمجهزات
             </h3>
             <div class="cd-features-list">
@@ -275,26 +284,30 @@
             </div>
           </div>
 
-          <!-- Booking Sidebar -->
-          <div class="card card-p cd-booking-sidebar" id="cdBookingSidebar">
-            <h3 class="cd-section-title">احجز الآن</h3>
+          <!-- Pricing Card -->
+          <div class="card card-p cd-pricing-card" id="cdPricingCard">
+            <h3 class="cd-section-title">تفاصيل الحجز</h3>
 
-            <div class="cd-price-preview-wrap">
-              <div class="cd-sidebar-price-label">السعر</div>
-              <div id="cdSidePrice" class="cd-sidebar-price-main">800 ريال/يوم</div>
+            <div class="cd-pricing-details">
+              <div class="cd-pricing-row">
+                <span class="cd-pricing-label">الضمان للفترة الكاملة</span>
+                <span class="cd-pricing-val">50,000 ريال</span>
+              </div>
+              <div class="cd-pricing-row">
+                <span class="cd-pricing-label">الحالة</span>
+                <span class="cd-pricing-val text-success">
+                  <i class="fa-solid fa-circle-check"></i>
+                  متاح للحجز الفوري
+                </span>
+              </div>
+              <div class="cd-pricing-row">
+                <span class="cd-pricing-label">التوصيل</span>
+                <span class="cd-pricing-val">
+                  <i class="fa-solid fa-truck-fast"></i>
+                  خدمة التوصيل متوفرة
+                </span>
+              </div>
             </div>
-
-            <div class="form-group">
-              <label class="form-label" for="cdStartDate">تاريخ البداية</label>
-              <input type="date" id="cdStartDate" class="form-input">
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="cdEndDate">تاريخ النهاية</label>
-              <input type="date" id="cdEndDate" class="form-input">
-            </div>
-
-            <!-- Dynamic price preview -->
-            <div id="cdPricePreview" class="cd-price-preview" aria-live="polite"></div>
 
             <a
               href="/templates/booking/index.html?car=mercedes-s-class"
@@ -302,12 +315,12 @@
               style="margin-top:var(--y-space-m)"
               data-booking-link
             >
-              احجز هذه السيارة
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              احجز الآن
+              <i class="fa-solid fa-arrow-left" style="font-size: 18px; margin-right: 8px;"></i>
             </a>
 
             <div class="cd-sidebar-note">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+              <i class="fa-solid fa-shield-halved" style="font-size: 14px;"></i>
               دفع آمن ومشفر — إلغاء مجاني 48 ساعة
             </div>
           </div>
@@ -322,7 +335,13 @@
           <div class="cd-overall-rating">
             <span class="cd-overall-num">4.9</span>
             <div>
-              <div class="cd-overall-stars" aria-label="4.9 من 5 نجوم">★★★★★</div>
+              <div class="cd-overall-stars" aria-label="4.9 من 5 نجوم">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+              </div>
               <div class="cd-overall-count">127 تقييم</div>
             </div>
           </div>
@@ -337,7 +356,13 @@
                 <div class="cd-reviewer-name">أحمد المالكي</div>
                 <div class="cd-review-date">فبراير 2026</div>
               </div>
-              <div class="cd-review-stars" aria-label="5 نجوم">★★★★★</div>
+              <div class="cd-review-stars" aria-label="5 نجوم">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
             </div>
             <p class="cd-review-text">"تجربة لا تُنسى! السيارة في أفضل حال، والسائق محترف جداً وعارف الطريق. وصلنا بالوقت المحدد تماماً. بالتأكيد سأعيد الحجز مجدداً."</p>
             <div class="cd-review-trip">رحلة من الرياض إلى جدة — 3 أيام</div>
@@ -350,7 +375,13 @@
                 <div class="cd-reviewer-name">نورة العتيبي</div>
                 <div class="cd-review-date">يناير 2026</div>
               </div>
-              <div class="cd-review-stars" aria-label="5 نجوم">★★★★★</div>
+              <div class="cd-review-stars" aria-label="5 نجوم">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
             </div>
             <p class="cd-review-text">"السيارة نظيفة ومجهزة تماماً. السائق متحدث رائع وجعل الرحلة ممتعة. المياه والضيافة المقدمة من دواعي الفخامة. شكراً درايف برو!"</p>
             <div class="cd-review-trip">رحلة مطار — يوم واحد</div>
@@ -363,7 +394,13 @@
                 <div class="cd-reviewer-name">عبدالله الشمري</div>
                 <div class="cd-review-date">ديسمبر 2025</div>
               </div>
-              <div class="cd-review-stars" aria-label="4 نجوم">★★★★☆</div>
+              <div class="cd-review-stars" aria-label="4 نجوم">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+              </div>
             </div>
             <p class="cd-review-text">"خدمة ممتازة بكل المعايير. حجزت المرسيدس لاجتماع عمل مهم وكانت الانطباع رائعاً. السائق وصل قبل الموعد بـ 15 دقيقة. الخدمة 5 نجوم."</p>
             <div class="cd-review-trip">رحلة عمل — يومان</div>
@@ -382,7 +419,7 @@
               <img src="https://images.unsplash.com/photo-1734299388217-2ebc605ef43f?w=600&q=80" alt="بي إم دبليو الفئة السابعة 2024 - للتأجير مع سائق" loading="lazy" width="600" height="220">
               <span class="car-badge car-badge-type">فاخرة</span>
               <span class="car-badge car-badge-price">750 ريال/يوم</span>
-              <div class="car-capacity-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>4 ركاب</span></div>
+              <div class="car-capacity-badge"><i class="fa-solid fa-users" style="font-size: 14px;"></i><span>4 ركاب</span></div>
             </div>
             <div class="car-body">
               <h3 class="car-name">بي إم دبليو الفئة السابعة 2024</h3>
@@ -396,7 +433,7 @@
               <img src="https://images.unsplash.com/photo-1657715978164-8a586531686e?w=600&q=80" alt="لكزس إل إس 500 2024 - للتأجير مع سائق" loading="lazy" width="600" height="220">
               <span class="car-badge car-badge-type">فاخرة</span>
               <span class="car-badge car-badge-price">700 ريال/يوم</span>
-              <div class="car-capacity-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>4 ركاب</span></div>
+              <div class="car-capacity-badge"><i class="fa-solid fa-users" style="font-size: 14px;"></i><span>4 ركاب</span></div>
             </div>
             <div class="car-body">
               <h3 class="car-name">لكزس إل إس 500 2024</h3>
@@ -407,10 +444,10 @@
 
           <article class="car-card">
             <div class="car-img-wrap">
-              <img src="https://images.unsplash.com/photo-1625231337975-a6b35e1e852f?w=600&q=80" alt="رنج روفر فوج 2024 - للتأجير مع سائق" loading="lazy" width="600" height="220">
+              <img src="https://images.unsplash.com/photo-1734299388217-2ebc605ef43f?w=600&q=80" alt="رنج روفر فوج 2024 - للتأجير مع سائق" loading="lazy" width="600" height="220">
               <span class="car-badge car-badge-type">دفع رباعي</span>
               <span class="car-badge car-badge-price">900 ريال/يوم</span>
-              <div class="car-capacity-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>5 ركاب</span></div>
+              <div class="car-capacity-badge"><i class="fa-solid fa-users" style="font-size: 14px;"></i><span>5 ركاب</span></div>
             </div>
             <div class="car-body">
               <h3 class="car-name">رنج روفر فوج 2024</h3>

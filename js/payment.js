@@ -32,22 +32,15 @@ function displaySummary() {
         </div>
         <div class="summary-features">
             <div class="summary-feature">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
-                    <path d="m9 12 2 2 4-4"/>
-                </svg>
+                <i class="fa-solid fa-shield-halved" style="font-size: 16px;"></i>
                 <span>دفع آمن ومشفر</span>
             </div>
             <div class="summary-feature">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M20 6L9 17l-5-5"/>
-                </svg>
+                <i class="fa-solid fa-circle-check" style="font-size: 16px;"></i>
                 <span>تأكيد فوري عبر الواتساب</span>
             </div>
             <div class="summary-feature">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M20 6L9 17l-5-5"/>
-                </svg>
+                <i class="fa-solid fa-circle-check" style="font-size: 16px;"></i>
                 <span>إلغاء مجاني حتى 48 ساعة</span>
             </div>
         </div>

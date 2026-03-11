@@ -97,17 +97,20 @@ function updateNavAuth() {
   const userMenu         = document.getElementById('navUserMenu');
   const logoutBtn        = document.getElementById('navLogoutBtn');
   const mobileLoginLink  = document.getElementById('mobileLoginLink');
+  const mobileProfileLink = document.getElementById('mobileProfileLink');
   const mobileLogoutBtn  = document.getElementById('mobileLogoutBtn');
 
   if (user) {
     if (loginLink)       loginLink.style.display       = 'none';
     if (userMenu)        userMenu.style.display        = 'flex';
     if (mobileLoginLink) mobileLoginLink.style.display = 'none';
+    if (mobileProfileLink) mobileProfileLink.style.display = 'flex';
     if (mobileLogoutBtn) mobileLogoutBtn.style.display = 'flex';
   } else {
     if (loginLink)       loginLink.style.display       = '';
     if (userMenu)        userMenu.style.display        = 'none';
     if (mobileLoginLink) mobileLoginLink.style.display = 'flex';
+    if (mobileProfileLink) mobileProfileLink.style.display = 'none';
     if (mobileLogoutBtn) mobileLogoutBtn.style.display = 'none';
   }
 

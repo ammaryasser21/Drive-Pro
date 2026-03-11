@@ -41,6 +41,19 @@
 
   /* ── Search input visual state — ALIVE ─ */
   const searchInput = document.getElementById('carSearch');
+  const searchBtn   = document.getElementById('searchBtn');
+
+  function triggerSearch() {
+    const query = searchInput.value.trim();
+    if (query) {
+      console.log('Searching for:', query);
+      // In a real app, this would filter the grid or redirect
+      // For now, we simulate a search action
+      searchInput.classList.add('search-active');
+      setTimeout(() => searchInput.classList.remove('search-active'), 500);
+    }
+  }
+
   if (searchInput) {
     searchInput.addEventListener('input', debounce(() => {
       // Visual feedback only — cards are frozen HTML
@@ -50,6 +63,16 @@
         countEl.innerHTML = `تم العثور على <strong>12</strong> سيارة`;
       }
     }, 300));
+
+    searchInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        triggerSearch();
+      }
+    });
+  }
+
+  if (searchBtn) {
+    searchBtn.addEventListener('click', triggerSearch);
   }
 
   /* ── Pre-fill from home search ────────── */
