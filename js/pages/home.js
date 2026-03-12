@@ -24,6 +24,55 @@
   if (fields.startDate) fields.startDate.min = today;
   if (fields.endDate)   fields.endDate.min   = today;
 
+  // Initialize Flatpickr for date and time inputs
+  if (typeof flatpickr !== 'undefined') {
+    const flatpickrOptions = {
+      locale: "ar",
+      disableMobile: true,
+      onChange: updateDuration
+    };
+
+    if (fields.startDate) {
+      flatpickr(fields.startDate, {
+        ...flatpickrOptions,
+        minDate: "today",
+        onChange: function(selectedDates, dateStr) {
+          if (fields.endDate && fields.endDate._flatpickr) {
+            fields.endDate._flatpickr.set('minDate', dateStr);
+          }
+          updateDuration();
+        }
+      });
+    }
+
+    if (fields.endDate) {
+      flatpickr(fields.endDate, {
+        ...flatpickrOptions,
+        minDate: "today"
+      });
+    }
+
+    if (fields.startTime) {
+      flatpickr(fields.startTime, {
+        ...flatpickrOptions,
+        enableTime: true,
+        noCalendar: true,
+        dateFormat: "H:i",
+        time_24hr: false
+      });
+    }
+
+    if (fields.endTime) {
+      flatpickr(fields.endTime, {
+        ...flatpickrOptions,
+        enableTime: true,
+        noCalendar: true,
+        dateFormat: "H:i",
+        time_24hr: false
+      });
+    }
+  }
+
   /* ── Duration display — ALIVE ──────── */
   function updateDuration() {
     const { startDate, startTime, endDate, endTime } = fields;
@@ -95,27 +144,31 @@
   });
 
   // Trigger date/time picker when clicking the icon
-  document.querySelectorAll('.input-wrap .input-icon').forEach(icon => {
+  document.querySelectorAll('.input-wrap .input-icon-left').forEach(icon => {
     icon.addEventListener('click', () => {
       const input = icon.nextElementSibling;
-      if (input && (input.type === 'date' || input.type === 'time' || input.type === 'text')) {
-        try {
-          if (typeof input.showPicker === 'function') {
-            input.showPicker();
-          } else {
+      if (input) {
+        if (input._flatpickr) {
+          input._flatpickr.open();
+        } else if (input.type === 'date' || input.type === 'time' || input.type === 'text') {
+          try {
+            if (typeof input.showPicker === 'function') {
+              input.showPicker();
+            } else {
+              input.focus();
+              input.click();
+            }
+          } catch (e) {
             input.focus();
             input.click();
           }
-        } catch (e) {
-          input.focus();
-          input.click();
         }
       }
     });
   });
 
   // Trigger select when clicking the icon or arrow
-  document.querySelectorAll('.select-wrap .input-icon, .select-wrap .select-arrow').forEach(el => {
+  document.querySelectorAll('.select-wrap .input-icon-left, .select-wrap .select-arrow').forEach(el => {
     el.addEventListener('click', () => {
       const select = el.parentElement.querySelector('select');
       if (select) {

@@ -27,6 +27,21 @@
           <span>+966 50 123 4567</span>
         </a>
 
+        <!-- Search -->
+        <div class="nav-search" id="navSearchContainer">
+          <button id="navSearchToggle" class="btn-icon btn-icon-outline" title="بحث" aria-label="بحث">
+            <i class="fa-solid fa-magnifying-glass" style="font-size: 18px;"></i>
+          </button>
+          <div class="nav-search-dropdown" id="navSearchDropdown">
+            <div class="input-wrap">
+              <input type="text" id="navSearchInput" class="form-input has-icon" placeholder="ابحث عن سيارة...">
+              <button id="navSearchSubmit" class="input-icon search-icon" aria-label="بحث" style="background:none;border:none;cursor:pointer;">
+                <i class="fa-solid fa-magnifying-glass" style="font-size: 18px; color: var(--y-color-primary);"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- Login button (shows when logged out) -->
         <a id="navLoginLink" href="/templates/login/index.html" class="btn-icon btn-icon-primary" title="تسجيل الدخول" aria-label="تسجيل الدخول">
           <i class="fa-solid fa-user" style="font-size: 18px;"></i>
@@ -61,6 +76,7 @@
       <a href="/templates/contact/index.html" data-page="contact" role="menuitem">اتصل بنا</a>
       <div class="mobile-divider" role="separator"></div>
       <a id="mobileLoginLink" href="/templates/login/index.html" class="mobile-btn-primary" role="menuitem">تسجيل الدخول</a>
+      <a id="mobileProfileLink" href="/templates/profile/index.html" style="display:none" class="mobile-btn-primary" role="menuitem">حسابي</a>
       <button id="mobileLogoutBtn" style="display:none" class="mobile-btn-primary" role="menuitem">تسجيل الخروج</button>
     </div>
   </div>

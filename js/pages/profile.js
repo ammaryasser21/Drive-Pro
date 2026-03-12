@@ -53,6 +53,13 @@
     if (editBtn)         editBtn.style.display         = '';
     if (editActions)     editActions.style.display     = 'none';
     if (passwordSection) passwordSection.style.display = 'none';
+    // Clear error states for personal info
+    ['editName', 'editEmail', 'editPhone'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('error');
+      const err = document.getElementById(id + 'Err');
+      if (err) err.style.display = 'none';
+    });
     // Clear password fields on exit
     ['currentPassword', 'newPassword', 'confirmPassword'].forEach(id => {
       const el = document.getElementById(id);
@@ -69,6 +76,41 @@
   /* Save personal info — shows success then RESETS to frozen data */
   if (saveBtn) {
     saveBtn.addEventListener('click', async () => {
+      // Validate personal info fields
+      const nameVal  = document.getElementById('editName')?.value.trim()  || '';
+      const emailVal = document.getElementById('editEmail')?.value.trim() || '';
+      const phoneVal = document.getElementById('editPhone')?.value.trim() || '';
+
+      let infoValid = true;
+      ['editName', 'editEmail', 'editPhone'].forEach(id => {
+        const input = document.getElementById(id);
+        const err   = document.getElementById(id + 'Err');
+        if (input) input.classList.remove('error');
+        if (err)   err.style.display = 'none';
+      });
+
+      if (!nameVal) {
+        const input = document.getElementById('editName');
+        const err   = document.getElementById('editNameErr');
+        if (input) input.classList.add('error');
+        if (err)   err.style.display = 'block';
+        infoValid = false;
+      }
+      if (!emailVal) {
+        const input = document.getElementById('editEmail');
+        const err   = document.getElementById('editEmailErr');
+        if (input) input.classList.add('error');
+        if (err)   err.style.display = 'block';
+        infoValid = false;
+      }
+      if (!phoneVal) {
+        const input = document.getElementById('editPhone');
+        const err   = document.getElementById('editPhoneErr');
+        if (input) input.classList.add('error');
+        if (err)   err.style.display = 'block';
+        infoValid = false;
+      }
+
       // Validate password fields only if filled
       const cur  = document.getElementById('currentPassword')?.value || '';
       const newP = document.getElementById('newPassword')?.value     || '';
@@ -89,7 +131,12 @@
         else if (newP !== conf) { showPassErr('confirmPasswordErr', 'confirmPassword', 'كلمة المرور وتأكيدها غير متطابقتين'); passValid = false; }
       }
 
-      if (!passValid) return;
+      if (!infoValid || !passValid) {
+        // Scroll to first error
+        const firstErr = document.querySelector('.form-input.error');
+        if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
 
       saveBtn.disabled = true;
       saveBtn.textContent = 'جاري الحفظ...';
@@ -199,10 +246,8 @@ function initAddresses() {
           c.classList.remove('address-default');
           const badge   = c.querySelector('.default-badge');
           const setBtn  = c.querySelector('[data-action="toggle-default"]');
-          const deleteBtn = c.querySelector('.btn-delete-address');
           if (badge)  badge.style.display  = 'none';
           if (setBtn) setBtn.style.display  = '';
-          if (deleteBtn) deleteBtn.style.display = '';
         });
 
         // Set this card as default
@@ -210,15 +255,13 @@ function initAddresses() {
         const badge = card.querySelector('.default-badge');
         if (badge)     badge.style.display    = '';
         if (defaultBtn) defaultBtn.style.display = 'none';
-        const deleteBtn = card.querySelector('.btn-delete-address');
-        if (deleteBtn) deleteBtn.style.display = 'none';
       });
     }
 
     /* ── Open edit form — ALIVE ──────── */
     if (editBtn && editForm && display) {
       editBtn.addEventListener('click', () => {
-        display.style.opacity  = '0.4';
+        display.style.display  = 'none';
         editForm.style.display = 'block';
         editForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         editBtn.setAttribute('aria-expanded', 'true');
@@ -228,7 +271,7 @@ function initAddresses() {
     /* ── Cancel edit — ALIVE ─────────── */
     if (cancelBtn && editForm && display) {
       cancelBtn.addEventListener('click', () => {
-        display.style.opacity  = '';
+        display.style.display  = '';
         editForm.style.display = 'none';
         editBtn?.setAttribute('aria-expanded', 'false');
         // Clear error states
@@ -268,7 +311,7 @@ function initAddresses() {
         await delay(800);
 
         // Exit edit form (data is FROZEN — display stays the same)
-        display.style.opacity  = '';
+        display.style.display  = '';
         editForm.style.display = 'none';
         editBtn?.setAttribute('aria-expanded', 'false');
         saveBtn.disabled    = false;

@@ -48,6 +48,7 @@
   <link rel="stylesheet" href="/components/inputs.css">
   <link rel="stylesheet" href="/components/breadcrumbs.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/templates/payment/style.css">
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebSite","name":"درايف برو","url":"https://drivepro.sa","inLanguage":"ar"}
@@ -60,54 +61,14 @@
   <main class="summary-page" role="main">
     <div class="container">
 
-      <!-- Breadcrumb -->
-      <nav class="y-breadcrumb" aria-label="مسار التنقل">
-        <div class="y-breadcrumb-item"><a href="/templates/home/index.html">الرئيسية</a></div>
-        <div class="y-breadcrumb-item"><a href="/templates/cars/index.html">السيارات</a></div>
-        <div class="y-breadcrumb-item"><a href="/templates/booking/index.html?car=mercedes-s-class">الحجز</a></div>
-        <div class="y-breadcrumb-item"><span>مراجعة الحجز</span></div>
-      </nav>
-
       <!-- Page Header -->
       <div class="summary-header animate-fade-up">
         <h1>مراجعة الحجز</h1>
         <p>تأكد من صحة جميع التفاصيل قبل المتابعة للدفع</p>
       </div>
 
-      <!-- Progress Steps -->
-      <div class="booking-steps" role="list" aria-label="خطوات الحجز">
-        <div class="booking-step completed" role="listitem">
-          <div class="step-num" aria-hidden="true">
-            <i class="fa-solid fa-circle-check" style="font-size: 16px;"></i>
-          </div>
-          <span class="step-label">السيارة</span>
-        </div>
-        <div class="step-connector" aria-hidden="true"></div>
-        <div class="booking-step completed" role="listitem">
-          <div class="step-num" aria-hidden="true">
-            <i class="fa-solid fa-circle-check" style="font-size: 16px;"></i>
-          </div>
-          <span class="step-label">الحجز</span>
-        </div>
-        <div class="step-connector" aria-hidden="true"></div>
-        <div class="booking-step active" role="listitem" aria-current="step">
-          <div class="step-num" aria-hidden="true">3</div>
-          <span class="step-label">المراجعة</span>
-        </div>
-        <div class="step-connector" aria-hidden="true"></div>
-        <div class="booking-step" role="listitem">
-          <div class="step-num" aria-hidden="true">4</div>
-          <span class="step-label">الدفع</span>
-        </div>
-        <div class="step-connector" aria-hidden="true"></div>
-        <div class="booking-step" role="listitem">
-          <div class="step-num" aria-hidden="true">5</div>
-          <span class="step-label">التأكيد</span>
-        </div>
-      </div>
-
       <!-- Summary Content — HARDCODED (Rule 3) -->
-      <div class="summary-layout">
+      <div class="payment-grid">
 
         <!-- Main Details -->
         <div class="summary-main animate-fade-up">
@@ -228,74 +189,59 @@
 
         </div><!-- /summary-main -->
 
-        <!-- Price Summary Sidebar -->
+        <!-- Price Summary Sidebar (New Design) -->
         <div class="summary-sidebar animate-fade-up">
-          <div class="card card-p summary-price-card">
-            <h2>ملخص السعر</h2>
-
-            <div class="summary-price-rows">
-              <div class="summary-price-row">
-                <span class="sp-label">مرسيدس إس كلاس × 3 أيام</span>
-                <span>2,400 ريال</span>
-              </div>
-              <div class="summary-price-row">
-                <span class="sp-label">ضريبة القيمة المضافة 15%</span>
-                <span>360 ريال</span>
-              </div>
-              <div class="summary-price-row">
-                <span class="sp-label">مبلغ الضمان (يُعاد بعد الرحلة)</span>
-                <span>500 ريال</span>
-              </div>
+          <div class="cost-summary-card">
+            <h2 class="cost-summary-title">ملخص التكلفة</h2>
+            
+            <div class="cost-row">
+              <span class="c-label">المبلغ الأساسي</span>
+              <span class="c-value">750 ريال</span>
             </div>
-
-            <div class="summary-price-total-row">
-              <span>الإجمالي</span>
-              <span class="summary-total-big">3,260 ريال</span>
+            <div class="cost-row">
+              <span class="c-label">ضريبة القيمة المضافة (15%)</span>
+              <span class="c-value">112.50 ريال</span>
             </div>
-
-            <div class="summary-features-list">
-              <div class="summary-feature-row">
-                <i class="fa-solid fa-shield-halved" style="font-size: 15px;"></i>
-                <span>دفع آمن مشفر</span>
+            
+            <div class="cost-deposit-box">
+              <div class="cost-deposit-right">
+                <div class="cost-deposit-title">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <span>مبلغ الضمان</span>
+                </div>
+                <div class="cost-deposit-desc">يسترد بالكامل عند إرجاع السيارة</div>
               </div>
-              <div class="summary-feature-row">
-                <i class="fa-solid fa-circle-check" style="font-size: 15px;"></i>
-                <span>تأكيد فوري عبر الواتساب</span>
-              </div>
-              <div class="summary-feature-row">
-                <i class="fa-solid fa-circle-check" style="font-size: 15px;"></i>
-                <span>إلغاء مجاني حتى 48 ساعة</span>
-              </div>
+              <div class="cost-deposit-value">500 ريال</div>
             </div>
-
-            <!-- Terms Checkbox — ALIVE -->
-            <label class="summary-terms-check">
-              <input type="checkbox" id="termsAgree" aria-required="true">
-              <span>
-                أوافق على
-                <a href="/templates/terms/index.html" target="_blank">الشروط والأحكام</a>
-                و<a href="/templates/privacy/index.html" target="_blank">سياسة الخصوصية</a>
-              </span>
-            </label>
-
-            <!-- Confirm Button — ALIVE (disabled until checkbox) -->
+            
+            <div class="cost-divider"></div>
+            
+            <div class="cost-total-row">
+              <span class="cost-total-label">المجموع الإجمالي</span>
+              <span class="cost-total-value">1362.50 ريال</span>
+            </div>
+            <div class="cost-total-desc">شامل مبلغ الضمان + الضريبة</div>
+            
+            <!-- Confirm Button — ALIVE -->
             <button
               id="confirmPaymentBtn"
-              class="btn btn-primary btn-full btn-lg btn-disabled"
-              disabled
-              style="margin-top:var(--y-space-m)"
+              class="cost-btn-primary"
             >
-              متابعة للدفع
+              متابعة الحجز
               <i class="fa-solid fa-arrow-left" style="font-size: 18px; margin-right: 8px;"></i>
             </button>
-
-            <a href="/templates/booking/index.html?car=mercedes-s-class" class="summary-back-link">
-              ← العودة وتعديل الحجز
+            
+            <a href="/templates/booking/index.html?car=mercedes-s-class" class="cost-btn-secondary">
+              تعديل البيانات
             </a>
+            
+            <div class="cost-vat-note">
+              جميع الأسعار شاملة ضريبة القيمة المضافة
+            </div>
           </div>
         </div>
 
-      </div><!-- /summary-layout -->
+      </div><!-- /payment-grid -->
     </div><!-- /container -->
   </main>
 

@@ -82,4 +82,12 @@
       typeSelect.value = homeSearch.carType;
     }
   } catch {}
+
+  /* ── Pre-fill search from URL query ───── */
+  const urlParams = new URLSearchParams(window.location.search);
+  const queryParam = urlParams.get('q');
+  if (queryParam && searchInput) {
+    searchInput.value = queryParam;
+    triggerSearch();
+  }
 })();

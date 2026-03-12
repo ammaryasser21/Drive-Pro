@@ -27,6 +27,55 @@
   if (fields.startDate) fields.startDate.min = today;
   if (fields.endDate)   fields.endDate.min   = today;
 
+  // Initialize Flatpickr for date and time inputs
+  if (typeof flatpickr !== 'undefined') {
+    const flatpickrOptions = {
+      locale: "ar",
+      disableMobile: true,
+      onChange: updateCost
+    };
+
+    if (fields.startDate) {
+      flatpickr(fields.startDate, {
+        ...flatpickrOptions,
+        minDate: "today",
+        onChange: function(selectedDates, dateStr) {
+          if (fields.endDate && fields.endDate._flatpickr) {
+            fields.endDate._flatpickr.set('minDate', dateStr);
+          }
+          updateCost();
+        }
+      });
+    }
+
+    if (fields.endDate) {
+      flatpickr(fields.endDate, {
+        ...flatpickrOptions,
+        minDate: "today"
+      });
+    }
+
+    if (fields.startTime) {
+      flatpickr(fields.startTime, {
+        ...flatpickrOptions,
+        enableTime: true,
+        noCalendar: true,
+        dateFormat: "H:i",
+        time_24hr: false
+      });
+    }
+
+    if (fields.endTime) {
+      flatpickr(fields.endTime, {
+        ...flatpickrOptions,
+        enableTime: true,
+        noCalendar: true,
+        dateFormat: "H:i",
+        time_24hr: false
+      });
+    }
+  }
+
   // Pre-fill from home search session if available
   try {
     const homeSearch = JSON.parse(sessionStorage.getItem('homeSearch') || '{}');
@@ -82,6 +131,30 @@
     });
   }
   updateCost();
+
+  // Trigger date/time picker when clicking the icon
+  document.querySelectorAll('.input-wrap .input-icon-left').forEach(icon => {
+    icon.addEventListener('click', () => {
+      const input = icon.nextElementSibling;
+      if (input) {
+        if (input._flatpickr) {
+          input._flatpickr.open();
+        } else if (input.type === 'date' || input.type === 'time' || input.type === 'text') {
+          try {
+            if (typeof input.showPicker === 'function') {
+              input.showPicker();
+            } else {
+              input.focus();
+              input.click();
+            }
+          } catch (e) {
+            input.focus();
+            input.click();
+          }
+        }
+      }
+    });
+  });
 
   /* ── Field error helpers ────────────── */
   function showError(fieldId, msg) {

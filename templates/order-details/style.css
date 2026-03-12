@@ -1,0 +1,351 @@
+/* ═══════════════════════════════════════════════
+   DRIVE PRO — Order Details Page Styles
+   ═══════════════════════════════════════════════ */
+
+.order-details-page {
+  padding: 2rem 0 5rem;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+/* ── Back Navigation ── */
+.back-nav {
+  margin-bottom: 2rem;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--y-color-text-muted);
+  font-weight: var(--y-weight-medium);
+  transition: color var(--y-transition-fast);
+  text-decoration: none;
+}
+.back-link:hover {
+  color: var(--y-color-primary);
+}
+.back-link i {
+  font-size: 0.9rem;
+}
+
+/* ── Order Header ── */
+.order-header {
+  margin-bottom: 2.5rem;
+}
+.order-title {
+  font-size: 2.5rem;
+  font-weight: var(--y-weight-bold);
+  color: var(--y-color-text);
+  margin-bottom: 0.5rem;
+}
+.order-id {
+  font-size: var(--y-font-m);
+  color: var(--y-color-text-muted);
+}
+.order-id span {
+  font-weight: var(--y-weight-semibold);
+  color: var(--y-color-text);
+}
+
+/* ── Layout ── */
+.order-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* ── Cards ── */
+.order-card {
+  margin-bottom: 1.5rem;
+  padding: 2rem;
+  background: #fff;
+  border-radius: var(--y-radius-xl);
+  border: 1px solid var(--y-color-border);
+  box-shadow: var(--y-shadow-s);
+}
+.card-title {
+  font-size: 1.25rem;
+  font-weight: var(--y-weight-bold);
+  color: var(--y-color-text);
+  margin-bottom: 1.5rem;
+}
+
+/* ── Status Badge ── */
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.card-header-row .card-title {
+  margin-bottom: 0;
+}
+.status-badge {
+  padding: 0.4rem 1rem;
+  border-radius: var(--y-radius-full);
+  font-size: var(--y-font-xs);
+  font-weight: var(--y-weight-semibold);
+}
+.status-upcoming {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* ── Car Info Row ── */
+.car-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+.car-name {
+  font-size: 1.5rem;
+  font-weight: var(--y-weight-bold);
+  color: var(--y-color-text);
+  margin-bottom: 0.25rem;
+}
+.car-desc {
+  color: var(--y-color-text-muted);
+  margin-bottom: 0.75rem;
+}
+.car-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--y-font-s);
+  color: var(--y-color-text-muted);
+}
+.meta-val {
+  color: var(--y-color-text);
+  font-weight: var(--y-weight-medium);
+}
+.meta-separator {
+  color: var(--y-color-border);
+}
+.car-image-wrap {
+  width: 140px;
+  height: 90px;
+  flex-shrink: 0;
+}
+.car-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--y-radius-l);
+}
+
+/* ── Trip Info Grid ── */
+.trip-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.trip-info-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.info-icon-wrap {
+  width: 44px;
+  height: 44px;
+  background: var(--y-color-bg-subtle);
+  color: var(--y-color-primary);
+  border-radius: var(--y-radius-l);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+.info-label {
+  font-size: var(--y-font-xs);
+  color: var(--y-color-text-muted);
+  margin-bottom: 0.2rem;
+}
+.info-val {
+  font-weight: var(--y-weight-bold);
+  color: var(--y-color-text);
+}
+
+/* ── Location Details ── */
+.location-details {
+  position: relative;
+  padding-right: 1.5rem;
+}
+.location-item {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.location-item:last-child {
+  margin-bottom: 0;
+}
+.location-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-top: 0.4rem;
+  position: relative;
+  z-index: 2;
+}
+.location-dot.pickup { background: var(--y-color-primary); }
+.location-dot.dropoff { background: var(--y-color-secondary); }
+
+.location-line {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.85rem;
+  bottom: 1.5rem;
+  width: 2px;
+  background: var(--y-color-border);
+  z-index: 1;
+}
+.location-label {
+  font-size: var(--y-font-xs);
+  color: var(--y-color-text-muted);
+  margin-bottom: 0.25rem;
+}
+.location-val {
+  font-weight: var(--y-weight-medium);
+  color: var(--y-color-text);
+}
+
+/* ── Driver Card ── */
+.driver-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--y-color-bg-subtle);
+  border-radius: var(--y-radius-l);
+  text-align: center;
+  color: var(--y-color-text-muted);
+}
+.driver-placeholder i {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+/* ── Sidebar Summary ── */
+.summary-card {
+  padding: 2rem;
+  background: #fff;
+  border-radius: var(--y-radius-xl);
+  border: 1px solid var(--y-color-border);
+  box-shadow: var(--y-shadow-s);
+  margin-bottom: 1.5rem;
+}
+.summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--y-font-s);
+}
+.summary-label {
+  color: var(--y-color-text-muted);
+}
+.summary-val {
+  font-weight: var(--y-weight-medium);
+  color: var(--y-color-text);
+}
+.summary-divider {
+  height: 1px;
+  background: var(--y-color-border);
+  margin: 0.5rem 0;
+}
+.summary-item.total {
+  font-size: 1.25rem;
+  font-weight: var(--y-weight-bold);
+}
+.summary-item.total .summary-label {
+  color: var(--y-color-text);
+}
+.summary-item.total .summary-val {
+  color: var(--y-color-primary);
+}
+
+.payment-info {
+  background: var(--y-color-bg-subtle);
+  padding: 1.25rem;
+  border-radius: var(--y-radius-l);
+  margin-bottom: 1.5rem;
+}
+.payment-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--y-font-xs);
+  margin-bottom: 0.75rem;
+}
+.payment-item:last-child {
+  margin-bottom: 0;
+}
+.payment-label {
+  color: var(--y-color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.payment-val {
+  font-weight: var(--y-weight-medium);
+  color: var(--y-color-text);
+}
+
+.download-invoice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 52px;
+}
+
+/* ── Help Card ── */
+.help-card {
+  padding: 1.5rem;
+  text-align: center;
+}
+.help-title {
+  font-size: 1.1rem;
+  font-weight: var(--y-weight-bold);
+  margin-bottom: 0.5rem;
+}
+.help-desc {
+  font-size: var(--y-font-xs);
+  color: var(--y-color-text-muted);
+  margin-bottom: 1.25rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 992px) {
+  .order-layout {
+    grid-template-columns: 1fr;
+  }
+  .order-sidebar {
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .order-title {
+    font-size: 2rem;
+  }
+  .car-info-row {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .car-image-wrap {
+    width: 100%;
+    height: 180px;
+  }
+  .trip-info-grid {
+    grid-template-columns: 1fr;
+  }
+}

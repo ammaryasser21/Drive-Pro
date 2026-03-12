@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>تفاصيل الحجز — درايف برو | إدارة حجزك</title>
+  <meta name="description" content="راجع تفاصيل حجزك في درايف برو. معلومات السيارة، السائق، والرحلة.">
+  <meta name="keywords" content="تفاصيل الحجز, حجز سيارة, درايف برو">
+  <meta name="author" content="DRIVE PRO">
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/imgs/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/imgs/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/assets/imgs/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/assets/imgs/favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="/base/reset.css">
+  <link rel="stylesheet" href="/base/tokens.css">
+  <link rel="stylesheet" href="/base/typography.css">
+  <link rel="stylesheet" href="/base/utilities.css">
+  <link rel="stylesheet" href="/components/headers.css">
+  <link rel="stylesheet" href="/components/footer.css">
+  <link rel="stylesheet" href="/components/buttons.css">
+  <link rel="stylesheet" href="/components/inputs.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="site-header" role="banner"></div>
+
+  <main class="order-details-page" role="main">
+    <div class="container">
+
+      <!-- Back Link -->
+      <div class="back-nav">
+        <a href="/templates/profile/index.html" class="back-link">
+          <i class="fa-solid fa-arrow-right"></i>
+          العودة إلى حسابي
+        </a>
+      </div>
+
+      <!-- Page Header -->
+      <header class="order-header">
+        <h1 class="order-title">تفاصيل الحجز</h1>
+        <div class="order-id">رقم الحجز: <span id="orderId">CAR1234567890</span></div>
+      </header>
+
+      <div class="order-layout">
+        
+        <!-- Main Content -->
+        <div class="order-main">
+          
+          <!-- Booking Status Card -->
+          <section class="card order-card">
+            <div class="card-header-row">
+              <h2 class="card-title">حالة الحجز</h2>
+              <span class="status-badge status-upcoming">قادم</span>
+            </div>
+            
+            <div class="car-info-row">
+              <div class="car-details">
+                <h3 class="car-name">مرسيدس إس كلاس</h3>
+                <p class="car-desc">مرسيدس إس كلاس 2024</p>
+                <div class="car-meta">
+                  <span class="meta-item">اللون: <span class="meta-val">أسود</span></span>
+                  <span class="meta-separator">•</span>
+                  <span class="meta-item">اللوحة: <span class="meta-val">أ ب ج 1234</span></span>
+                </div>
+              </div>
+              <div class="car-image-wrap">
+                <img src="https://images.unsplash.com/photo-1706977384830-df8b515e6b70?w=200&q=80" alt="مرسيدس إس كلاس 2024" class="car-img">
+              </div>
+            </div>
+          </section>
+
+          <!-- Trip Details Card -->
+          <section class="card order-card">
+            <h2 class="card-title">تفاصيل الرحلة</h2>
+            
+            <div class="trip-info-grid">
+              <div class="trip-info-item">
+                <div class="info-icon-wrap">
+                  <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <div class="info-content">
+                  <div class="info-label">تاريخ الرحلة</div>
+                  <div class="info-val">2026-03-15</div>
+                </div>
+              </div>
+
+              <div class="trip-info-item">
+                <div class="info-icon-wrap">
+                  <i class="fa-solid fa-clock"></i>
+                </div>
+                <div class="info-content">
+                  <div class="info-label">الوقت</div>
+                  <div class="info-val">10:00 - 18:00</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Location Details -->
+            <div class="location-details">
+              <div class="location-item">
+                <div class="location-dot pickup"></div>
+                <div class="location-content">
+                  <div class="location-label">نقطة الاستلام</div>
+                  <div class="location-val">الرياض - فندق الريتز كارلتون</div>
+                </div>
+              </div>
+              <div class="location-line"></div>
+              <div class="location-item">
+                <div class="location-dot dropoff"></div>
+                <div class="location-content">
+                  <div class="location-label">نقطة الوصول</div>
+                  <div class="location-val">جدة - مطار الملك عبدالعزيز</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Driver Info Card (Optional/Future) -->
+          <section class="card order-card driver-card">
+            <h2 class="card-title">معلومات السائق</h2>
+            <div class="driver-placeholder">
+              <i class="fa-solid fa-user-tie"></i>
+              <p>سيتم تزويدك بمعلومات السائق قبل الرحلة بـ 24 ساعة</p>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Sidebar / Summary -->
+        <aside class="order-sidebar">
+          <div class="card summary-card">
+            <h2 class="card-title">ملخص السعر</h2>
+            
+            <div class="summary-list">
+              <div class="summary-item">
+                <span class="summary-label">سعر الرحلة</span>
+                <span class="summary-val">920 ريال</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">ضريبة القيمة المضافة (15%)</span>
+                <span class="summary-val">138 ريال</span>
+              </div>
+              <div class="summary-divider"></div>
+              <div class="summary-item total">
+                <span class="summary-label">الإجمالي</span>
+                <span class="summary-val">1058 ريال</span>
+              </div>
+            </div>
+
+            <div class="payment-info">
+              <div class="payment-item">
+                <span class="payment-label"><i class="fa-solid fa-credit-card"></i> طريقة الدفع</span>
+                <span class="payment-val">بطاقة ائتمان</span>
+              </div>
+              <div class="payment-item">
+                <span class="payment-label">تاريخ الحجز</span>
+                <span class="payment-val">2026-02-28</span>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-full download-invoice">
+              <i class="fa-solid fa-download"></i>
+              تحميل الفاتورة
+            </button>
+          </div>
+
+          <!-- Help Card -->
+          <div class="card help-card">
+            <h3 class="help-title">هل تحتاج مساعدة؟</h3>
+            <p class="help-desc">إذا كان لديك أي استفسار بخصوص هذا الحجز، يرجى التواصل معنا.</p>
+            <a href="tel:+966501234567" class="btn btn-secondary btn-full">اتصل بالدعم</a>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/utils.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/header.js" defer></script>
+  <script>
+    // Simple script to handle order details if needed
+    document.addEventListener('DOMContentLoaded', () => {
+      // Logic for downloading invoice or other actions
+    });
+  </script>
+
+</body>
+</html>

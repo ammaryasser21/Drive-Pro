@@ -48,6 +48,11 @@
   <link rel="stylesheet" href="/components/inputs.css">
   <link rel="stylesheet" href="/components/breadcrumbs.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/templates/payment/style.css">
+
+  <!-- Flatpickr CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/airbnb.css">
 
   <script type="application/ld+json">
   {
@@ -78,169 +83,196 @@
   <main class="detail-page" role="main">
     <div class="container">
 
-      <!-- Breadcrumb -->
-      <nav class="y-breadcrumb" aria-label="مسار التنقل">
-        <div class="y-breadcrumb-item"><a href="/templates/home/index.html">الرئيسية</a></div>
-        <div class="y-breadcrumb-item"><a href="/templates/cars/index.html">السيارات</a></div>
-        <div class="y-breadcrumb-item"><span>حجز مرسيدس إس كلاس 2024</span></div>
-      </nav>
+      <!-- Page Header -->
+      <div class="payment-header animate-fade-up">
+        <h1>إتمام الحجز</h1>
+        <p>أكمل بيانات حجزك لتأكيد طلبك</p>
+      </div>
 
-      <div class="detail-grid">
+      <div class="payment-grid">
 
-        <!-- Car Details (sticky sidebar) -->
-        <div>
-          <div style="position:sticky;top:90px">
-            <img
-              id="carDetailImg"
-              src="https://images.unsplash.com/photo-1706977384830-df8b515e6b70?w=800&q=80"
-              alt="صورة السيارة المحجوزة"
-              class="detail-image"
-              loading="eager"
-              width="800"
-              height="360"
-            >
+        <!-- Booking Form — validation ALIVE, cost calc ALIVE -->
+        <div class="card card-p animate-fade-up">
+          <h1 style="font-size:1.4rem;font-weight:700;margin-bottom:var(--y-space-l)" id="carDetailName">حجز مرسيدس إس كلاس 2024</h1>
 
-            <div class="card card-p" style="margin-top:var(--y-space-l)">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem">
-                <h2 id="carDetailName2" class="detail-name" style="font-size:1.4rem">مرسيدس إس كلاس 2024</h2>
-                <span id="carDetailType" style="background:var(--y-color-primary-subtle);color:var(--y-color-primary);padding:.3rem .875rem;border-radius:var(--y-radius-full);font-size:var(--y-font-xs);font-weight:600">فاخرة</span>
+          <form id="bookingPageForm" novalidate>
+
+            <!-- Location -->
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="bPickup">موقع الانطلاق *</label>
+                <div class="input-wrap">
+                  <span class="input-icon-left" aria-hidden="true">
+                    <i class="fa-solid fa-location-dot" style="font-size: 16px;"></i>
+                  </span>
+                  <input type="text" id="bPickup" class="form-input has-icon" placeholder="الرياض - فندق الريتز كارلتون" required>
+                </div>
+                <div id="bPickupErr" class="form-error" style="display:none" role="alert">
+                  <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
+                  <span></span>
+                </div>
               </div>
-              <div id="carDetailPrice" class="detail-price">800 ريال/يوم</div>
-              <div id="carDetailFeatures" class="detail-features">
-                <div class="detail-feature">مقاعد جلدية فاخرة</div>
-                <div class="detail-feature">نظام ملاحة متطور</div>
-                <div class="detail-feature">تكييف أوتوماتيكي</div>
+              <div class="form-group">
+                <label class="form-label" for="bDestination">الوجهة</label>
+                <div class="input-wrap">
+                  <span class="input-icon-left" aria-hidden="true">
+                    <i class="fa-solid fa-location-dot" style="font-size: 16px;"></i>
+                  </span>
+                  <input type="text" id="bDestination" class="form-input has-icon" placeholder="جدة">
+                </div>
               </div>
-              <div style="display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--y-color-text-muted);margin-top:.5rem">
-                <i class="fa-solid fa-users" style="font-size: 16px;"></i>
-                <span id="carDetailCap">4 ركاب</span>
+            </div>
+
+            <!-- Dates -->
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="bStartDate">تاريخ البداية *</label>
+                <div class="input-wrap">
+                  <span class="input-icon-left" aria-hidden="true">
+                    <i class="fa-solid fa-calendar-days" style="font-size: 18px;"></i>
+                  </span>
+                  <input type="text" id="bStartDate" class="form-input has-icon" required aria-describedby="bStartDateErr" placeholder="اختر التاريخ">
+                </div>
+                <div id="bStartDateErr" class="form-error" style="display:none" role="alert">
+                  <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
+                  <span></span>
+                </div>
               </div>
+              <div class="form-group">
+                <label class="form-label" for="bStartTime">وقت البداية *</label>
+                <div class="input-wrap">
+                  <span class="input-icon-left" aria-hidden="true">
+                    <i class="fa-solid fa-clock" style="font-size: 18px;"></i>
+                  </span>
+                  <input type="text" id="bStartTime" class="form-input has-icon" required aria-describedby="bStartTimeErr" placeholder="اختر الوقت">
+                </div>
+                <div id="bStartTimeErr" class="form-error" style="display:none" role="alert">
+                  <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
+                  <span></span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bEndDate">تاريخ النهاية *</label>
+                <div class="input-wrap">
+                  <span class="input-icon-left" aria-hidden="true">
+                    <i class="fa-solid fa-calendar-days" style="font-size: 18px;"></i>
+                  </span>
+                  <input type="text" id="bEndDate" class="form-input has-icon" required aria-describedby="bEndDateErr" placeholder="اختر التاريخ">
+                </div>
+                <div id="bEndDateErr" class="form-error" style="display:none" role="alert">
+                  <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
+                  <span></span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bEndTime">وقت النهاية *</label>
+                <div class="input-wrap">
+                  <span class="input-icon-left" aria-hidden="true">
+                    <i class="fa-solid fa-clock" style="font-size: 18px;"></i>
+                  </span>
+                  <input type="text" id="bEndTime" class="form-input has-icon" required aria-describedby="bEndTimeErr" placeholder="اختر الوقت">
+                </div>
+                <div id="bEndTimeErr" class="form-error" style="display:none" role="alert">
+                  <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
+                  <span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cost Summary removed from here -->
+
+            <!-- Customer Info -->
+            <div style="font-weight:700;font-size:var(--y-font-m);margin-bottom:var(--y-space-m);padding-top:var(--y-space-xs);border-top:1px solid var(--y-color-border)">
+              بيانات العميل
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bFullName">الاسم الكامل *</label>
+              <input type="text" id="bFullName" class="form-input" placeholder="محمد أحمد العمري" required autocomplete="name">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="bPhone">رقم الجوال *</label>
+                <input type="tel" id="bPhone" class="form-input" placeholder="+966 5X XXX XXXX" dir="ltr" required autocomplete="tel">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bEmail">البريد الإلكتروني</label>
+                <input type="email" id="bEmail" class="form-input" placeholder="example@email.com" dir="ltr" autocomplete="email">
+              </div>
+            </div>
+
+          </form>
+        </div><!-- /booking form col -->
+
+        <!-- Cost Summary Sidebar (New Design) -->
+        <div class="order-summary animate-fade-up">
+          <div class="cost-summary-card">
+            <h2 class="cost-summary-title">ملخص الحجز</h2>
+            
+            <div class="cost-divider"></div>
+            
+            <div class="cost-row">
+              <span class="c-label">السيارة</span>
+              <span class="c-value" id="carDetailName2">بي إم دبليو الفئة السابعة</span>
+            </div>
+            <div class="cost-row">
+              <span class="c-label">السعر لليوم</span>
+              <span class="c-value" id="carDetailPrice">750 ريال</span>
+            </div>
+            <div class="cost-row">
+              <span class="c-label">المدة</span>
+              <span class="c-value" id="sumDuration">---</span>
+            </div>
+            
+            <div class="cost-divider"></div>
+            
+            <div class="cost-row">
+              <span class="c-label">تكلفة الإيجار</span>
+              <span class="c-value" id="sumSubtotal">750.00 ريال</span>
+            </div>
+            <div class="cost-row">
+              <span class="c-label">ضريبة القيمة المضافة (15%)</span>
+              <span class="c-value" id="sumTax">112.50 ريال</span>
+            </div>
+            
+            <div class="cost-deposit-box">
+              <div class="cost-deposit-right">
+                <div class="cost-deposit-title">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <span>مبلغ الضمان</span>
+                </div>
+                <div class="cost-deposit-desc">يسترد بالكامل عند الإرجاع</div>
+              </div>
+              <div class="cost-deposit-value" id="sumDeposit">500 ريال</div>
+            </div>
+            
+            <div class="cost-divider"></div>
+            
+            <div class="cost-total-row">
+              <span class="cost-total-label">المجموع الإجمالي</span>
+              <span class="cost-total-value" id="sumTotal">1362.50 ريال</span>
+            </div>
+            <div class="cost-total-desc">شامل مبلغ الضمان + الضريبة</div>
+            
+            <button type="submit" form="bookingPageForm" class="cost-btn-primary">
+              متابعة للدفع
+            </button>
+            <div class="cost-terms-text">
+              بالمتابعة، أنت توافق على الشروط والأحكام
             </div>
           </div>
         </div>
 
-        <!-- Booking Form — validation ALIVE, cost calc ALIVE -->
-        <div>
-          <div class="card card-p">
-            <h1 style="font-size:1.4rem;font-weight:700;margin-bottom:var(--y-space-l)" id="carDetailName">حجز مرسيدس إس كلاس 2024</h1>
-
-            <form id="bookingPageForm" novalidate>
-
-              <!-- Location -->
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="bPickup">موقع الانطلاق *</label>
-                  <div class="input-wrap">
-                    <span class="input-icon" aria-hidden="true">
-                      <i class="fa-solid fa-location-dot" style="font-size: 16px;"></i>
-                    </span>
-                    <input type="text" id="bPickup" class="form-input has-icon" placeholder="الرياض - فندق الريتز كارلتون" required>
-                  </div>
-                  <div id="bPickupErr" class="form-error" style="display:none" role="alert">
-                    <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
-                    <span></span>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="bDestination">الوجهة</label>
-                  <div class="input-wrap">
-                    <span class="input-icon" aria-hidden="true">
-                      <i class="fa-solid fa-location-dot" style="font-size: 16px;"></i>
-                    </span>
-                    <input type="text" id="bDestination" class="form-input has-icon" placeholder="جدة">
-                  </div>
-                </div>
-              </div>
-
-              <!-- Dates -->
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="bStartDate">تاريخ البداية *</label>
-                  <input type="date" id="bStartDate" class="form-input" required aria-describedby="bStartDateErr">
-                  <div id="bStartDateErr" class="form-error" style="display:none" role="alert">
-                    <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
-                    <span></span>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="bStartTime">وقت البداية *</label>
-                  <input type="time" id="bStartTime" class="form-input" required aria-describedby="bStartTimeErr">
-                  <div id="bStartTimeErr" class="form-error" style="display:none" role="alert">
-                    <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
-                    <span></span>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="bEndDate">تاريخ النهاية *</label>
-                  <input type="date" id="bEndDate" class="form-input" required aria-describedby="bEndDateErr">
-                  <div id="bEndDateErr" class="form-error" style="display:none" role="alert">
-                    <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
-                    <span></span>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="bEndTime">وقت النهاية *</label>
-                  <input type="time" id="bEndTime" class="form-input" required aria-describedby="bEndTimeErr">
-                  <div id="bEndTimeErr" class="form-error" style="display:none" role="alert">
-                    <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
-                    <span></span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Cost Summary — ALIVE calculation -->
-              <div class="card" style="margin-bottom:var(--y-space-l);background:var(--y-color-bg)">
-                <div class="card-p" style="padding:1.25rem">
-                  <div style="font-weight:700;margin-bottom:.875rem;color:var(--y-color-text)">ملخص التكلفة</div>
-                  <div class="booking-cost-row"><span class="cost-label">المدة</span><span id="sumDuration">--</span></div>
-                  <div class="booking-cost-row"><span class="cost-label">المبلغ الأساسي</span><span id="sumSubtotal">-- ريال</span></div>
-                  <div class="booking-cost-row"><span class="cost-label">ضريبة القيمة المضافة (15%)</span><span id="sumTax">-- ريال</span></div>
-                  <div class="booking-cost-row"><span class="cost-label">مبلغ الضمان</span><span id="sumDeposit">500 ريال</span></div>
-                  <div class="booking-cost-row total"><span>الإجمالي</span><span class="cost-val" id="sumTotal">-- ريال</span></div>
-                  <div class="deposit-box">
-                    <strong>⚠ ملاحظة:</strong> مبلغ الضمان 500 ريال سيُعاد بعد إتمام الرحلة بسلام
-                  </div>
-                </div>
-              </div>
-
-              <!-- Customer Info -->
-              <div style="font-weight:700;font-size:var(--y-font-m);margin-bottom:var(--y-space-m);padding-top:var(--y-space-xs);border-top:1px solid var(--y-color-border)">
-                بيانات العميل
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="bFullName">الاسم الكامل *</label>
-                <input type="text" id="bFullName" class="form-input" placeholder="محمد أحمد العمري" required autocomplete="name">
-              </div>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="bPhone">رقم الجوال *</label>
-                  <input type="tel" id="bPhone" class="form-input" placeholder="+966 5X XXX XXXX" dir="ltr" required autocomplete="tel">
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="bEmail">البريد الإلكتروني</label>
-                  <input type="email" id="bEmail" class="form-input" placeholder="example@email.com" dir="ltr" autocomplete="email">
-                </div>
-              </div>
-
-              <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:var(--y-space-xs)">
-                متابعة للدفع
-                <i class="fa-solid fa-arrow-left" style="font-size: 18px; margin-right: 8px;"></i>
-              </button>
-
-              <p style="font-size:.82rem;color:var(--y-color-text-muted);text-align:center;margin-top:.875rem">
-                بالمتابعة توافق على <a href="/templates/terms/index.html" style="color:var(--y-color-primary);font-weight:600">الشروط والأحكام</a>
-              </p>
-
-            </form>
-          </div>
-        </div><!-- /booking form col -->
-      </div><!-- /detail-grid -->
+      </div><!-- /payment-grid -->
     </div><!-- /container -->
   </main>
 
   <div id="site-footer"></div>
+
+  <!-- Flatpickr JS -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ar.js"></script>
 
   <script src="/js/utils.js" defer></script>
   <script src="/js/main.js" defer></script>

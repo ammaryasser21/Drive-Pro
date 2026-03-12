@@ -9,10 +9,14 @@
   position: relative;
   margin-bottom: 1.25rem;
 }
-.filter-search-wrap .search-icon { inset-inline-end: 1rem; }
+.filter-search-wrap .search-icon { inset-inline-start: 1rem; inset-inline-end: auto; width: 44px; height: 44px; }
 .filter-search-wrap .form-input {
-  padding: 0.875rem 2.75rem 0.875rem 1rem;
+  padding: 0.875rem 1rem 0.875rem 3.5rem;
   font-size: var(--y-font-m);
+}
+
+.filter-grid .select-wrap .select-arrow {
+  top: calc(50% + 14px); /* Offset for label */
 }
 
 .filter-toggle-btn {
@@ -54,6 +58,7 @@
   display: flex;
   align-items: center;
   gap: var(--y-space-s);
+  margin-inline-start: auto;
 }
 .sort-wrap svg { color: var(--y-color-text-muted); }
 

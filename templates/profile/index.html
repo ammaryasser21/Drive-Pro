@@ -45,31 +45,24 @@
   <main class="profile-page" role="main">
     <div class="container">
 
-      <nav class="y-breadcrumb" aria-label="مسار التنقل">
-        <div class="y-breadcrumb-item"><a href="/templates/home/index.html">الرئيسية</a></div>
-        <div class="y-breadcrumb-item"><span>الملف الشخصي</span></div>
-      </nav>
+      <div class="profile-header">
+        <h1>حسابي</h1>
+        <p>إدارة معلوماتك الشخصية وحجوزاتك</p>
+      </div>
 
       <div class="profile-layout">
 
         <!-- ═══ SIDEBAR ═══ -->
         <aside class="profile-sidebar" aria-label="قائمة الملف الشخصي">
 
-          <!-- Avatar — FROZEN data, ALIVE upload UI -->
-          <div class="profile-avatar-section">
-            <p id="avatarFeedback" class="profile-avatar-feedback" style="display:none" aria-live="polite"></p>
-            <div class="profile-name-display">محمد أحمد العمري</div>
-            <div class="profile-email-display">mohammed.alamri@email.com</div>
-          </div>
-
           <!-- Tab Navigation — ALIVE -->
           <nav class="profile-tabs-nav" role="tablist" aria-label="أقسام الملف الشخصي">
             <button class="profile-tab-btn active" data-tab="info" role="tab" aria-selected="true" aria-controls="panel-info">
               <i class="fa-solid fa-user" style="font-size: 18px;"></i>
-              معلوماتي
+              المعلومات الشخصية
             </button>
             <button class="profile-tab-btn" data-tab="bookings" role="tab" aria-selected="false" aria-controls="panel-bookings">
-              <i class="fa-solid fa-calendar-days" style="font-size: 18px;"></i>
+              <i class="fa-solid fa-car" style="font-size: 18px;"></i>
               حجوزاتي
             </button>
             <button class="profile-tab-btn" data-tab="addresses" role="tab" aria-selected="false" aria-controls="panel-addresses">
@@ -112,8 +105,9 @@
                 <div class="pf-val">محمد أحمد العمري</div>
               </div>
               <div class="profile-info-edit" style="display:none">
-                <label class="form-label" for="editName">الاسم الكامل</label>
-                <input type="text" id="editName" class="form-input" value="محمد أحمد العمري" autocomplete="name">
+                <label class="form-label" for="editName">الاسم الكامل *</label>
+                <input type="text" id="editName" class="form-input" value="محمد أحمد العمري" autocomplete="name" required>
+                <div id="editNameErr" class="form-error" style="display:none" role="alert">الاسم الكامل مطلوب</div>
               </div>
 
               <div class="profile-info-field">
@@ -121,8 +115,9 @@
                 <div class="pf-val" dir="ltr">mohammed.alamri@email.com</div>
               </div>
               <div class="profile-info-edit" style="display:none">
-                <label class="form-label" for="editEmail">البريد الإلكتروني</label>
-                <input type="email" id="editEmail" class="form-input" value="mohammed.alamri@email.com" dir="ltr" autocomplete="email">
+                <label class="form-label" for="editEmail">البريد الإلكتروني *</label>
+                <input type="email" id="editEmail" class="form-input" value="mohammed.alamri@email.com" dir="ltr" autocomplete="email" required>
+                <div id="editEmailErr" class="form-error" style="display:none" role="alert">البريد الإلكتروني مطلوب</div>
               </div>
 
               <div class="profile-info-field">
@@ -130,8 +125,9 @@
                 <div class="pf-val" dir="ltr">+966 50 234 5678</div>
               </div>
               <div class="profile-info-edit" style="display:none">
-                <label class="form-label" for="editPhone">رقم الجوال</label>
-                <input type="tel" id="editPhone" class="form-input" value="+966 50 234 5678" dir="ltr" autocomplete="tel">
+                <label class="form-label" for="editPhone">رقم الجوال *</label>
+                <input type="tel" id="editPhone" class="form-input" value="+966 50 234 5678" dir="ltr" autocomplete="tel" required>
+                <div id="editPhoneErr" class="form-error" style="display:none" role="alert">رقم الجوال مطلوب</div>
               </div>
 
 
@@ -228,31 +224,11 @@
                 </div>
                 <div class="booking-item-footer">
                   <span class="booking-item-num">#CAR-2026-4738</span>
-                  <a href="/templates/confirmation/index.html" class="btn btn-secondary btn-sm">عرض التفاصيل</a>
+                  <a href="/templates/order-details/index.html" class="btn btn-secondary btn-sm">عرض التفاصيل</a>
                 </div>
               </article>
 
-              <article class="booking-item booking-completed">
-                <div class="booking-item-header">
-                  <div class="booking-item-car">
-                    <img src="https://images.unsplash.com/photo-1625231337975-a6b35e1e852f?w=200&q=80" alt="رنج روفر فوج 2024" loading="lazy" width="80" height="52">
-                    <div>
-                      <div class="booking-item-name">رنج روفر فوج 2024</div>
-                      <div class="booking-item-route">الرياض — مناسبة خاصة</div>
-                    </div>
-                  </div>
-                  <div class="booking-item-status completed">مكتمل</div>
-                </div>
-                <div class="booking-item-details">
-                  <div class="bid-item"><i class="fa-solid fa-calendar-days" style="font-size: 14px;"></i><span>20 – 20 فبراير 2026</span></div>
-                  <div class="bid-item"><i class="fa-solid fa-clock" style="font-size: 14px;"></i><span>يوم واحد</span></div>
-                  <div class="bid-item booking-item-price">1,435 ريال</div>
-                </div>
-                <div class="booking-item-footer">
-                  <span class="booking-item-num">#CAR-2026-3291</span>
-                  <a href="/templates/confirmation/index.html" class="btn btn-secondary btn-sm">عرض التفاصيل</a>
-                </div>
-              </article>
+
 
               <article class="booking-item booking-completed">
                 <div class="booking-item-header">
@@ -272,7 +248,7 @@
                 </div>
                 <div class="booking-item-footer">
                   <span class="booking-item-num">#CAR-2026-0847</span>
-                  <a href="/templates/confirmation/index.html" class="btn btn-secondary btn-sm">عرض التفاصيل</a>
+                  <a href="/templates/order-details/index.html" class="btn btn-secondary btn-sm">عرض التفاصيل</a>
                 </div>
               </article>
 
@@ -296,12 +272,12 @@
 
                 <!-- Display mode -->
                 <div class="address-display">
-                  <div class="address-card-header">
-                    <div class="address-type-badge default-badge" aria-label="العنوان الافتراضي">افتراضي</div>
-                    <div class="address-type-label">
+                  <div class="address-card-header"><div class="address-type-label">
                       <i class="fa-solid fa-house" style="font-size: 16px;"></i>
                       منزل
                     </div>
+                    <div class="address-type-badge default-badge" aria-label="العنوان الافتراضي">افتراضي</div>
+                    
                   </div>
                   <h3 class="address-name">منزل الرياض — النخيل</h3>
                   <p class="address-details">شارع العليا، حي النخيل، الرياض 12483، المملكة العربية السعودية</p>
@@ -310,7 +286,14 @@
                       <i class="fa-solid fa-pen-to-square" style="font-size: 14px; margin-left: 4px;"></i>
                       تعديل
                     </button>
-                    <!-- No "set as default" for the already-default address -->
+                    <button class="btn btn-sm btn-set-default" data-action="toggle-default" type="button" style="display:none;background:var(--y-color-primary-subtle);color:var(--y-color-primary);border:1px solid rgba(44,95,111,.2)">
+                      <i class="fa-solid fa-star" style="font-size: 14px; margin-left: 4px;"></i>
+                      تعيين كافتراضي
+                    </button>
+                    <button class="btn btn-sm btn-delete-address" type="button" style="background:var(--y-color-danger-subtle);color:var(--y-color-danger);border:none">
+                      <i class="fa-solid fa-trash-can" style="font-size: 14px; margin-left: 4px;"></i>
+                      حذف
+                    </button>
                   </div>
                   <div class="address-save-feedback alert alert-success" style="display:none;margin-top:var(--y-space-s)" role="alert" aria-live="polite">
                     <i class="fa-solid fa-circle-check" style="font-size: 16px;"></i>
@@ -357,12 +340,12 @@
 
                 <!-- Display mode -->
                 <div class="address-display">
-                  <div class="address-card-header">
-                    <div class="address-type-badge default-badge" style="display:none" aria-hidden="true">افتراضي</div>
-                    <div class="address-type-label">
+                  <div class="address-card-header"> <div class="address-type-label">
                       <i class="fa-solid fa-building-columns" style="font-size: 16px;"></i>
                       عمل
                     </div>
+                    <div class="address-type-badge default-badge" style="display:none" aria-hidden="true">افتراضي</div>
+                   
                   </div>
                   <h3 class="address-name">مكتب الرياض — طريق الملك فهد</h3>
                   <p class="address-details">برج المملكة، طريق الملك فهد، الرياض 11564، المملكة العربية السعودية</p>

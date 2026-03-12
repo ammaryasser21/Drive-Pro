@@ -68,6 +68,151 @@
 .terms-note { font-size: 0.83rem; text-align: center; color: var(--y-color-text-muted); padding: var(--y-space-m); background: var(--y-color-primary-subtle); border: 1px solid rgba(44,95,111,.15); border-radius: var(--y-radius-m); }
 .terms-note a { color: var(--y-color-primary); font-weight: var(--y-weight-semibold); }
 
+/* ── New Cost Summary Card ───────────── */
+.cost-summary-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  border: 1px solid var(--y-color-border);
+}
+.cost-summary-title {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--y-color-text);
+  margin-bottom: 20px;
+}
+.cost-divider {
+  height: 1px;
+  background: var(--y-color-border);
+  margin: 16px 0;
+}
+.cost-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 1rem;
+}
+.cost-row .c-label {
+  color: var(--y-color-text-muted);
+}
+.cost-row .c-value {
+  color: var(--y-color-text);
+  font-weight: 500;
+}
+.cost-deposit-box {
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  background: rgba(212, 175, 55, 0.05);
+}
+.cost-deposit-right {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cost-deposit-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--y-color-text);
+}
+.cost-deposit-title i {
+  color: #d4af37;
+}
+.cost-deposit-desc {
+  font-size: 0.8rem;
+  color: var(--y-color-text-muted);
+}
+.cost-deposit-value {
+  color: #d4af37;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.cost-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.cost-total-label {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--y-color-text);
+}
+.cost-total-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--y-color-primary);
+}
+.cost-total-desc {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--y-color-text-muted);
+  margin-bottom: 24px;
+}
+.cost-btn-primary {
+  background: var(--y-color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  width: 100%;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: opacity var(--y-transition-fast);
+}
+.cost-btn-primary:hover {
+  opacity: 0.9;
+}
+.cost-btn-secondary {
+  background: #fff;
+  color: var(--y-color-primary);
+  border: 1px solid var(--y-color-border);
+  border-radius: 12px;
+  padding: 16px;
+  width: 100%;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background var(--y-transition-fast);
+  text-decoration: none;
+}
+.cost-btn-secondary:hover {
+  background: var(--y-color-bg-subtle);
+}
+.cost-terms-text {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--y-color-text-muted);
+}
+.cost-vat-note {
+  background: var(--y-color-bg-subtle);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--y-color-text-muted);
+  border: 1px solid var(--y-color-border);
+}
+
 /* ═══════════════════════════════════════
    RESPONSIVE STYLES
    ═══════════════════════════════════════ */

@@ -74,6 +74,10 @@
   <!-- Page layer -->
   <link rel="stylesheet" href="style.css">
 
+  <!-- Flatpickr CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/airbnb.css">
+
   <!-- JSON-LD Structured Data -->
   <!-- <script type="application/ld+json">
   {
@@ -157,7 +161,7 @@
                     <span class="input-icon-left" aria-hidden="true">
                       <i class="fa-solid fa-calendar-days" style="font-size: 18px;"></i>
                     </span>
-                    <input type="date" id="startDate" class="form-input has-icon">
+                    <input type="text" id="startDate" class="form-input has-icon" placeholder="اختر التاريخ">
                   </div>
                 </div>
 
@@ -168,7 +172,7 @@
                     <span class="input-icon-left" aria-hidden="true">
                       <i class="fa-solid fa-clock" style="font-size: 18px;"></i>
                     </span>
-                    <input type="time" id="startTime" class="form-input has-icon">
+                    <input type="text" id="startTime" class="form-input has-icon" placeholder="اختر الوقت">
                   </div>
                 </div>
 
@@ -179,7 +183,7 @@
                     <span class="input-icon-left" aria-hidden="true">
                       <i class="fa-solid fa-calendar-days" style="font-size: 18px;"></i>
                     </span>
-                    <input type="date" id="endDate" class="form-input has-icon">
+                    <input type="text" id="endDate" class="form-input has-icon" placeholder="اختر التاريخ">
                   </div>
                 </div>
 
@@ -190,7 +194,7 @@
                     <span class="input-icon-left" aria-hidden="true">
                       <i class="fa-solid fa-clock" style="font-size: 18px;"></i>
                     </span>
-                    <input type="time" id="endTime" class="form-input has-icon">
+                    <input type="text" id="endTime" class="form-input has-icon" placeholder="اختر الوقت">
                   </div>
                 </div>
 
@@ -527,6 +531,10 @@
 
   <!-- Injected Footer -->
   <div id="site-footer"></div>
+
+  <!-- Flatpickr JS -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ar.js"></script>
 
   <!-- Scripts -->
   <script src="/js/utils.js" defer></script>

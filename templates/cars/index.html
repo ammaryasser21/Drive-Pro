@@ -104,7 +104,7 @@
 
         <!-- Filters grid — visual toggles ALIVE, cards stay frozen -->
         <div class="filter-grid" id="filterGridEl">
-          <div>
+          <div class="select-wrap">
             <label class="form-label" for="filterType">نوع السيارة</label>
             <select id="filterType" class="form-select" aria-label="فلتر نوع السيارة">
               <option value="all">جميع الأنواع</option>
@@ -112,8 +112,9 @@
               <option value="suv">دفع رباعي</option>
               <option value="luxury">فاخرة</option>
             </select>
+            <i class="fa-solid fa-chevron-down select-arrow"></i>
           </div>
-          <div>
+          <div class="select-wrap">
             <label class="form-label" for="filterPrice">نطاق السعر</label>
             <select id="filterPrice" class="form-select" aria-label="فلتر السعر">
               <option value="all">جميع الأسعار</option>
@@ -121,8 +122,9 @@
               <option value="mid">500 – 700 ريال</option>
               <option value="premium">أكثر من 700 ريال</option>
             </select>
+            <i class="fa-solid fa-chevron-down select-arrow"></i>
           </div>
-          <div>
+          <div class="select-wrap">
             <label class="form-label" for="filterCap">عدد الركاب</label>
             <select id="filterCap" class="form-select" aria-label="فلتر عدد الركاب">
               <option value="all">جميع السعات</option>
@@ -130,20 +132,24 @@
               <option value="5">5 ركاب</option>
               <option value="7">7 ركاب</option>
             </select>
+            <i class="fa-solid fa-chevron-down select-arrow"></i>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Results Bar -->
-      <div class="sort-wrap">
+    <div class="results-bar">
+      <div class="results-count">عرض <strong>12</strong> سيارة</div>
+      <div class="sort-wrap select-wrap">
         <i class="fa-solid fa-sort" style="font-size: 16px; margin-left: 8px;"></i>
         <label class="sr-only" for="filterSort">ترتيب النتائج</label>
-        <select id="filterSort" class="form-select" style="width:auto;padding:.6rem 1rem;font-size:.9rem">
+        <select id="filterSort" class="form-select" style="width:auto;padding:.6rem 2.5rem .6rem 1rem;font-size:.9rem">
           <option value="default">الترتيب الافتراضي</option>
           <option value="price-asc">السعر: من الأقل للأعلى</option>
           <option value="price-desc">السعر: من الأعلى للأقل</option>
         </select>
+
       </div>
     </div>
 

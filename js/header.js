@@ -123,6 +123,55 @@ function updateNavAuth() {
   if (mobileLogoutBtn)  mobileLogoutBtn.addEventListener('click', handleLogout);
 }
 
+/**
+ * Initializes the nav search toggle and submission.
+ */
+function initNavSearch() {
+  const toggleBtn = document.getElementById('navSearchToggle');
+  const dropdown = document.getElementById('navSearchDropdown');
+  const input = document.getElementById('navSearchInput');
+  const submitBtn = document.getElementById('navSearchSubmit');
+
+  if (!toggleBtn || !dropdown || !input || !submitBtn) return;
+
+  // Toggle dropdown
+  toggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isActive = dropdown.classList.toggle('active');
+    if (isActive) {
+      input.focus();
+    }
+  });
+
+  // Close dropdown when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!dropdown.contains(e.target) && !toggleBtn.contains(e.target)) {
+      dropdown.classList.remove('active');
+    }
+  });
+
+  // Prevent closing when clicking inside dropdown
+  dropdown.addEventListener('click', (e) => {
+    e.stopPropagation();
+  });
+
+  // Handle search submission
+  const handleSearch = () => {
+    const query = input.value.trim();
+    if (query) {
+      window.location.href = `/templates/cars/index.html?q=${encodeURIComponent(query)}`;
+    }
+  };
+
+  submitBtn.addEventListener('click', handleSearch);
+
+  input.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+      handleSearch();
+    }
+  });
+}
+
 /* ── Init on DOMContentLoaded ─────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
   // Load header component
@@ -130,6 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initHamburger();
     updateNavAuth();
     markActiveNavLink();
+    initNavSearch();
 
     // Update footer year after potential footer injection
     const yearEl = document.getElementById('footerYear');
