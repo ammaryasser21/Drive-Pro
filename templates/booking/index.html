@@ -189,16 +189,28 @@
             <div class="form-group">
               <label class="form-label" for="bFullName">الاسم الكامل *</label>
               <input type="text" id="bFullName" class="form-input" placeholder="محمد أحمد العمري" required autocomplete="name">
+              <div id="bFullNameErr" class="form-error" style="display:none" role="alert">
+                <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
+                <span></span>
+              </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="bPhone">رقم الجوال *</label>
                 <input type="tel" id="bPhone" class="form-input" placeholder="+966 5X XXX XXXX" dir="ltr" required autocomplete="tel">
+                <div id="bPhoneErr" class="form-error" style="display:none" role="alert">
+                  <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
+                  <span></span>
+                </div>
               </div>
               <div class="form-group">
                 <label class="form-label" for="bEmail">البريد الإلكتروني</label>
                 <input type="email" id="bEmail" class="form-input" placeholder="example@email.com" dir="ltr" autocomplete="email">
+                <div id="bEmailErr" class="form-error" style="display:none" role="alert">
+                  <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
+                  <span></span>
+                </div>
               </div>
             </div>
 

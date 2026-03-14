@@ -9,7 +9,6 @@
   border: 1px solid var(--y-color-border);
   border-radius: var(--y-radius-xl);
   box-shadow: var(--y-shadow-s);
-  overflow: hidden;
 }
 .card-p { padding: 1.75rem; }
 
@@ -43,7 +42,7 @@
 .input-icon {
   position: absolute;
   top: 50%;
-  inset-inline-start: 0.875rem;
+  inset-inline-start: 0.875rem !important;
   transform: translateY(-50%);
   color: var(--y-color-text-muted);
   pointer-events: auto;
@@ -66,7 +65,7 @@
 .input-icon-left {
   position: absolute;
   top: 50%;
-  inset-inline-end: 0.875rem;
+  inset-inline-end: 0.875rem !important;
   transform: translateY(-50%);
   color: var(--y-color-text-muted);
   pointer-events: none;
@@ -175,15 +174,100 @@ textarea.form-input {
 .password-toggle:hover { color: var(--y-color-text); }
 
 /* ── Select Wrapper ──────────────────── */
-.select-wrap { position: relative; }
-.select-wrap .select-arrow {
+.select-wrap {
+  position: relative;
+  width: 100%;
+}
+/* ── Custom Dropdown ─────────────────── */
+.custom-select {
+  position: relative;
+  width: 100%;
+  user-select: none;
+}
+
+.custom-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--y-space-s) var(--y-space-m);
+  background: var(--y-color-bg-subtle);
+  border: 1.5px solid var(--y-color-border);
+  border-radius: var(--y-radius-m);
+  font-size: var(--y-font-m);
+  color: var(--y-color-text);
+  cursor: pointer;
+  transition: all var(--y-transition-fast);
+  min-height: 44px;
+}
+
+.custom-select-trigger:hover {
+  border-color: var(--y-color-primary);
+}
+
+.custom-select.open .custom-select-trigger {
+  border-color: var(--y-color-primary);
+  box-shadow: 0 0 0 3px rgba(44, 95, 111, 0.12);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.custom-select.open .select-arrow {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.custom-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--y-color-bg-subtle);
+  border: 1.5px solid var(--y-color-primary);
+  border-top: none;
+  border-radius: 0 0 var(--y-radius-m) var(--y-radius-m);
+  box-shadow: var(--y-shadow-m);
+  display: none;
+  z-index: 100;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.custom-select.open .custom-options {
+  display: block;
+}
+
+.custom-option {
+  padding: var(--y-space-s) var(--y-space-m);
+  cursor: pointer;
+  transition: background var(--y-transition-fast);
+  color: var(--y-color-text);
+}
+
+.custom-option:hover {
+  background: rgba(44, 95, 111, 0.05);
+}
+
+.custom-option.selected {
+  background: var(--y-color-primary);
+  color: #fff;
+}
+
+.custom-select.has-icon .custom-select-trigger {
+  padding-inline-start: 2.75rem;
+}
+
+.custom-select .select-arrow {
   position: absolute;
   top: 50%;
-  inset-inline-start: 0.875rem;
+  inset-inline-end: 1rem;
   transform: translateY(-50%);
-  pointer-events: auto;
-  cursor: pointer;
+  pointer-events: none;
   color: var(--y-color-text-muted);
+  transition: transform var(--y-transition-fast);
+  z-index: 2;
+}
+
+.custom-select.open .select-arrow {
+  transform: translateY(-50%) rotate(180deg);
 }
 
 /* ── Checkbox ────────────────────────── */

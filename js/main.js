@@ -148,6 +148,103 @@ function getCarTypeLabel(type) {
   return labels[type] || type;
 }
 
+/* ── Custom Dropdown Logic ─────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  initCustomSelects();
+});
+
+function initCustomSelects() {
+  const selects = document.querySelectorAll('select.form-select');
+  
+  selects.forEach(select => {
+    if (select.closest('.custom-select')) return; // Already initialized
+    
+    const wrapper = document.createElement('div');
+    wrapper.className = 'custom-select';
+    if (select.classList.contains('has-icon')) wrapper.classList.add('has-icon');
+    
+    const trigger = document.createElement('div');
+    trigger.className = 'custom-select-trigger';
+    
+    const triggerText = document.createElement('span');
+    triggerText.textContent = select.options[select.selectedIndex]?.textContent || 'اختر...';
+    
+    const arrow = document.createElement('i');
+    arrow.className = 'fa-solid fa-chevron-down select-arrow';
+    
+    trigger.appendChild(triggerText);
+    trigger.appendChild(arrow);
+    
+    const optionsContainer = document.createElement('div');
+    optionsContainer.className = 'custom-options';
+    
+    const updateOptions = () => {
+      optionsContainer.innerHTML = '';
+      Array.from(select.options).forEach((option, index) => {
+        const customOption = document.createElement('div');
+        customOption.className = 'custom-option';
+        if (index === select.selectedIndex) customOption.classList.add('selected');
+        customOption.textContent = option.textContent;
+        customOption.dataset.value = option.value;
+        
+        customOption.addEventListener('click', (e) => {
+          e.stopPropagation();
+          select.value = option.value;
+          triggerText.textContent = option.textContent;
+          
+          optionsContainer.querySelectorAll('.custom-option').forEach(opt => opt.classList.remove('selected'));
+          customOption.classList.add('selected');
+          
+          wrapper.classList.remove('open');
+          
+          // Trigger change event on original select
+          select.dispatchEvent(new Event('change'));
+        });
+        
+        optionsContainer.appendChild(customOption);
+      });
+    };
+
+    updateOptions();
+    
+    // Replace original select with custom one, but keep select hidden for form submission
+    select.style.display = 'none';
+    select.parentNode.insertBefore(wrapper, select);
+    wrapper.appendChild(select);
+    wrapper.appendChild(trigger);
+    wrapper.appendChild(optionsContainer);
+    
+    // Preserve icons if any
+    const icon = wrapper.parentNode.querySelector('.input-icon-left');
+    if (icon) {
+      wrapper.appendChild(icon);
+    }
+    
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = wrapper.classList.contains('open');
+      
+      // Close all other selects
+      document.querySelectorAll('.custom-select').forEach(s => s.classList.remove('open'));
+      
+      if (!isOpen) {
+        updateOptions(); // Refresh options in case they changed
+        wrapper.classList.add('open');
+      }
+    });
+
+    // Sync back if select value changes programmatically
+    select.addEventListener('change', () => {
+      triggerText.textContent = select.options[select.selectedIndex]?.textContent || 'اختر...';
+    });
+  });
+  
+  // Close when clicking outside
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.custom-select').forEach(s => s.classList.remove('open'));
+  });
+}
+
 /* ── Update footer year ───────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('footerYear');

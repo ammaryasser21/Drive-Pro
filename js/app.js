@@ -496,17 +496,35 @@ function renderFeaturedCars() {
     if (input) input.classList.remove('error');
   }
 
+  ['bPickup','bStartDate','bStartTime','bEndDate','bEndTime','bFullName','bPhone','bEmail'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', () => clearError(id));
+  });
+
   form.addEventListener('submit', function(e) {
     e.preventDefault();
     let valid = true;
 
-    ['bPickup','bStartDate','bStartTime','bEndDate','bEndTime'].forEach(id => clearError(id));
+    ['bPickup','bStartDate','bStartTime','bEndDate','bEndTime','bFullName','bPhone','bEmail'].forEach(id => clearError(id));
 
     if (!fields.pickup?.value.trim()) { showError('bPickup', 'موقع الانطلاق مطلوب'); valid = false; }
     if (!fields.startDate?.value)     { showError('bStartDate', 'تاريخ البداية مطلوب'); valid = false; }
     if (!fields.startTime?.value)     { showError('bStartTime', 'وقت البداية مطلوب'); valid = false; }
     if (!fields.endDate?.value)       { showError('bEndDate', 'تاريخ النهاية مطلوب'); valid = false; }
     if (!fields.endTime?.value)       { showError('bEndTime', 'وقت النهاية مطلوب'); valid = false; }
+
+    // Client details validation
+    const fullName = document.getElementById('bFullName');
+    const phone    = document.getElementById('bPhone');
+    const email    = document.getElementById('bEmail');
+
+    if (!fullName?.value.trim()) { showError('bFullName', 'الاسم الكامل مطلوب'); valid = false; }
+    if (!phone?.value.trim())    { showError('bPhone',    'رقم الجوال مطلوب');    valid = false; }
+    
+    if (email?.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+      showError('bEmail', 'البريد الإلكتروني غير صحيح');
+      valid = false;
+    }
 
     if (valid) {
       const dur = calculateDuration(fields.startDate.value, fields.startTime.value, fields.endDate.value, fields.endTime.value);

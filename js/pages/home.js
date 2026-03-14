@@ -78,10 +78,20 @@
     const { startDate, startTime, endDate, endTime } = fields;
     const sd = startDate?.value, st = startTime?.value;
     const ed = endDate?.value,   et = endTime?.value;
-    const result = calculateDuration(sd, st, ed, et);
+    
+    // Only calculate if we have both dates. Times can be optional for the "box" 
+    // but the calculation needs them or defaults.
+    if (!sd || !ed) {
+      if (durationBox) durationBox.style.display = 'none';
+      validateForm();
+      return;
+    }
+
+    const result = calculateDuration(sd, st || "00:00", ed, et || "00:00");
 
     if (!result) {
       if (durationBox) durationBox.style.display = 'none';
+      validateForm();
       return;
     }
 
@@ -110,26 +120,43 @@
     const { startDate, startTime, endDate, endTime } = fields;
     const sd = startDate?.value, st = startTime?.value;
     const ed = endDate?.value,   et = endTime?.value;
+    
+    // All fields are required for a valid search
     if (!sd || !st || !ed || !et) return false;
+    
     const r = calculateDuration(sd, st, ed, et);
     return r && !r.error;
   }
 
   function validateForm() {
     const valid     = isFormValid();
-    const anyFilled = Object.values(fields).some(f => f?.value);
+    const fieldsArr = Object.values(fields);
+    const anyFilled = fieldsArr.some(f => f?.value);
+    const allFilled = fieldsArr.every(f => f?.value);
 
     if (errorMsg) {
       if (!valid && anyFilled) {
         const { startDate, startTime, endDate, endTime } = fields;
         const sd = startDate?.value, st = startTime?.value;
         const ed = endDate?.value,   et = endTime?.value;
-        const msg = (!sd || !st || !ed || !et)
-          ? 'يرجى تعبئة جميع حقول التاريخ والوقت'
-          : 'وقت النهاية يجب أن يكون بعد وقت البداية';
-        errorMsg.style.display = 'flex';
-        const span = errorMsg.querySelector('span');
-        if (span) span.textContent = msg;
+        
+        let msg = '';
+        if (!allFilled) {
+          msg = 'يرجى تعبئة جميع حقول التاريخ والوقت';
+        } else {
+          const r = calculateDuration(sd, st, ed, et);
+          if (r && r.error) {
+            msg = r.text;
+          }
+        }
+
+        if (msg) {
+          errorMsg.style.display = 'flex';
+          const span = errorMsg.querySelector('span');
+          if (span) span.textContent = msg;
+        } else {
+          errorMsg.style.display = 'none';
+        }
       } else {
         errorMsg.style.display = 'none';
       }
@@ -196,7 +223,27 @@
   // Save search to session on button click
   if (searchBtn) {
     searchBtn.addEventListener('click', e => {
-      if (!isFormValid()) { e.preventDefault(); return; }
+      if (!isFormValid()) {
+        e.preventDefault();
+        // Force show error if user clicks search with invalid form
+        const fieldsArr = Object.values(fields);
+        const allFilled = fieldsArr.every(f => f?.value);
+        
+        if (errorMsg) {
+          errorMsg.style.display = 'flex';
+          const span = errorMsg.querySelector('span');
+          if (span) {
+            if (!allFilled) {
+              span.textContent = 'يرجى تعبئة جميع حقول التاريخ والوقت';
+            } else {
+              const { startDate, startTime, endDate, endTime } = fields;
+              const r = calculateDuration(startDate.value, startTime.value, endDate.value, endTime.value);
+              if (r && r.error) span.textContent = r.text;
+            }
+          }
+        }
+        return;
+      }
       sessionStorage.setItem('homeSearch', JSON.stringify({
         pickup:      document.getElementById('pickup')?.value      || '',
         destination: document.getElementById('destination')?.value || '',

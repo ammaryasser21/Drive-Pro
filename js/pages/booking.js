@@ -174,10 +174,15 @@
     if (input) input.classList.remove('error');
   }
 
+  ['bPickup', 'bStartDate', 'bStartTime', 'bEndDate', 'bEndTime', 'bFullName', 'bPhone', 'bEmail'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', () => clearError(id));
+  });
+
   /* ── Form submit — ALIVE validation ─── */
   form.addEventListener('submit', e => {
     e.preventDefault();
-    ['bPickup', 'bStartDate', 'bStartTime', 'bEndDate', 'bEndTime'].forEach(clearError);
+    ['bPickup', 'bStartDate', 'bStartTime', 'bEndDate', 'bEndTime', 'bFullName', 'bPhone', 'bEmail'].forEach(clearError);
 
     let valid = true;
     if (!fields.pickup?.value.trim())  { showError('bPickup',    'موقع الانطلاق مطلوب');    valid = false; }
@@ -185,6 +190,19 @@
     if (!fields.startTime?.value)      { showError('bStartTime', 'وقت البداية مطلوب');      valid = false; }
     if (!fields.endDate?.value)        { showError('bEndDate',   'تاريخ النهاية مطلوب');    valid = false; }
     if (!fields.endTime?.value)        { showError('bEndTime',   'وقت النهاية مطلوب');      valid = false; }
+
+    // Client details validation
+    const fullName = document.getElementById('bFullName');
+    const phone    = document.getElementById('bPhone');
+    const email    = document.getElementById('bEmail');
+
+    if (!fullName?.value.trim()) { showError('bFullName', 'الاسم الكامل مطلوب'); valid = false; }
+    if (!phone?.value.trim())    { showError('bPhone',    'رقم الجوال مطلوب');    valid = false; }
+    
+    if (email?.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+      showError('bEmail', 'البريد الإلكتروني غير صحيح');
+      valid = false;
+    }
 
     if (!valid) return;
 

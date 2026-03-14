@@ -324,7 +324,7 @@
 /* ── Small Phone (xs) ───────────────── */
 @media (max-width: 480px) {
   .hero { padding: 2rem 0 2rem; }
-  .hero-title { font-size: 1.5rem; }
+  .hero-title { font-size: 2rem; }
   .booking-form-card { padding: var(--y-space-m); }
   .booking-grid { gap: var(--y-space-s); }
   .cars-grid-home { gap: var(--y-space-m); }
