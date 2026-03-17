@@ -86,6 +86,24 @@ function initHamburger() {
       mobileMenu.setAttribute('aria-hidden', 'true');
     });
   });
+
+  // Mobile search: close menu and open header search dropdown
+  const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+  if (mobileSearchBtn) {
+    mobileSearchBtn.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      const toggleBtn = document.getElementById('navSearchToggle');
+      const dropdown = document.getElementById('navSearchDropdown');
+      if (toggleBtn && dropdown) {
+        dropdown.classList.add('active');
+        const input = document.getElementById('navSearchInput');
+        if (input) input.focus();
+      }
+    });
+  }
 }
 
 /**

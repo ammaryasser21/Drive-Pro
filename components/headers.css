@@ -233,6 +233,26 @@
 .mobile-menu a:hover { background: #F5F5F5; }
 .mobile-menu a.active { background: var(--y-color-primary-subtle); color: var(--y-color-primary); }
 
+.mobile-search-trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--y-space-s);
+  width: 100%;
+  padding: var(--y-space-s) var(--y-space-l);
+  border: none;
+  background: transparent;
+  color: var(--y-color-text);
+  font-size: var(--y-font-m);
+  font-weight: var(--y-weight-medium);
+  text-align: right;
+  cursor: pointer;
+  min-height: 44px;
+  border-radius: var(--y-radius-m);
+  transition: background var(--y-transition-fast);
+}
+.mobile-search-trigger:hover { background: #F5F5F5; }
+.mobile-search-trigger i { font-size: 1.125rem; }
+
 .mobile-divider {
   height: 1px;
   background: var(--y-color-border);
@@ -331,7 +351,10 @@
 /* ── Mobile Landscape / Large Phone (sm) */
 @media (max-width: 768px) {
   .nav-inner { height: 64px; }
-  .nav-actions { display: none; }
+  /* Hide phone & login on mobile; keep search icon visible in header */
+  .nav-phone,
+  #navLoginLink,
+  #navUserMenu { display: none !important; }
   .section-title { font-size: 1.5rem; }
   .page-title { font-size: 1.8rem; }
 }
