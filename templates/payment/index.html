@@ -62,6 +62,36 @@
         <!-- Payment Form -->
         <div class="card card-p animate-fade-up">
           <form id="paymentForm" novalidate>
+            <div style="margin-bottom:2rem">
+              <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:var(--y-space-m)">المعلومات الشخصية</h2>
+              <div class="form-group">
+                <label class="form-label" for="payFullName">الاسم الكامل *</label>
+                <input type="text" id="payFullName" class="form-input" placeholder="محمد أحمد العمري" autocomplete="name">
+                <div id="payFullNameErr" class="form-error" style="display:none" role="alert"><i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i><span></span></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="payEmail">البريد الإلكتروني *</label>
+                  <input type="email" id="payEmail" class="form-input" placeholder="example@email.com" dir="ltr" autocomplete="email">
+                  <div id="payEmailErr" class="form-error" style="display:none" role="alert"><i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i><span></span></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="payPhone">رقم الجوال السعودي *</label>
+                  <input type="tel" id="payPhone" class="form-input" placeholder="05xxxxxxxx" dir="ltr" autocomplete="tel" inputmode="numeric">
+                  <div id="payPhoneErr" class="form-error" style="display:none" role="alert"><i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i><span></span></div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="payAddress">العنوان *</label>
+                <input type="text" id="payAddress" class="form-input" placeholder="الرياض، حي النخيل، شارع العليا" autocomplete="street-address">
+                <div id="payAddressErr" class="form-error" style="display:none" role="alert"><i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i><span></span></div>
+              </div>
+              <div class="form-group" id="checkoutPasswordGroup">
+                <label class="form-label" for="payPassword">كلمة المرور *</label>
+                <input type="password" id="payPassword" class="form-input" placeholder="••••••••" autocomplete="new-password">
+                <div id="payPasswordErr" class="form-error" style="display:none" role="alert"><i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i><span></span></div>
+              </div>
+            </div>
 
             <!-- Payment Method Selection — ALIVE -->
             <div style="margin-bottom:2rem">

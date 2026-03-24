@@ -44,6 +44,12 @@
     const el = document.getElementById(id);
     if (el) el.addEventListener('input', () => clrErr(id));
   });
+  const phoneInput = document.getElementById('signupPhone');
+  if (phoneInput) {
+    phoneInput.addEventListener('input', () => {
+      phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+    });
+  }
 
   /* ── Form submit validation — ALIVE ──── */
   form.addEventListener('submit', async e => {
@@ -62,7 +68,11 @@
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       showErr('signupEmail', 'البريد الإلكتروني غير صحيح'); valid = false;
     }
-    if (!phone) { showErr('signupPhone', 'رقم الجوال مطلوب'); valid = false; }
+    if (!phone) {
+      showErr('signupPhone', 'رقم الجوال مطلوب'); valid = false;
+    } else if (!isSaudiMobile(phone)) {
+      showErr('signupPhone', 'صيغة الجوال يجب أن تكون 05xxxxxxxx'); valid = false;
+    }
     if (!pass)  {
       showErr('signupPassword', 'كلمة المرور مطلوبة'); valid = false;
     } else if (pass.length < 6) {
@@ -76,7 +86,13 @@
 
     await delay(1200);
 
-    setUser({ email, name, phone, loggedIn: true });
-    window.location.href = '/templates/home/index.html';
+    sessionStorage.setItem('driveProOtpFlow', JSON.stringify({
+      flow: 'signup',
+      name,
+      email,
+      phone,
+      password: pass,
+    }));
+    window.location.href = '/templates/otp/index.html';
   });
 })();

@@ -10,6 +10,21 @@
   if (!form) return;
 
   let payMethod = 'credit';
+  const user = getUser();
+  const isSignedIn = !!user;
+  const fullNameInput = document.getElementById('payFullName');
+  const emailInput = document.getElementById('payEmail');
+  const phoneInput = document.getElementById('payPhone');
+  const addressInput = document.getElementById('payAddress');
+  const passwordInput = document.getElementById('payPassword');
+  const passwordGroup = document.getElementById('checkoutPasswordGroup');
+  const summary = JSON.parse(sessionStorage.getItem('bookingSummary') || '{}');
+
+  if (passwordGroup) passwordGroup.style.display = isSignedIn ? 'none' : '';
+  if (fullNameInput) fullNameInput.value = (user?.name || summary.fullName || '').trim();
+  if (emailInput) emailInput.value = (user?.email || summary.email || '').trim();
+  if (phoneInput) phoneInput.value = (user?.phone || summary.phone || '').trim();
+  if (addressInput) addressInput.value = (user?.address || summary.address || '').trim();
 
   /* ── Payment method tabs — ALIVE ─────── */
   document.querySelectorAll('.pay-method-btn').forEach(btn => {
@@ -93,13 +108,49 @@
     const el = document.getElementById(id);
     if (el) el.addEventListener('input', () => clearPayError(id));
   });
+  ['payFullName', 'payEmail', 'payPhone', 'payAddress', 'payPassword'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', () => {
+      if (id === 'payPhone') el.value = el.value.replace(/\D/g, '').slice(0, 10);
+      clearPayError(id);
+    });
+  });
 
   /* ── Form submit — validation ALIVE ──── */
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    ['cardNumber', 'cardName', 'expiryDate', 'cvv'].forEach(clearPayError);
+    ['payFullName', 'payEmail', 'payPhone', 'payAddress', 'payPassword', 'cardNumber', 'cardName', 'expiryDate', 'cvv'].forEach(clearPayError);
 
     let valid = true;
+    const fullName = fullNameInput?.value.trim() || '';
+    const email = emailInput?.value.trim() || '';
+    const phone = phoneInput?.value.trim() || '';
+    const address = addressInput?.value.trim() || '';
+    const password = passwordInput?.value || '';
+
+    if (!fullName) {
+      showPayError('payFullName', 'الاسم الكامل مطلوب'); valid = false;
+    }
+    if (!email) {
+      showPayError('payEmail', 'البريد الإلكتروني مطلوب'); valid = false;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showPayError('payEmail', 'البريد الإلكتروني غير صحيح'); valid = false;
+    }
+    if (!phone) {
+      showPayError('payPhone', 'رقم الجوال مطلوب'); valid = false;
+    } else if (!isSaudiMobile(phone)) {
+      showPayError('payPhone', 'صيغة الجوال يجب أن تكون 05xxxxxxxx'); valid = false;
+    }
+    if (!address) {
+      showPayError('payAddress', 'العنوان مطلوب'); valid = false;
+    }
+    if (!isSignedIn) {
+      if (!password) {
+        showPayError('payPassword', 'كلمة المرور مطلوبة'); valid = false;
+      } else if (password.length < 6) {
+        showPayError('payPassword', 'كلمة المرور يجب أن تكون 6 أحرف على الأقل'); valid = false;
+      }
+    }
 
     if (payMethod === 'credit') {
       const name = cardName?.value.trim() || '';
@@ -151,15 +202,39 @@
 
     await delay(1500);
 
-    // Store confirmed booking in session (used if confirmation page reads from session)
-    const summary = JSON.parse(sessionStorage.getItem('bookingSummary') || '{}');
-    sessionStorage.setItem('confirmedBooking', JSON.stringify({
+    sessionStorage.setItem('bookingSummary', JSON.stringify({
       ...summary,
-      paymentMethod:      payMethod,
-      confirmationNumber: 'CAR-2026-' + String(Math.floor(1000 + Math.random() * 9000)),
-      paymentDate:        new Date().toISOString(),
+      fullName,
+      email,
+      phone,
+      address,
+      paymentMethod: payMethod,
     }));
 
+    if (!isSignedIn) {
+      sessionStorage.setItem('driveProOtpFlow', JSON.stringify({
+        flow: 'checkout-guest',
+        name: fullName,
+        email,
+        phone,
+        address,
+        paymentMethod: payMethod,
+      }));
+      window.location.href = '/templates/otp/index.html';
+      return;
+    }
+
+    // Signed-in users skip OTP and complete directly.
+    sessionStorage.setItem('confirmedBooking', JSON.stringify({
+      ...summary,
+      fullName,
+      email,
+      phone,
+      address,
+      paymentMethod: payMethod,
+      confirmationNumber: 'CAR-2026-' + String(Math.floor(1000 + Math.random() * 9000)),
+      paymentDate: new Date().toISOString(),
+    }));
     window.location.href = '/templates/confirmation/index.html';
   });
 })();

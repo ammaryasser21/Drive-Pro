@@ -176,7 +176,14 @@
 
   ['bPickup', 'bStartDate', 'bStartTime', 'bEndDate', 'bEndTime', 'bFullName', 'bPhone', 'bEmail'].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener('input', () => clearError(id));
+    if (el) {
+      el.addEventListener('input', () => {
+        if (id === 'bPhone') {
+          el.value = el.value.replace(/\D/g, '').slice(0, 10);
+        }
+        clearError(id);
+      });
+    }
   });
 
   /* ── Form submit — ALIVE validation ─── */
@@ -197,7 +204,13 @@
     const email    = document.getElementById('bEmail');
 
     if (!fullName?.value.trim()) { showError('bFullName', 'الاسم الكامل مطلوب'); valid = false; }
-    if (!phone?.value.trim())    { showError('bPhone',    'رقم الجوال مطلوب');    valid = false; }
+    if (!phone?.value.trim()) {
+      showError('bPhone', 'رقم الجوال مطلوب');
+      valid = false;
+    } else if (!isSaudiMobile(phone.value.trim())) {
+      showError('bPhone', 'صيغة الجوال يجب أن تكون 05xxxxxxxx');
+      valid = false;
+    }
     
     if (email?.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
       showError('bEmail', 'البريد الإلكتروني غير صحيح');

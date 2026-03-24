@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التحقق برمز OTP — درايف برو</title>
+
+  <link rel="stylesheet" href="/base/reset.css">
+  <link rel="stylesheet" href="/base/tokens.css">
+  <link rel="stylesheet" href="/base/typography.css">
+  <link rel="stylesheet" href="/base/utilities.css">
+  <link rel="stylesheet" href="/components/headers.css">
+  <link rel="stylesheet" href="/components/footer.css">
+  <link rel="stylesheet" href="/components/buttons.css">
+  <link rel="stylesheet" href="/components/inputs.css">
+  <link rel="stylesheet" href="/templates/login/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <div id="site-header" role="banner"></div>
+
+  <main class="auth-page" role="main">
+    <div class="auth-box animate-fade-up">
+      <div class="auth-logo-wrap">
+        <a href="/templates/home/index.html" class="auth-logo">
+          <img src="/assets/imgs/icon.png" alt="شعار درايف برو" class="navbar-logo" width="140" height="40">
+          DRIVE PRO
+        </a>
+        <h1 class="auth-heading">التحقق من الرمز</h1>
+        <p class="auth-subheading" id="otpSentToText">تم إرسال رمز التحقق إلى رقم الجوال</p>
+      </div>
+
+      <div class="card auth-card">
+        <form id="otpForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="otpCode">
+              <i class="fa-solid fa-shield-halved" style="font-size: 16px; margin-left: 8px;"></i>
+              رمز التحقق
+            </label>
+            <input type="text" id="otpCode" class="form-input" placeholder="123456" maxlength="6" dir="ltr" inputmode="numeric" autocomplete="one-time-code">
+            <div id="otpCodeError" class="form-error" style="display:none" role="alert">
+              <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
+              <span></span>
+            </div>
+          </div>
+
+          <button type="submit" id="otpSubmit" class="btn btn-primary btn-full btn-lg">
+            <span id="otpSubmitText">تأكيد الرمز</span>
+          </button>
+        </form>
+      </div>
+
+      <a href="/templates/home/index.html" class="auth-back">← العودة إلى الصفحة الرئيسية</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/utils.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/header.js" defer></script>
+  <script src="/js/pages/otp.js" defer></script>
+</body>
+</html>

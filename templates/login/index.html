@@ -89,9 +89,15 @@
         </div>
 
         <form id="loginForm" novalidate>
+          <div class="form-group">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--y-color-bg-subtle);padding:6px;border-radius:12px;">
+              <button type="button" id="loginModeEmail" class="btn btn-secondary" style="padding:.65rem .8rem" aria-pressed="true">البريد الإلكتروني</button>
+              <button type="button" id="loginModePhone" class="btn btn-secondary" style="padding:.65rem .8rem" aria-pressed="false">رقم الجوال</button>
+            </div>
+          </div>
 
           <!-- Email -->
-          <div class="form-group">
+          <div class="form-group" id="emailLoginGroup">
             <label class="form-label" for="loginEmail">
               <i class="fa-solid fa-envelope" style="font-size: 16px; margin-left: 8px;"></i>
               البريد الإلكتروني
@@ -114,8 +120,31 @@
             </div>
           </div>
 
+          <!-- Saudi Mobile -->
+          <div class="form-group" id="phoneLoginGroup" style="display:none">
+            <label class="form-label" for="loginPhone">
+              <i class="fa-solid fa-mobile-screen-button" style="font-size: 16px; margin-left: 8px;"></i>
+              رقم الجوال السعودي
+            </label>
+            <input
+              type="tel"
+              id="loginPhone"
+              name="phone"
+              class="form-input"
+              placeholder="05xxxxxxxx"
+              dir="ltr"
+              inputmode="numeric"
+              autocomplete="tel"
+              aria-describedby="loginPhoneError"
+            >
+            <div id="loginPhoneError" class="form-error" style="display:none" role="alert">
+              <i class="fa-solid fa-circle-exclamation" style="font-size: 14px;"></i>
+              <span></span>
+            </div>
+          </div>
+
           <!-- Password -->
-          <div class="form-group">
+          <div class="form-group" id="passwordLoginGroup">
             <label class="form-label" for="loginPassword">
               <i class="fa-solid fa-lock" style="font-size: 16px; margin-left: 8px;"></i>
               كلمة المرور
@@ -144,7 +173,7 @@
           </div>
 
           <!-- Remember & Forgot — ALIVE toggles -->
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem">
+          <div id="loginAuxOptions" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem">
             <label class="checkbox-wrap">
               <input type="checkbox" id="rememberMe" name="rememberMe">
               <label for="rememberMe">تذكرني</label>

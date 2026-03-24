@@ -8,11 +8,13 @@
 /* ── Auth ─────────────────────────────────────── */
 
 /**
- * Retrieves the current user from sessionStorage.
+ * Retrieves the current user from localStorage (with session fallback).
  * @returns {object|null} User object or null
  */
 function getUser() {
   try {
+    const localUser = localStorage.getItem('driveProUser');
+    if (localUser) return JSON.parse(localUser);
     return JSON.parse(sessionStorage.getItem('driveProUser') || 'null');
   } catch {
     return null;
@@ -20,16 +22,23 @@ function getUser() {
 }
 
 /**
- * Saves user object to sessionStorage.
+ * Saves user object to localStorage and sessionStorage.
  * @param {object} user
  */
 function setUser(user) {
+  localStorage.setItem('driveProUser', JSON.stringify(user));
   sessionStorage.setItem('driveProUser', JSON.stringify(user));
 }
 
-/** Removes user session from sessionStorage. */
+/** Removes user session from both storages. */
 function removeUser() {
+  localStorage.removeItem('driveProUser');
   sessionStorage.removeItem('driveProUser');
+}
+
+/** Saudi phone validation: 05xxxxxxxx */
+function isSaudiMobile(phone) {
+  return /^05\d{8}$/.test(String(phone || '').trim());
 }
 
 /* ── DOM Helpers ──────────────────────────────── */
