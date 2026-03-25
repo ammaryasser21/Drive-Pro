@@ -52,7 +52,7 @@
 
   if (otpInput) {
     otpInput.addEventListener('input', () => {
-      otpInput.value = otpInput.value.replace(/\D/g, '').slice(0, 6);
+      otpInput.value = otpInput.value.replace(/\D/g, '').slice(0, 4);
       clearOtpError();
     });
   }
@@ -66,8 +66,8 @@
       showOtpError('رمز التحقق مطلوب');
       return;
     }
-    if (!/^\d{6}$/.test(code)) {
-      showOtpError('رمز التحقق يجب أن يكون 6 أرقام');
+    if (!/^\d{4}$/.test(code)) {
+      showOtpError('رمز التحقق يجب أن يكون 4 أرقام');
       return;
     }
 
